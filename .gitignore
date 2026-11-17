@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+catalogue/
+services.generated.json
+results/*.xml
+site/

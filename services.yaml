@@ -1,0 +1,70 @@
+# Hand-maintained test configuration per service, keyed by catalogue id.
+# The list of services itself comes from the catalogue (scripts/build_service_list.py);
+# this file only adds what the catalogue does not know: where the machine-readable API is,
+# and which example request to make.
+#
+# openapi:   URL of the OpenAPI document (JSON or YAML)
+# example:   one cheap GET request whose response is checked against the OpenAPI schema
+#            (path, expected content type)
+# api:       none   -> the service has no machine API (UI only); recorded, not failed
+# group:     reference-test group for WP1.3 services (aop-stack, molaop, models, transcriptomics)
+
+aopwiki:
+  group: aop-stack
+  api: sparql
+  sparql: https://aopwiki.rdf.bigcat-bioinformatics.org/sparql
+
+aopwikiapi:
+  group: aop-stack
+  docs: https://aopwiki.rdf.bigcat-bioinformatics.org/api/docs
+
+aopwiki_rdf_dashboard:
+  group: aop-stack
+  example:
+    path: https://aopwiki-dashboard.vhp4safety.nl/api/plot/aop_entity_counts_absolute
+    content_type: application/json
+
+bridgedb:
+  group: aop-stack
+  openapi: https://bridgedb.cloud.vhp4safety.nl/swagger.yaml
+
+molaopbuilder:
+  group: molaop
+  docs: https://molaop-builder.vhp4safety.nl/api/docs
+  example:
+    path: https://molaop-builder.vhp4safety.nl/api/v1/aops
+    content_type: application/json
+
+molaopanalyser:
+  group: molaop
+  api: none
+
+aopsuite:
+  group: molaop
+  api: none
+
+qsprpred:
+  group: models
+  openapi: https://qsprpred.cloud.vhp4safety.nl/openapi.json
+  example:
+    path: https://qsprpred.cloud.vhp4safety.nl/api/v1/models
+    content_type: application/json
+
+qaop_app:
+  group: models
+  openapi: https://qaop.vhp4safety.nl/openapi.json
+
+mct8-dock:
+  group: models
+  api: none
+
+r_odaf:
+  group: transcriptomics
+  api: none
+
+arrayanalysis:
+  group: transcriptomics
+  api: none
+
+robot:
+  openapi: https://robot.vhp4safety.nl/openapi.json
