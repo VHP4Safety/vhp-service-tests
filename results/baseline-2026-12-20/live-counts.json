@@ -1,0 +1,634 @@
+{
+  "consistency.case_pages.flag_mismatches": {
+    "denominator": 15,
+    "detail": {
+      "case_tool_nodes": {
+        "kidney": 29,
+        "parkinson": 7,
+        "thyroid": 23
+      },
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "items": {
+        "aopwiki": {
+          "claims": [
+            "thyroid"
+          ],
+          "named_on": [
+            "parkinson"
+          ]
+        },
+        "bridgedb": {
+          "claims": [],
+          "named_on": [
+            "thyroid"
+          ]
+        },
+        "gscholar": {
+          "claims": [
+            "thyroid"
+          ],
+          "named_on": [
+            "kidney"
+          ]
+        },
+        "mct8-dock": {
+          "claims": [],
+          "named_on": [
+            "thyroid"
+          ]
+        },
+        "oqt_assistant": {
+          "claims": [
+            "parkinson",
+            "thyroid"
+          ],
+          "named_on": [
+            "thyroid"
+          ]
+        },
+        "proast": {
+          "claims": [
+            "kidney",
+            "parkinson"
+          ],
+          "named_on": [
+            "parkinson"
+          ]
+        },
+        "qaop_app": {
+          "claims": [],
+          "named_on": [
+            "kidney",
+            "thyroid"
+          ]
+        },
+        "sysrev": {
+          "claims": [],
+          "named_on": [
+            "kidney",
+            "parkinson",
+            "thyroid"
+          ]
+        },
+        "wikipathways_aop": {
+          "claims": [
+            "thyroid"
+          ],
+          "named_on": [
+            "parkinson",
+            "thyroid"
+          ]
+        }
+      },
+      "what": "records named on a case page whose regulatory-question flags disagree with the pages that name them"
+    },
+    "run_date": "2026-12-20",
+    "value": 9
+  },
+  "consistency.case_pages.named_without_id": {
+    "denominator": 59,
+    "detail": {
+      "case_tool_nodes": {
+        "kidney": 29,
+        "parkinson": 7,
+        "thyroid": 23
+      },
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "items": {
+        "kidney/Farmacotherapeutisch Kompas": "farmacokompas",
+        "thyroid/QSPRpred": "qsprpred"
+      },
+      "what": "catalogued services named on a case page without their catalogue id"
+    },
+    "run_date": "2026-12-20",
+    "value": 2
+  },
+  "consistency.case_pages.orphans": {
+    "denominator": 59,
+    "detail": {
+      "case_tool_nodes": {
+        "kidney": 29,
+        "parkinson": 7,
+        "thyroid": 23
+      },
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "items": [
+        "kidney/CalceinAM Assay",
+        "kidney/Cell viability data",
+        "kidney/Clinical data",
+        "kidney/Immunofluorescent detection of collagen-1",
+        "kidney/In vitro models",
+        "kidney/Lactate assay",
+        "kidney/MitoSox RED assay",
+        "kidney/PBK cisplatin model",
+        "kidney/Pubmed",
+        "kidney/QIVIVE - quantitative in vitro to in vivo extrapolations",
+        "kidney/Resazurine assay",
+        "kidney/TDM-monographics",
+        "kidney/Toxicity marker imaging",
+        "kidney/Transmembrane transport of TAC",
+        "kidney/pHrodo\u2122 Red and Green AM Intracellular pH Indicator Dyes",
+        "parkinson/Epidemiological data",
+        "parkinson/Phys PBK model",
+        "thyroid/BDNF protein expression",
+        "thyroid/ELISA",
+        "thyroid/KLF9 and BDNF gene expression",
+        "thyroid/MEA",
+        "thyroid/Neuronal network activity",
+        "thyroid/PBK silychristin model",
+        "thyroid/PubMed",
+        "thyroid/qPCR"
+      ],
+      "what": "tool nodes on a case page with no catalogue record of any kind"
+    },
+    "run_date": "2026-12-20",
+    "value": 25
+  },
+  "consistency.case_pages.placeholders": {
+    "denominator": 59,
+    "detail": {
+      "case_tool_nodes": {
+        "kidney": 29,
+        "parkinson": 7,
+        "thyroid": 23
+      },
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "items": [
+        "kidney/Tool A - Short description",
+        "kidney/Tool B - Short description",
+        "thyroid/Placeholder 10",
+        "thyroid/Placeholder text"
+      ],
+      "what": "template placeholder nodes shown on a case page"
+    },
+    "run_date": "2026-12-20",
+    "value": 4
+  },
+  "consistency.case_pages.records_named_on_a_case_page": {
+    "denominator": 54,
+    "detail": {
+      "case_tool_nodes": {
+        "kidney": 29,
+        "parkinson": 7,
+        "thyroid": 23
+      },
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "not_named_claiming_a_case": [
+        "aopwiki_database",
+        "google",
+        "oecd_qsar_toolbox",
+        "sombie",
+        "toxtemp_assistant",
+        "vhp_glossary",
+        "wikibase"
+      ],
+      "not_named_claiming_no_case": [
+        "aop-builder",
+        "aopsuite",
+        "aopwiki_rdf_dashboard",
+        "aopwikiapi",
+        "arrayanalysis",
+        "asreview",
+        "biomodels",
+        "biotransformer",
+        "bmdexpress_3",
+        "cdk",
+        "cdkdepict",
+        "celldesigner",
+        "comptox",
+        "copasi",
+        "cplogd",
+        "decimer",
+        "expoportal",
+        "fairdomhub",
+        "fairspace",
+        "flame",
+        "jrc_data_catalogue",
+        "llemy",
+        "molaopanalyser",
+        "molaopbuilder",
+        "ontox_physiological_maps",
+        "oppbk_model",
+        "opsin",
+        "pathvisio",
+        "r_odaf",
+        "robot",
+        "txg_mapr",
+        "xploreaop"
+      ],
+      "what": "catalogue service records named on at least one case page"
+    },
+    "run_date": "2026-12-20",
+    "value": 15
+  },
+  "consistency.case_pages.resolved_as_method": {
+    "denominator": 59,
+    "detail": {
+      "case_tool_nodes": {
+        "kidney": 29,
+        "parkinson": 7,
+        "thyroid": 23
+      },
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "items": [
+        "kidney/CellROX\u2122 Green Reagent for oxidative stress detection",
+        "kidney/CellTiter Fluor",
+        "kidney/Cytotoxicity detection KitPlus",
+        "kidney/LysoTracker Green DND-26",
+        "kidney/Mitotracker Deep RED FM assay",
+        "kidney/P-GP inhibitie",
+        "kidney/RNA-seq",
+        "thyroid/inTESTine\u2122 model"
+      ],
+      "what": "tool nodes carrying the id of an assay or method record (catalogued, not a gap)"
+    },
+    "run_date": "2026-12-20",
+    "value": 8
+  },
+  "consistency.catalogue.commit": {
+    "denominator": null,
+    "detail": {
+      "known_gaps_recorded_against": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "method_records": 21,
+      "service_records": 54
+    },
+    "run_date": "2026-12-20",
+    "value": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603"
+  },
+  "consistency.documentation.citation_cff": {
+    "denominator": 24,
+    "detail": {
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "criterion": "a CITATION.cff in that repository",
+      "missing": {
+        "aopwiki": "no CITATION.cff in marvinm2/aopwiki-snorql-extended (confirmed by the GitHub API listing)",
+        "aopwikiapi": "no CITATION.cff in marvinm2/AOP-Wiki-API (confirmed by the GitHub API listing)",
+        "arrayanalysis": "no CITATION.cff in arrayanalysis/ArrayAnalysis_Shiny (confirmed by the GitHub API listing)",
+        "llemy": "no source repository named in the catalogue record",
+        "mct8-dock": "no CITATION.cff in VHP4Safety/MCT8-docking (confirmed by the GitHub API listing)",
+        "oppbk_model": "no source repository named in the catalogue record",
+        "oqt_assistant": "no CITATION.cff in VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant (confirmed by the GitHub API listing)",
+        "qaop_app": "no CITATION.cff in VHP4Safety/qAOP-app (confirmed by the GitHub API listing)",
+        "r_odaf": "no CITATION.cff in fcaiment/R-ODAF (confirmed by the GitHub API listing)",
+        "sombie": "no source repository named in the catalogue record",
+        "txg_mapr": "no source repository named in the catalogue record",
+        "vhp_glossary": "no CITATION.cff in VHP4Safety/glossary (confirmed by the GitHub API listing)",
+        "wikipathways_aop": "no source repository named in the catalogue record"
+      },
+      "not_checked": {},
+      "population": "developed_by_vhp in services.generated.json"
+    },
+    "run_date": "2026-12-20",
+    "value": 11
+  },
+  "consistency.documentation.doi_in_catalogue": {
+    "denominator": 24,
+    "detail": {
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "criterion": "a DOI in the catalogue record",
+      "missing": {
+        "aop-builder": "no DOI in the catalogue record",
+        "aopsuite": "no DOI in the catalogue record",
+        "aopwiki_rdf_dashboard": "no DOI in the catalogue record",
+        "aopwikiapi": "no DOI in the catalogue record",
+        "mct8-dock": "no DOI in the catalogue record",
+        "molaopanalyser": "no DOI in the catalogue record",
+        "molaopbuilder": "no DOI in the catalogue record",
+        "qaop_app": "no DOI in the catalogue record",
+        "r_odaf": "no DOI in the catalogue record",
+        "robot": "no DOI in the catalogue record",
+        "sombie": "no DOI in the catalogue record",
+        "xploreaop": "no DOI in the catalogue record"
+      },
+      "not_checked": {},
+      "population": "developed_by_vhp in services.generated.json"
+    },
+    "run_date": "2026-12-20",
+    "value": 12
+  },
+  "consistency.documentation.licence_file": {
+    "denominator": 24,
+    "detail": {
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "criterion": "a licence file in that repository",
+      "missing": {
+        "aop-builder": "no licence file in VHP4Safety/aop-builder (confirmed by the GitHub API listing)",
+        "aopsuite": "no licence file in VHP4Safety/AOP-Suite (confirmed by the GitHub API listing)",
+        "arrayanalysis": "no licence file in arrayanalysis/ArrayAnalysis_Shiny (confirmed by the GitHub API listing)",
+        "llemy": "no source repository named in the catalogue record",
+        "oppbk_model": "no source repository named in the catalogue record",
+        "r_odaf": "no licence file in fcaiment/R-ODAF (confirmed by the GitHub API listing)",
+        "sombie": "no source repository named in the catalogue record",
+        "txg_mapr": "no source repository named in the catalogue record",
+        "wikipathways_aop": "no source repository named in the catalogue record"
+      },
+      "not_checked": {},
+      "population": "developed_by_vhp in services.generated.json"
+    },
+    "run_date": "2026-12-20",
+    "value": 15
+  },
+  "consistency.documentation.readme": {
+    "denominator": 24,
+    "detail": {
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "criterion": "a README in that repository",
+      "missing": {
+        "llemy": "no source repository named in the catalogue record",
+        "oppbk_model": "no source repository named in the catalogue record",
+        "sombie": "no source repository named in the catalogue record",
+        "txg_mapr": "no source repository named in the catalogue record",
+        "wikipathways_aop": "no source repository named in the catalogue record"
+      },
+      "not_checked": {},
+      "population": "developed_by_vhp in services.generated.json"
+    },
+    "run_date": "2026-12-20",
+    "value": 19
+  },
+  "consistency.documentation.resolving_doi": {
+    "denominator": 24,
+    "detail": {
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "criterion": "a DOI registered with the handle system",
+      "missing": {
+        "aop-builder": "no DOI in the catalogue record",
+        "aopsuite": "no DOI in the catalogue record",
+        "aopwiki_rdf_dashboard": "no DOI in the catalogue record",
+        "aopwikiapi": "no DOI in the catalogue record",
+        "mct8-dock": "no DOI in the catalogue record",
+        "molaopanalyser": "no DOI in the catalogue record",
+        "molaopbuilder": "no DOI in the catalogue record",
+        "qaop_app": "no DOI in the catalogue record",
+        "r_odaf": "no DOI in the catalogue record",
+        "robot": "no DOI in the catalogue record",
+        "sombie": "no DOI in the catalogue record",
+        "xploreaop": "no DOI in the catalogue record"
+      },
+      "not_checked": {},
+      "population": "developed_by_vhp in services.generated.json"
+    },
+    "run_date": "2026-12-20",
+    "value": 12
+  },
+  "consistency.documentation.source_repository": {
+    "denominator": 24,
+    "detail": {
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "criterion": "a public source repository named in the catalogue record",
+      "missing": {
+        "llemy": "the catalogue record names no source repository",
+        "oppbk_model": "the catalogue record names no source repository",
+        "sombie": "the catalogue record names no source repository",
+        "txg_mapr": "the catalogue record names no source repository",
+        "wikipathways_aop": "the catalogue record names no source repository"
+      },
+      "not_checked": {},
+      "population": "developed_by_vhp in services.generated.json"
+    },
+    "run_date": "2026-12-20",
+    "value": 19
+  },
+  "consistency.documentation.tutorial_page": {
+    "denominator": 24,
+    "detail": {
+      "catalogue": "commit 26993f32657ea4b6f4fcab58318700e98f3e1603",
+      "criterion": "a page that teaches the service, and that loads",
+      "met_on_a_refusing_page_only": [],
+      "met_on_tess_only": [
+        "pathvisio",
+        "r_odaf"
+      ],
+      "missing": {
+        "aop-builder": "the catalogue record names no page that teaches the service",
+        "oppbk_model": "the catalogue record names no page that teaches the service",
+        "txg_mapr": "the catalogue record names no page that teaches the service",
+        "vhp_glossary": "the catalogue record names no page that teaches the service",
+        "wikipathways_aop": "nothing the record offers teaches the service: TeSS lists 5 materials for 'WikiPathways', none mentioning ['AOP portal', 'aop.wikipathways.org'] (the term is broader than the service)",
+        "xploreaop": "the catalogue record names no page that teaches the service"
+      },
+      "not_checked": {},
+      "population": "developed_by_vhp in services.generated.json"
+    },
+    "run_date": "2026-12-20",
+    "value": 18
+  },
+  "contract.test_api_is_declared": {
+    "denominator": 28,
+    "detail": {
+      "applicable": 28,
+      "complete": true,
+      "not_passed": {},
+      "outcomes": {
+        "passed": 28
+      },
+      "population": "service"
+    },
+    "run_date": "2026-12-20",
+    "value": 28
+  },
+  "contract.test_example_request": {
+    "denominator": 28,
+    "detail": {
+      "applicable": 12,
+      "complete": true,
+      "not_passed": {
+        "aop-builder": "skipped",
+        "aopsuite": "skipped",
+        "aopwiki": "skipped",
+        "arrayanalysis": "skipped",
+        "expoportal": "skipped",
+        "flame": "skipped",
+        "llemy": "skipped",
+        "oppbk_model": "skipped",
+        "oqt_assistant": "skipped",
+        "pathvisio": "skipped",
+        "r_odaf": "skipped",
+        "toxtemp_assistant": "skipped",
+        "txg_mapr": "skipped",
+        "vhp_glossary": "skipped",
+        "wikipathways_aop": "skipped",
+        "xploreaop": "skipped"
+      },
+      "outcomes": {
+        "passed": 12,
+        "skipped": 16
+      },
+      "population": "service"
+    },
+    "run_date": "2026-12-20",
+    "value": 12
+  },
+  "contract.test_openapi_document_is_valid": {
+    "denominator": 28,
+    "detail": {
+      "applicable": 8,
+      "complete": true,
+      "not_passed": {
+        "aop-builder": "skipped",
+        "aopsuite": "skipped",
+        "aopwiki": "skipped",
+        "aopwiki_rdf_dashboard": "skipped",
+        "arrayanalysis": "skipped",
+        "cdkdepict": "skipped",
+        "expoportal": "skipped",
+        "flame": "skipped",
+        "llemy": "skipped",
+        "mct8-dock": "skipped",
+        "molaopanalyser": "skipped",
+        "oppbk_model": "skipped",
+        "oqt_assistant": "skipped",
+        "pathvisio": "skipped",
+        "r_odaf": "skipped",
+        "toxtemp_assistant": "skipped",
+        "txg_mapr": "skipped",
+        "vhp_glossary": "skipped",
+        "wikipathways_aop": "skipped",
+        "xploreaop": "skipped"
+      },
+      "outcomes": {
+        "passed": 8,
+        "skipped": 20
+      },
+      "population": "service"
+    },
+    "run_date": "2026-12-20",
+    "value": 8
+  },
+  "contract.test_sparql_endpoint_answers": {
+    "denominator": 28,
+    "detail": {
+      "applicable": 3,
+      "complete": true,
+      "not_passed": {
+        "aop-builder": "skipped",
+        "aopsuite": "skipped",
+        "aopwiki_rdf_dashboard": "skipped",
+        "aopwikiapi": "skipped",
+        "arrayanalysis": "skipped",
+        "bridgedb": "skipped",
+        "cdkdepict": "skipped",
+        "cplogd": "skipped",
+        "flame": "skipped",
+        "llemy": "skipped",
+        "mct8-dock": "skipped",
+        "molaopanalyser": "skipped",
+        "molaopbuilder": "skipped",
+        "oppbk_model": "skipped",
+        "oqt_assistant": "skipped",
+        "pathvisio": "skipped",
+        "qaop_app": "skipped",
+        "qsprpred": "skipped",
+        "r_odaf": "skipped",
+        "robot": "skipped",
+        "sombie": "skipped",
+        "toxtemp_assistant": "skipped",
+        "txg_mapr": "skipped",
+        "vhp_glossary": "skipped",
+        "xploreaop": "skipped"
+      },
+      "outcomes": {
+        "passed": 3,
+        "skipped": 25
+      },
+      "population": "service"
+    },
+    "run_date": "2026-12-20",
+    "value": 3
+  },
+  "metadata.test_has_doi": {
+    "denominator": 24,
+    "detail": {
+      "applicable": 24,
+      "complete": true,
+      "not_passed": {
+        "aop-builder": "failed",
+        "aopsuite": "failed",
+        "aopwiki_rdf_dashboard": "failed",
+        "aopwikiapi": "failed",
+        "mct8-dock": "failed",
+        "molaopanalyser": "failed",
+        "molaopbuilder": "failed",
+        "qaop_app": "failed",
+        "r_odaf": "failed",
+        "robot": "failed",
+        "sombie": "failed",
+        "xploreaop": "failed"
+      },
+      "outcomes": {
+        "failed": 12,
+        "passed": 12
+      },
+      "population": "developed_service"
+    },
+    "run_date": "2026-12-20",
+    "value": 12
+  },
+  "metadata.test_has_licence": {
+    "denominator": 24,
+    "detail": {
+      "applicable": 24,
+      "complete": true,
+      "not_passed": {
+        "aopsuite": "failed",
+        "oppbk_model": "failed",
+        "sombie": "failed",
+        "xploreaop": "failed"
+      },
+      "outcomes": {
+        "failed": 4,
+        "passed": 20
+      },
+      "population": "developed_service"
+    },
+    "run_date": "2026-12-20",
+    "value": 20
+  },
+  "metadata.test_has_partner": {
+    "denominator": 24,
+    "detail": {
+      "applicable": 24,
+      "complete": true,
+      "not_passed": {},
+      "outcomes": {
+        "passed": 24
+      },
+      "population": "developed_service"
+    },
+    "run_date": "2026-12-20",
+    "value": 24
+  },
+  "metadata.test_has_reachable_url": {
+    "denominator": 28,
+    "detail": {
+      "applicable": 28,
+      "complete": true,
+      "not_passed": {},
+      "outcomes": {
+        "passed": 28
+      },
+      "population": "service"
+    },
+    "run_date": "2026-12-20",
+    "value": 28
+  },
+  "metadata.test_link_still_resolves": {
+    "denominator": 26,
+    "detail": {
+      "applicable": 26,
+      "complete": true,
+      "not_passed": {
+        "dsld": "xfailed",
+        "fairspace": "failed"
+      },
+      "outcomes": {
+        "failed": 1,
+        "passed": 24,
+        "xfailed": 1
+      },
+      "population": "linked_service"
+    },
+    "run_date": "2026-12-20",
+    "value": 24
+  }
+}

@@ -1,0 +1,40 @@
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[aopwiki_rdf_dashboard] - aopwiki_rdf_dashboard: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[aopwikiapi] - aopwikiapi: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[mct8-dock] - mct8-dock: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[molaopanalyser] - molaopanalyser: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[molaopbuilder] - molaopbuilder: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[qaop_app] - qaop_app: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[r_odaf] - r_odaf: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[robot] - robot: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[sombie] - sombie: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_resolving_doi[xploreaop] - xploreaop: no DOI in the catalogue record; 12 of 24 project-developed services meet it today (a DOI registered with the handle system); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_tutorial_page[aop-builder] - aop-builder: the catalogue record names no page that teaches the service; 18 of 24 project-developed services meet it today (a page that teaches the service, and that loads); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_tutorial_page[oppbk_model] - oppbk_model: the catalogue record names no page that teaches the service; 18 of 24 project-developed services meet it today (a page that teaches the service, and that loads); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_tutorial_page[txg_mapr] - txg_mapr: the catalogue record names no page that teaches the service; 18 of 24 project-developed services meet it today (a page that teaches the service, and that loads); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_tutorial_page[vhp_glossary] - vhp_glossary: the catalogue record names no page that teaches the service; 18 of 24 project-developed services meet it today (a page that teaches the service, and that loads); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_tutorial_page[wikipathways_aop] - wikipathways_aop: nothing the record offers teaches the service: TeSS lists 5 materials for 'WikiPathways', none mentioning ['AOP portal', 'aop.wikipathways.org'] (the term is broader than the service); 18 of 24 project-developed services meet it today (a page that teaches the service, and that loads); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_consistency_documentation.py::test_every_vhp_service_has_a_tutorial_page[xploreaop] - xploreaop: the catalogue record names no page that teaches the service; 18 of 24 project-developed services meet it today (a page that teaches the service, and that loads); known gap since 2026-12-20
+XFAIL tests/reference/metadata/test_expoportal.py::test_the_rest_api_is_still_the_part_that_needs_a_key - the portal's REST API answers 401 without an account key, so the ontology list and the term search cannot be tested from outside; the SPARQL endpoint is the surface these tests read
+XFAIL tests/reference/metadata/test_interface_only_services.py::test_llemy_page_title_is_still_the_framework_default - the served page is titled 'Streamlit'; the app sets no page title of its own
+XFAIL tests/reference/metadata/test_robot.py::test_openapi_document_declares_the_login_it_enforces - the OpenAPI document does not fully describe GET /v1/form-spec/qaop; known gap since 2026-12-20
+FAILED tests/metadata/test_catalogue_fields.py::test_has_licence[aopsuite] - ...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_licence[oppbk_model]
+FAILED tests/metadata/test_catalogue_fields.py::test_has_licence[sombie] - As...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_licence[xploreaop]
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[aop-builder] - A...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[aopsuite] - Asse...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[aopwiki_rdf_dashboard]
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[aopwikiapi] - As...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[mct8-dock] - Ass...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[molaopanalyser]
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[molaopbuilder]
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[qaop_app] - Asse...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[r_odaf] - Assert...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[robot] - Asserti...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[sombie] - Assert...
+FAILED tests/metadata/test_catalogue_fields.py::test_has_doi[xploreaop] - Ass...
+FAILED tests/metadata/test_catalogue_fields.py::test_link_still_resolves[fairspace]
+FAILED tests/reference/aop-knowledge/test_vhp_glossary.py::test_ontology_content_type_matches_the_serialisation
+FAILED tests/reference/chem-omics/test_arrayanalysis_app.py::test_the_catalogue_version_matches_the_deployed_one
+FAILED tests/reference/metadata/test_consistency_case_pages.py::test_case_pages_carry_no_template_placeholders
+20 failed, 483 passed, 117 skipped, 3 deselected, 116 xfailed, 1 warning in 147.17s (0:02:27)
