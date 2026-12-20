@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "aops": 604,
+    "kers": 2393,
+    "key_events": 1611
+  },
+  "endpoint": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+  "named_graphs": [
+    "http://aopwiki.org/",
+    "http://aopwiki.org/servicedescription",
+    "http://aopwiki.org/void",
+    "http://www.openlinksw.com/schemas/virtrdf#",
+    "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples"
+  ],
+  "recorded": "2026-12-17",
+  "release": {
+    "created_on": "2026-12-14",
+    "version": "2026.12.14"
+  },
+  "tolerance": {
+    "relative": 0.1
+  }
+}

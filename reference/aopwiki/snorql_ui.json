@@ -1,0 +1,29 @@
+{
+  "assets": {
+    "assets/codemirror/sparql.js": {
+      "bytes": 6646,
+      "content_type": "text/javascript"
+    },
+    "assets/js/examples-index.js": {
+      "bytes": 15425,
+      "content_type": "text/javascript"
+    },
+    "assets/js/sparql.js": {
+      "bytes": 20066,
+      "content_type": "text/javascript"
+    }
+  },
+  "bytes": 10274,
+  "example_queries": 61,
+  "examples_graph": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples",
+  "recorded": "2026-12-20",
+  "release": {
+    "created_on": "2026-12-19",
+    "version": "2026.12.19"
+  },
+  "title": "AOP-Wiki RDF Explorer",
+  "tolerance": {
+    "relative": 0.1
+  },
+  "ui": "https://aopwiki.rdf.bigcat-bioinformatics.org/"
+}

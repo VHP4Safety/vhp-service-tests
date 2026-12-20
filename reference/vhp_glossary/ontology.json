@@ -1,0 +1,25 @@
+{
+  "classes": 477,
+  "endpoint": "https://glossary.vhp4safety.nl/glossary.owl",
+  "recorded": "2026-12-20",
+  "release": {
+    "content_type": "application/rdf+xml",
+    "etag": "W/\"6afed434-2b668\"",
+    "last_modified": "Thu, 19 Nov 2026 10:49:24 GMT",
+    "serialisation": "text/turtle"
+  },
+  "terms": {
+    "VHP0000023": {
+      "abbreviation": "AOP",
+      "label": "Adverse Outcome Pathway"
+    },
+    "VHP0000156": {
+      "abbreviation": null,
+      "label": "Toxicodynamics (Process Flow Step)"
+    }
+  },
+  "tolerance": {
+    "relative": 0.1
+  },
+  "vhp_identifiers": 419
+}

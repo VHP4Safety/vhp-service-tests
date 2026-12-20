@@ -1,0 +1,34 @@
+{
+  "_comment": [
+    "GET the README of VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant and the root listing of the repository, 2026-12-20.",
+    "The catalogue record of the O-QT assistant points at a source repository, not at a deployed instance: there is nothing running to probe. What can be checked is that the repository is public and still documents the tool, which is also what the documentation criteria ask of it.",
+    "Recorded as no-api on purpose: this is not a service that is down, it is a service that is not deployed."
+  ],
+  "recorded": "2026-12-20",
+  "release": {
+    "repository": "VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant",
+    "branch": "main"
+  },
+  "readme_status": 200,
+  "readme_markers": [
+    "Installation",
+    "QSAR Toolbox",
+    "Usage",
+    "VHP4Safety"
+  ],
+  "readme_headings": [
+    "\ud83e\uddea O-QT: The OECD QSAR Toolbox AI Assistant",
+    "\u26a0\ufe0f Critical Requirement: The OECD QSAR Toolbox API",
+    "Features",
+    "What's New in v1.0.0",
+    "Quickstart",
+    "Installation and Usage Guide",
+    "URL of your running QSAR Toolbox API.",
+    "Replace <IP_ADDRESS_OF_WINDOWS_PC> with the actual IP address.",
+    "Provide ONE of the following API keys",
+    "OPENROUTER_API_KEY=\"...\"",
+    "Optional: Set to \"1\" to redact the API URL in generated PDFs",
+    "OQT_REDACT_PDF_URLS=1"
+  ],
+  "root_files": []
+}

@@ -1,0 +1,68 @@
+# Predictive model services (group "models"): QSPRpred, qAOP-App, MCT8 docking, SOM Prediction,
+# OP PBK model. Only settings that services.yaml does not already carry.
+
+qsprpred:
+  reference:
+    models_endpoint: https://qsprpred.cloud.vhp4safety.nl/api/v1/models
+    predict_endpoint: https://qsprpred.cloud.vhp4safety.nl/api/v1/predict
+    # Aspirin: small, cheap, and the example the service's own OpenAPI document uses.
+    probe_smiles: CC(=O)OC1=CC=CC=C1C(=O)O
+    probe_models: [TRalpha, TRbeta]
+
+qaop_app:
+  # services.yaml has the OpenAPI document but no example request; /api/v1/health is the cheapest
+  # documented GET.
+  example:
+    path: https://qaop.vhp4safety.nl/api/v1/health
+    content_type: application/json
+  reference:
+    predict_endpoint: https://qaop.vhp4safety.nl/api/v1/predict
+    ranges_endpoint: https://qaop.vhp4safety.nl/api/v1/ranges
+    # The calibrated in vivo point: cisplatin 5 mg/kg at 672 h, the only dose at which
+    # histopathology was scored, so the request comes back without warnings.
+    probe: {model_type: invivo, dose: 5, time: 672, simulation_count: 250}
+
+mct8-dock:
+  # services.yaml records this service as api: none, which is wrong: it serves a documented JSON
+  # API (POST /api, GET /api/receptor, GET /api/binding_site, GET /api/pose/{id}), described in the
+  # Documentation tab of its own front page. Left uncorrected here because services.yaml is shared;
+  # see reports/models.md.
+  docs: https://mct8-docking.vhp4safety.nl/#documentation
+  example:
+    path: https://mct8-docking.vhp4safety.nl/api/binding_site
+    content_type: application/json
+  reference:
+    dock_endpoint: https://mct8-docking.vhp4safety.nl/api
+    receptor_endpoint: https://mct8-docking.vhp4safety.nl/api/receptor
+    binding_site_endpoint: https://mct8-docking.vhp4safety.nl/api/binding_site
+    # Ethanol at the lowest search settings the UI allows: a docking run that finishes in seconds.
+    probe_smiles: CCO
+    probe_params: {num_modes: 1, exhaustiveness: 2, autobox_add: 6.0, cnn: none}
+
+sombie:
+  # Not in services.yaml. The catalogue points only at the Colab notebook, but that notebook calls
+  # a live REST service, which is what is actually testable.
+  group: models
+  api: rest
+  service_base: https://sombie.cloud.vhp4safety.nl
+  swagger: https://sombie.cloud.vhp4safety.nl/swagger.json
+  docs: https://sombie.cloud.vhp4safety.nl/ui
+  notebook: https://raw.githubusercontent.com/VHP4Safety/vhp4safety-docs/main/tutorials/sombie/site_of_metabolism_prediction.ipynb
+  example:
+    path: https://sombie.cloud.vhp4safety.nl/smartcyp_info
+    content_type: application/json
+  reference:
+    smartcyp_endpoint: https://sombie.cloud.vhp4safety.nl/smartcyp
+    info_endpoint: https://sombie.cloud.vhp4safety.nl/smartcyp_info
+    spores_info_endpoint: https://sombie.cloud.vhp4safety.nl/spores_info
+    notebook_url: https://raw.githubusercontent.com/VHP4Safety/vhp4safety-docs/main/tutorials/sombie/site_of_metabolism_prediction.ipynb
+    # Toluene: the smallest molecule with an unambiguous site of metabolism (the benzylic methyl).
+    probe_smiles: Cc1ccccc1
+
+oppbk_model:
+  # Not in services.yaml. A Shiny dashboard: the model runs over Shiny's websocket protocol, so
+  # there is nothing an HTTP client can call. The served page is the only testable surface.
+  group: models
+  api: none
+  reference:
+    page: http://oppbk.cloud.vhp4safety.nl/

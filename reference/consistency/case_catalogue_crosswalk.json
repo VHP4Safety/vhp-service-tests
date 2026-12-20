@@ -1,0 +1,403 @@
+{
+  "_comment": [
+    "Catalogue records in catalogue/docs/service against the `type: tool` nodes of the three case-study configuration files that drive the platform's case pages, recorded 2026-12-20.",
+    "The case configurations are read from the public ui-casestudy-config repository, so the comparison runs anywhere; the catalogue side is the copy vendored in this repository, so the left-hand side is fixed until the vendored catalogue is refreshed.",
+    "Three mismatches are recorded. `orphans`: a tool named on a case page with no catalogue record of any kind, so no query over the catalogue can find it. `unlinked`: a catalogue record that no case page names and that claims no case study through its regulatory-question flags. `claimed_not_shown`: a record that claims a case study but is named on no case page.",
+    "`flag_mismatch` holds the records whose regulatory-question flags disagree with the cases that actually name them, in either direction.",
+    "`resolved_as_method` is not a fault: those labels carry an id that belongs to the assay and method catalogue in the same repository rather than to the service catalogue. They are listed so the orphan count is not inflated by them.",
+    "`placeholders` are template leftovers still shown on a case page. `named_without_id` is a label that matches the name of a catalogued service, on a node that carries no id: the record exists but the page cannot link to it."
+  ],
+  "recorded": "2026-12-20",
+  "release": {
+    "catalogue_pin": "54 files sha256:76a78d8ce612",
+    "case_config_source": "https://raw.githubusercontent.com/VHP4Safety/ui-casestudy-config/main/",
+    "case_studies": [
+      "kidney",
+      "parkinson",
+      "thyroid"
+    ]
+  },
+  "catalogue_record_count": 53,
+  "method_record_count": 21,
+  "method_ids": [
+    "5_cfda_assay_to_determine_cytotoxicity",
+    "alamar_blue_assay_for_detection_of_mitochondrial_activity",
+    "cell_titer_fluor",
+    "cellrox__green_reagent_for_oxidative_stress_detection",
+    "celltiter_glo_20_assay_for_detection_of_cellular_atp_content",
+    "cytotoxicity_detection_kitplusldh",
+    "h2dcfda_am_assay_for_detection_of_oxidative_stress_production",
+    "immunofluorescent_detection_of_collagen___1",
+    "intestine",
+    "intracellular_measurements",
+    "kim_1_staining",
+    "lactate_assay",
+    "ldh_activity_assay_to_determine_cell_death",
+    "lysotracker_green_dnd_26",
+    "method-148",
+    "mitoprobe_jc_1_assay_kit",
+    "mitotracker_deep_red_fm_assay",
+    "p_gp_staining",
+    "real_time_polymerase_chain_reaction",
+    "resazurine_assay",
+    "rna_sequencing"
+  ],
+  "method_ids_source": "local checkout beside service",
+  "case_tool_node_counts": {
+    "kidney": 29,
+    "parkinson": 7,
+    "thyroid": 23
+  },
+  "named_by_case": {
+    "kidney": [
+      "farmacokompas",
+      "gscholar",
+      "qaop_app",
+      "sysrev"
+    ],
+    "parkinson": [
+      "aopwiki",
+      "proast",
+      "qsprpred",
+      "sysrev",
+      "wikipathways_aop"
+    ],
+    "thyroid": [
+      "bridgedb",
+      "danish_qsar_database",
+      "dsld",
+      "ema_documents",
+      "endocrine_disruptome",
+      "mct8-dock",
+      "oqt_assistant",
+      "qaop_app",
+      "qsprpred",
+      "sysrev",
+      "wikipathways_aop"
+    ]
+  },
+  "resolved_as_method": [
+    {
+      "case": "kidney",
+      "label": "CellROX\u2122 Green Reagent for oxidative stress detection",
+      "id": "cellrox__green_reagent_for_oxidative_stress_detection"
+    },
+    {
+      "case": "kidney",
+      "label": "CellTiter Fluor",
+      "id": "cell_titer_fluor"
+    },
+    {
+      "case": "kidney",
+      "label": "Cytotoxicity detection KitPlus",
+      "id": "cytotoxicity_detection_kitplusldh"
+    },
+    {
+      "case": "kidney",
+      "label": "LysoTracker Green DND-26",
+      "id": "lysotracker_green_dnd_26"
+    },
+    {
+      "case": "kidney",
+      "label": "Mitotracker Deep RED FM assay",
+      "id": "mitotracker_deep_red_fm_assay"
+    },
+    {
+      "case": "kidney",
+      "label": "P-GP inhibitie",
+      "id": "p_gp_staining"
+    },
+    {
+      "case": "kidney",
+      "label": "RNA-seq",
+      "id": "rna_sequencing"
+    },
+    {
+      "case": "thyroid",
+      "label": "inTESTine\u2122 model",
+      "id": "intestine"
+    }
+  ],
+  "placeholders": [
+    {
+      "case": "kidney",
+      "label": "Tool A - Short description"
+    },
+    {
+      "case": "kidney",
+      "label": "Tool B - Short description"
+    },
+    {
+      "case": "thyroid",
+      "label": "Placeholder 10"
+    },
+    {
+      "case": "thyroid",
+      "label": "Placeholder text"
+    }
+  ],
+  "named_without_id": [
+    {
+      "case": "kidney",
+      "label": "Farmacotherapeutisch Kompas",
+      "declared_id": null,
+      "catalogue_id": "farmacokompas"
+    },
+    {
+      "case": "thyroid",
+      "label": "QSPRpred",
+      "declared_id": null,
+      "catalogue_id": "qsprpred"
+    }
+  ],
+  "orphans": [
+    {
+      "case": "kidney",
+      "label": "CalceinAM Assay",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Cell viability data",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Clinical data",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Immunofluorescent detection of collagen-1",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "In vitro models",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Lactate assay",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "MitoSox RED assay",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "PBK cisplatin model",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Pubmed",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "QIVIVE - quantitative in vitro to in vivo extrapolations",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Resazurine assay",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "TDM-monographics",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Toxicity marker imaging",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "Transmembrane transport of TAC",
+      "declared_id": null
+    },
+    {
+      "case": "kidney",
+      "label": "pHrodo\u2122 Red and Green AM Intracellular pH Indicator Dyes",
+      "declared_id": null
+    },
+    {
+      "case": "parkinson",
+      "label": "Epidemiological data",
+      "declared_id": null
+    },
+    {
+      "case": "parkinson",
+      "label": "Phys PBK model",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "BDNF protein expression",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "ELISA",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "KLF9 and BDNF gene expression",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "MEA",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "Neuronal network activity",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "PBK silychristin model",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "PubMed",
+      "declared_id": null
+    },
+    {
+      "case": "thyroid",
+      "label": "qPCR",
+      "declared_id": null
+    }
+  ],
+  "unlinked": [
+    "aop-builder",
+    "aopsuite",
+    "aopwiki_rdf_dashboard",
+    "aopwikiapi",
+    "arrayanalysis",
+    "asreview",
+    "biomodels",
+    "biotransformer",
+    "bmdexpress_3",
+    "cdk",
+    "cdkdepict",
+    "celldesigner",
+    "comptox",
+    "copasi",
+    "cplogd",
+    "decimer",
+    "expoportal",
+    "fairdomhub",
+    "fairspace",
+    "flame",
+    "jrc_data_catalogue",
+    "llemy",
+    "molaopanalyser",
+    "molaopbuilder",
+    "ontox_physiological_maps",
+    "oppbk_model",
+    "opsin",
+    "pathvisio",
+    "r_odaf",
+    "robot",
+    "txg_mapr",
+    "xploreaop"
+  ],
+  "claimed_not_shown": [
+    "google",
+    "oecd_qsar_toolbox",
+    "sombie",
+    "toxtemp_assistant",
+    "vhp_glossary",
+    "wikibase"
+  ],
+  "flag_mismatch": [
+    {
+      "id": "aopwiki",
+      "named_on": [
+        "parkinson"
+      ],
+      "claims": [
+        "thyroid"
+      ]
+    },
+    {
+      "id": "bridgedb",
+      "named_on": [
+        "thyroid"
+      ],
+      "claims": []
+    },
+    {
+      "id": "gscholar",
+      "named_on": [
+        "kidney"
+      ],
+      "claims": [
+        "thyroid"
+      ]
+    },
+    {
+      "id": "mct8-dock",
+      "named_on": [
+        "thyroid"
+      ],
+      "claims": []
+    },
+    {
+      "id": "oqt_assistant",
+      "named_on": [
+        "thyroid"
+      ],
+      "claims": [
+        "parkinson",
+        "thyroid"
+      ]
+    },
+    {
+      "id": "proast",
+      "named_on": [
+        "parkinson"
+      ],
+      "claims": [
+        "kidney",
+        "parkinson"
+      ]
+    },
+    {
+      "id": "qaop_app",
+      "named_on": [
+        "kidney",
+        "thyroid"
+      ],
+      "claims": []
+    },
+    {
+      "id": "sysrev",
+      "named_on": [
+        "kidney",
+        "parkinson",
+        "thyroid"
+      ],
+      "claims": []
+    },
+    {
+      "id": "wikipathways_aop",
+      "named_on": [
+        "parkinson",
+        "thyroid"
+      ],
+      "claims": [
+        "thyroid"
+      ]
+    }
+  ]
+}

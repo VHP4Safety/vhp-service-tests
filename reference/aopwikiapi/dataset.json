@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "aops": 604,
+    "chemicals": 443,
+    "genes": 2758,
+    "kers": 2393,
+    "key_events": 1611,
+    "stressors": 768
+  },
+  "endpoint": "https://aopwiki.rdf.bigcat-bioinformatics.org/api/v1/dataset",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "recorded": "2026-12-17",
+  "release": {
+    "created_on": "2026-12-14",
+    "header": "2026.12.14-ff4e699",
+    "version": "2026.12.14"
+  },
+  "sparql_endpoint": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+  "tolerance": {
+    "relative": 0.1
+  }
+}

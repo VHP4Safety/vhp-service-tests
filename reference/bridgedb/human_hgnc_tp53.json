@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "GET /Human/xrefs/H/TP53/{targetSystemCode} on https://bridgedb.cloud.vhp4safety.nl/.",
+    "Pinned to gene_mapping_release in releases.json (Ensembl 111, built 20241022).",
+    "The Ensembl and Entrez Gene mappings are one-to-one and are asserted exactly.",
+    "UniProt is one-to-many because every splice isoform of TP53 has its own accession, so the",
+    "canonical accession is asserted exactly and the isoform count only within a tolerance: a new",
+    "Ensembl release adds or drops isoforms without anything being wrong."
+  ],
+  "recorded": "2026-12-17",
+  "query": {"organism": "Human", "systemCode": "H", "identifier": "TP53"},
+  "targets": {
+    "En": {
+      "datasource": "Ensembl",
+      "identifiers": ["ENSG00000141510"]
+    },
+    "L": {
+      "datasource": "Entrez Gene",
+      "identifiers": ["7157"]
+    },
+    "S": {
+      "datasource": "Uniprot-TrEMBL",
+      "must_contain": ["P04637"],
+      "count": 15,
+      "count_tolerance": 5
+    }
+  },
+  "total_xrefs_all_targets": 609,
+  "total_xrefs_tolerance": 60
+}

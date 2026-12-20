@@ -1,0 +1,47 @@
+{
+  "endpoint": "POST /api/v1/predict",
+  "input_name": "aspirin (acetylsalicylic acid)",
+  "predictions": {
+    "TRalpha": {
+      "applicability_domain": {
+        "supported": true,
+        "within": true
+      },
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)",
+      "value": 5.9989,
+      "value_type": "pchembl"
+    },
+    "TRbeta": {
+      "applicability_domain": {
+        "supported": true,
+        "within": false
+      },
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)",
+      "value": 6.3613,
+      "value_type": "pchembl"
+    }
+  },
+  "recorded": "2026-12-17",
+  "release": {
+    "api_version": "1.0.0",
+    "name": "qsprpred-docker",
+    "qsprpred_version": "3.1.1",
+    "version": "1.1.0"
+  },
+  "request": {
+    "models": [
+      "TRalpha",
+      "TRbeta"
+    ],
+    "smiles": [
+      "CC(=O)OC1=CC=CC=C1C(=O)O"
+    ]
+  },
+  "standardized_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "tolerance": {
+    "note": "Random-forest inference is deterministic; the tolerance absorbs a rounding or descriptor-version change, not a retrained model.",
+    "value_abs": 0.05
+  }
+}

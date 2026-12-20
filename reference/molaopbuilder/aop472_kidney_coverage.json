@@ -1,0 +1,146 @@
+{
+ "aop": {
+  "aop_id": "AOP 472",
+  "aop_title": "DNA adduct formation leading to kidney failure",
+  "go_ke_count": 7,
+  "ke_count": 9,
+  "mapped_ke_count": 8,
+  "reactome_ke_count": 7,
+  "wikipathways_ke_count": 8
+ },
+ "endpoint": "GET /api/v1/aops?q=kidney+failure",
+ "go_bp_by_key_event": {
+  "endpoint": "GET /api/v1/go-mappings?ke_id=<key event>",
+  "key_events_with_go": 7,
+  "mapping_count": 8,
+  "mappings": {
+   "KE 1097": [
+    [
+     "GO:0097300",
+     "programmed necrotic cell death",
+     "medium"
+    ]
+   ],
+   "KE 1115": [
+    [
+     "GO:0072593",
+     "reactive oxygen species metabolic process",
+     "high"
+    ],
+    [
+     "GO:1903409",
+     "reactive oxygen species biosynthetic process",
+     "high"
+    ]
+   ],
+   "KE 1194": [
+    [
+     "GO:0006974",
+     "DNA damage response",
+     "high"
+    ]
+   ],
+   "KE 1392": [
+    [
+     "GO:0006979",
+     "response to oxidative stress",
+     "high"
+    ]
+   ],
+   "KE 149": [
+    [
+     "GO:0006954",
+     "inflammatory response",
+     "high"
+    ]
+   ],
+   "KE 177": [
+    [
+     "GO:0007005",
+     "mitochondrion organization",
+     "medium"
+    ]
+   ],
+   "KE 1825": [
+    [
+     "GO:0008219",
+     "cell death",
+     "high"
+    ]
+   ],
+   "KE 373": []
+  },
+  "note": "Recorded per key event, not per AOP: /go-mappings accepts no aop_id parameter, unlike /mappings and /reactome-mappings. Asking it for one AOP returns the whole collection with HTTP 200, which is why the GO side of this case is pinned key event by key event. The key events are the eight of AOP 472 that carry any mapping.",
+  "recorded": "2026-12-20",
+  "unsupported_aop_filter": {
+   "note": "What GET /api/v1/go-mappings?aop_id=AOP 472 actually returns: the unfiltered collection. Recorded so that the day the filter is implemented, the test fails and says to re-record this block as a per-AOP query.",
+   "returns_whole_collection": true
+  }
+ },
+ "note": "AOP 472 is the kidney case the deliverable's end-to-end test runs on.",
+ "per_resource": {
+  "reactome": {
+   "identifiers": [
+    "R-HSA-204174",
+    "R-HSA-3299685",
+    "R-HSA-449147",
+    "R-HSA-5218859",
+    "R-HSA-5633008",
+    "R-HSA-5693565",
+    "R-HSA-611105",
+    "R-HSA-622312",
+    "R-HSA-73894",
+    "R-HSA-9818027"
+   ],
+   "key_events": [
+    "KE 1097",
+    "KE 1115",
+    "KE 1194",
+    "KE 1392",
+    "KE 149",
+    "KE 177",
+    "KE 1825"
+   ],
+   "mapping_count": 10
+  },
+  "wikipathways": {
+   "identifiers": [
+    "WP111",
+    "WP1772",
+    "WP2513",
+    "WP254",
+    "WP3941",
+    "WP408",
+    "WP408",
+    "WP4313",
+    "WP4324",
+    "WP453",
+    "WP4753",
+    "WP4923",
+    "WP5241",
+    "WP530",
+    "WP5477",
+    "WP5477",
+    "WP5507",
+    "WP623",
+    "WP707",
+    "WP78"
+   ],
+   "key_events": [
+    "KE 1097",
+    "KE 1115",
+    "KE 1194",
+    "KE 1392",
+    "KE 149",
+    "KE 177",
+    "KE 1825",
+    "KE 373"
+   ],
+   "mapping_count": 20
+  }
+ },
+ "recorded": "2026-12-17",
+ "release": {
+  "service_version": "2.10.0"
+ }
+}

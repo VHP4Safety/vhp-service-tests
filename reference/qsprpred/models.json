@@ -1,0 +1,111 @@
+{
+  "endpoint": "GET /api/v1/models",
+  "models": [
+    {
+      "algorithm": "XGBClassifier",
+      "applicability_domain_supported": true,
+      "case_study": "pd",
+      "name": "4or2_final",
+      "requires_docking": true,
+      "supports_batch_api": false,
+      "target_property_name": "active",
+      "task": "SINGLECLASS",
+      "unit": null
+    },
+    {
+      "algorithm": "XGBClassifier",
+      "applicability_domain_supported": true,
+      "case_study": "pd",
+      "name": "8t6j_b_final",
+      "requires_docking": true,
+      "supports_batch_api": false,
+      "target_property_name": "active",
+      "task": "SINGLECLASS",
+      "unit": null
+    },
+    {
+      "algorithm": "RandomForestRegressor",
+      "applicability_domain_supported": false,
+      "case_study": "archived",
+      "name": "P31644_RF_Model",
+      "requires_docking": false,
+      "supports_batch_api": true,
+      "target_property_name": "pchembl_value_Median",
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)"
+    },
+    {
+      "algorithm": "RandomForestRegressor",
+      "applicability_domain_supported": false,
+      "case_study": "archived",
+      "name": "P41594_Allosteric_RF_Model",
+      "requires_docking": false,
+      "supports_batch_api": true,
+      "target_property_name": "pchembl_value_Median",
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)"
+    },
+    {
+      "algorithm": "RandomForestRegressor",
+      "applicability_domain_supported": false,
+      "case_study": "archived",
+      "name": "P41594_Orthosteric_RF_Model",
+      "requires_docking": false,
+      "supports_batch_api": true,
+      "target_property_name": "pchembl_value_Median",
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)"
+    },
+    {
+      "algorithm": "RandomForestRegressor",
+      "applicability_domain_supported": false,
+      "case_study": "archived",
+      "name": "Q13224_RF_Model",
+      "requires_docking": false,
+      "supports_batch_api": true,
+      "target_property_name": "pchembl_value_Median",
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)"
+    },
+    {
+      "algorithm": "RandomForestRegressor",
+      "applicability_domain_supported": false,
+      "case_study": "archived",
+      "name": "Q13255_Allosteric_RF_Model",
+      "requires_docking": false,
+      "supports_batch_api": true,
+      "target_property_name": "pchembl_value_Median",
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)"
+    },
+    {
+      "algorithm": "RandomForestRegressor",
+      "applicability_domain_supported": true,
+      "case_study": "thyroid",
+      "name": "TRalpha",
+      "requires_docking": false,
+      "supports_batch_api": true,
+      "target_property_name": "pchembl_value_Mean",
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)"
+    },
+    {
+      "algorithm": "RandomForestRegressor",
+      "applicability_domain_supported": true,
+      "case_study": "thyroid",
+      "name": "TRbeta",
+      "requires_docking": false,
+      "supports_batch_api": true,
+      "target_property_name": "pchembl_value_Mean",
+      "task": "REGRESSION",
+      "unit": "-log10(mol/L)"
+    }
+  ],
+  "recorded": "2026-12-17",
+  "release": {
+    "api_version": "1.0.0",
+    "name": "qsprpred-docker",
+    "qsprpred_version": "3.1.1",
+    "version": "1.1.0"
+  }
+}

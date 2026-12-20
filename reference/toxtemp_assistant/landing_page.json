@@ -1,0 +1,26 @@
+{
+  "_comment": [
+    "GET the landing page of ToxTempAssistant, 2026-12-20.",
+    "The service is a Django application behind a login, so the landing page is the login page. It is server-rendered and carries what the tool is for, which is the part a test outside the login can assert. Nothing of a drafted ToxTemp can be reached without an account.",
+    "The markers are asserted as substrings of the served HTML; they are the title, the strapline, the two sign-in affordances and the funding line."
+  ],
+  "recorded": "2026-12-20",
+  "release": {
+    "note": "the landing page carries no version string"
+  },
+  "page_status": 200,
+  "page_title": "ToxTempAssistant | LLM-assisted ToxTemp (OECD GD211) drafting",
+  "page_markers": [
+    "ToxTemp",
+    "Draft ToxTemp test method descriptions from your documents",
+    "About ToxTempAssistant",
+    "Email or ORCID iD",
+    "Supported by"
+  ],
+  "login_required": true,
+  "gap": {
+    "what": "a ToxTemp drafted from a fixed document, compared with a recorded draft",
+    "why_not_tested": "every working route needs an account; there is no anonymous route, and the drafting step is a language model whose output is not reproducible",
+    "status": "documented gap, not automated"
+  }
+}

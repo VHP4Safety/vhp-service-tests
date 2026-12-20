@@ -1,0 +1,103 @@
+{
+ "endpoint": "GET /exports/gmt/{ke-wp,ke-go,ke-reactome}",
+ "non_human_symbols": {
+  "known": {
+   "ke-go": {},
+   "ke-reactome": {
+    "KE149_Increase_Inflammation_R-HSA-449147": [
+     "8"
+    ],
+    "KE149_Increase_Inflammation_R-HSA-622312": [
+     "fliC",
+     "fljB",
+     "hly",
+     "prgJ"
+    ]
+   },
+   "ke-wp": {}
+  },
+  "note": "A gene set is meant to be human HGNC symbols. Two Reactome sets are not: one begins with a member literally named 8, and one ends with four bacterial genes, both from Reactome's own participant lists. They are recorded as the known exceptions, not pinned as correct: the test allows them and fails on a new one, so an upstream fix passes and a new leak does not. A symbol counts as suspect when it does not start with an upper-case letter, which leaves legitimate symbols such as C9orf72 alone.",
+  "recorded": "2026-12-20"
+ },
+ "note": "export-revision and source-fingerprint are the builder's own pins: the fingerprint carries the number of approved mappings and a digest of the annotation files behind them. A change in either is the signal to re-record. The 'generated' header is a timestamp and is deliberately not pinned.",
+ "recorded": "2026-12-17",
+ "release": {
+  "service_version": "2.10.0"
+ },
+ "resources": {
+  "ke-go": {
+   "export_revision": "2e690f3cbc1e44b6",
+   "gene_set_count": 343,
+   "reference_gene_sets": {
+    "KE1115_Increase_Reactive_oxygen_species_GO:0072593": {
+     "description": "reactive oxygen species metabolic process",
+     "gene_count": 75,
+     "gene_fingerprint": "ccc71b7a8c07df3a",
+     "sentinel_genes": [
+      "ACOX1",
+      "ALOX12",
+      "APOA4"
+     ]
+    },
+    "KE1115_Increase_Reactive_oxygen_species_GO:1903409": {
+     "description": "reactive oxygen species biosynthetic process",
+     "gene_count": 15,
+     "gene_fingerprint": "3481752d58bb0018",
+     "sentinel_genes": [
+      "ACOX1",
+      "CYBA",
+      "DUOX1"
+     ]
+    }
+   },
+   "resource": "KE-GO",
+   "source_fingerprint": "358:e91093cde794aee6b586fdfc3e2b3b76|go_bp_gene_annotations.json:1825563:1794436328471200006;go_bp_gene_annotations_propagated.json:8297174:1794436321817177889;go_bp_hierarchy.json:12628175:1794436323055491775;go_mf_gene_annotations.json:1111802:1794438655801066128;go_mf_gene_annotations_propagated.json:2539177:1794438653609161586;go_mf_hierarchy.json:3677089:1794438653971490947"
+  },
+  "ke-reactome": {
+   "export_revision": "2b61404b3a49e1d0",
+   "gene_set_count": 13,
+   "reference_gene_sets": {
+    "KE1115_Increase_Reactive_oxygen_species_R-HSA-3299685": {
+     "description": "Detoxification of Reactive Oxygen Species",
+     "gene_count": 37,
+     "gene_fingerprint": "e70b005711667106",
+     "sentinel_genes": [
+      "AQP8",
+      "ATOX1",
+      "ATP7A"
+     ]
+    }
+   },
+   "resource": "KE-REACTOME",
+   "source_fingerprint": "13:a7a1ca254da13e94630e2051549c6572|reactome_gene_annotations.json:1195973:1794429302464181617"
+  },
+  "ke-wp": {
+   "export_revision": "dbac37a2a36aa99b",
+   "gene_set_count": 455,
+   "reference_gene_sets": {
+    "KE1115_Increase_Reactive_oxygen_species_WP408": {
+     "description": "Oxidative stress response",
+     "gene_count": 33,
+     "gene_fingerprint": "2957010d440623d8",
+     "sentinel_genes": [
+      "CAT",
+      "CYBB",
+      "CYP1A1"
+     ]
+    },
+    "KE1115_Increase_Reactive_oxygen_species_WP5477": {
+     "description": "Molecular pathway for oxidative stress",
+     "gene_count": 49,
+     "gene_fingerprint": "3f26f625b11cb613",
+     "sentinel_genes": [
+      "AKT1",
+      "ATF2",
+      "ATR"
+     ]
+    }
+   },
+   "resource": "KE-WP",
+   "source_fingerprint": "455:7f80fbb634b7555c75059f94306dc98f|"
+  }
+ }
+}

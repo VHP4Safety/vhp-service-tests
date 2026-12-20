@@ -1,0 +1,89 @@
+# Reference-test configuration for the AOP knowledge stack (group key: aop-knowledge).
+#
+# Merged into services.yaml by vhptests.load_config(); keys here extend a service's record and
+# never replace it. Only settings that services.yaml does not already carry belong here.
+#
+# The data behind these services moves on a schedule, so every golden file records the release it
+# was taken from and the tests compare against that release:
+#
+#   AOP-Wiki RDF        reloaded weekly; release in pav:version of
+#                       <https://aopwiki.rdf.bigcat-bioinformatics.org/AOPWikiRDF>
+#                       in graph http://aopwiki.org/void. Serves the Snorql UI and the REST API.
+#   dashboard           reads quarterly snapshots from its own multi-version endpoint
+#                       (aopwiki-multirdf.vhp4safety.nl), so its release is a snapshot date and
+#                       not the weekly reload.
+#   WikiPathways RDF    release is the dated void:Dataset in graph
+#                       <http://rdf.wikipathways.org/graph/void>, e.g. .../20261210/rdf/.
+#   glossary            a static ontology file served next to the rendered pages; pinned by
+#                       Last-Modified and ETag.
+#
+# count_tolerance is the fraction by which a live count may differ from the recorded one before
+# the test fails. Entity counts grow with every reload, so they are checked loosely; the
+# membership of one endorsed AOP, and the labels of named glossary terms, are checked exactly.
+
+aopwiki:
+  reference_group: aop-knowledge
+  sparql: https://aopwiki.rdf.bigcat-bioinformatics.org/sparql
+  ui: https://aopwiki.rdf.bigcat-bioinformatics.org/
+  # The Snorql explorer is a client-side page: it holds no data itself, and its query editor,
+  # endpoint box and example browser only work if these three scripts are served with it. They are
+  # fetched so that a deploy which lost its assets reads as broken rather than as a page of 200s.
+  ui_assets:
+    - assets/js/sparql.js
+    - assets/js/examples-index.js
+    - assets/codemirror/sparql.js
+  # The curated example queries the explorer offers live in the endpoint itself, as SHACL
+  # sh:select in a .well-known graph, so they are checked over SPARQL and not by scraping the page.
+  examples_graph: https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples
+  void_graph: http://aopwiki.org/void
+  void_dataset: https://aopwiki.rdf.bigcat-bioinformatics.org/AOPWikiRDF
+  # AOP 42, "Inhibition of Thyroperoxidase and Subsequent Adverse Neurodevelopmental Outcomes in
+  # Mammals": OECD-endorsed and no longer under curation, so its key events and relationships are
+  # a fixed answer that a weekly reload must not change.
+  reference_aop: 42
+  count_tolerance: 0.10
+
+aopwikiapi:
+  reference_group: aop-knowledge
+  api_base: https://aopwiki.rdf.bigcat-bioinformatics.org/api
+  openapi: https://aopwiki.rdf.bigcat-bioinformatics.org/api/openapi.json
+  example:
+    path: https://aopwiki.rdf.bigcat-bioinformatics.org/api/v1/dataset
+    content_type: application/json
+  reference_aop: 42
+  count_tolerance: 0.10
+
+aopwiki_rdf_dashboard:
+  reference_group: aop-knowledge
+  api_base: https://aopwiki-dashboard.vhp4safety.nl
+  # /api/plot/<name> returns the rendered Plotly figure as HTML; /download/<name> returns the same
+  # figure's data as CSV behind a commented header, which is what the reference test reads.
+  reference_plot: aop_entity_counts_absolute
+  versions_endpoint: https://aopwiki-dashboard.vhp4safety.nl/api/versions
+  count_tolerance: 0.10
+
+wikipathways_aop:
+  reference_group: aop-knowledge
+  # The catalogue URL serves a client-side redirect stub, not the portal; the portal itself is the
+  # WikiPathways community page. See reports/aop-knowledge.md.
+  portal: https://aop.wikipathways.org/
+  community_page: https://wikipathways.org/communities/aop.html
+  # The catalogue record names SPARQL as this service's API; WikiPathways serves it here, and the
+  # AOP community is the set of pathways tagged wp:Curation:AOP.
+  sparql: https://sparql.wikipathways.org/sparql
+  void_graph: http://rdf.wikipathways.org/graph/void
+  reference_pathway: WP4945
+  # The kidney member of the collection, for the kidney strand of D1.3.3.
+  kidney_pathway: WP4944
+  count_tolerance: 0.10
+
+vhp_glossary:
+  reference_group: aop-knowledge
+  api: none
+  # No query API: the glossary publishes one ontology file next to the rendered pages.
+  ontology: https://glossary.vhp4safety.nl/glossary.owl
+  page: https://glossary.vhp4safety.nl/
+  # The two terms every service record in the catalogue dereferences, as "stage" and "substage";
+  # if their labels move, the annotation of every catalogue record moves with them.
+  reference_terms: [VHP0000023, VHP0000156]
+  count_tolerance: 0.10

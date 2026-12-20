@@ -1,0 +1,871 @@
+{
+  "_comment": [
+    "Documentation criteria over the catalogue and the public repositories behind it, recorded 2026-12-20. Criteria from the consortium requirement checklist and the Hackathon-7 completeness audit: a source repository carrying a README, a licence file and a CITATION.cff, a DOI that resolves, and a page that teaches the service.",
+    "These are checks over the catalogue and over GitHub, not over the live services. A service can be up and still fail them.",
+    "Only records with developed-by-VHP true are summarised: for a third-party tool the project hosts, the citation file and the licence are the upstream's business.",
+    "The GitHub and DOI lookups are re-made only by the tests marked heavy, because the unauthenticated GitHub API allows sixty requests an hour; the ordinary tests compare the catalogue side against what is recorded here."
+  ],
+  "recorded": "2026-12-20",
+  "release": {
+    "catalogue_pin": "54 files sha256:76a78d8ce612",
+    "github_api_calls_when_recorded": 28
+  },
+  "summary_developed_by_vhp": {
+    "records": 24,
+    "with_repo": 19,
+    "with_readme": 19,
+    "with_licence_file": 15,
+    "with_citation_cff": 11,
+    "with_doi": 12,
+    "with_resolving_doi": 12,
+    "with_tutorial": 19
+  },
+  "services": {
+    "aop-builder": {
+      "name": "AOP-Builder",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/aop-builder",
+      "doi": null,
+      "tutorial": null,
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "citation_cff": "CITATION.cff"
+        }
+      }
+    },
+    "aopsuite": {
+      "name": "AOP-Suite",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/AOP-Suite",
+      "doi": null,
+      "tutorial": "https://docs.vhp4safety.nl/en/latest/tutorials/aopsuite/aopsuite.html",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "citation_cff": "citation.cff"
+        }
+      }
+    },
+    "aopwiki": {
+      "name": "AOP-Wiki Snorql UI",
+      "developed_by_vhp": true,
+      "repo": "marvinm2/aopwiki-snorql-extended",
+      "doi": "10.1089/aivt.2021.0010",
+      "tutorial": "https://docs.vhp4safety.nl/en/latest/tutorials/aopwiki/aopwiki.html",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "aopwiki_rdf_dashboard": {
+      "name": "AOP-Wiki RDF Dashboard",
+      "developed_by_vhp": true,
+      "repo": "marvinm2/AOP-Wiki-RDF-dashboard",
+      "doi": null,
+      "tutorial": "https://github.com/marvinm2/AOP-Wiki-RDF-dashboard/blob/main/USER_GUIDE.md",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      }
+    },
+    "aopwikiapi": {
+      "name": "AOP-Wiki API",
+      "developed_by_vhp": true,
+      "repo": "marvinm2/AOP-Wiki-API",
+      "doi": null,
+      "tutorial": "https://aopwiki.rdf.bigcat-bioinformatics.org/api/docs;https://github.com/marvinm2/AOP-Wiki-API",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE"
+        }
+      }
+    },
+    "arrayanalysis": {
+      "name": "ArrayAnalysis",
+      "developed_by_vhp": true,
+      "repo": "arrayanalysis/ArrayAnalysis_Shiny",
+      "doi": "10.1093/nar/gkt293",
+      "tutorial": "https://arrayanalysis.org/details#Microarray_Analysis;https://arrayanalysis.org/details#RNA-seq_Analysis",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "asreview": {
+      "name": "ASReview",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1038/s42256-020-00287-7",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "biomodels": {
+      "name": "BioModels",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1093/nar/gkz1055",
+      "tutorial": "BioModels",
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "biotransformer": {
+      "name": "BioTransformer",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1186/s13321-018-0324-5",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "bmdexpress_3": {
+      "name": "BMDExpress-3",
+      "developed_by_vhp": false,
+      "repo": "auerbachs/BMDExpress-3",
+      "doi": "10.1186/1471-2164-8-387",
+      "tutorial": null,
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "bridgedb": {
+      "name": "BridgeDb",
+      "developed_by_vhp": true,
+      "repo": "bridgedb/BridgeDb",
+      "doi": "10.1186/1471-2105-11-5",
+      "tutorial": "https://docs.vhp4safety.nl/en/latest/tutorials/bridgedb/gene_hgnc_name_to_ensembl.html",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "cdk": {
+      "name": "The Chemistry Development Kit",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1186/s13321-017-0220-4",
+      "tutorial": "https://cdk.github.io/cdkbook/",
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "cdkdepict": {
+      "name": "CDK Depict",
+      "developed_by_vhp": false,
+      "repo": "cdk/depict",
+      "doi": "10.1186/s13321-017-0220-4",
+      "tutorial": "cdk depict",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "celldesigner": {
+      "name": "CellDesigner",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1016/S1478-5382(03)02370-9",
+      "tutorial": "https://www.celldesigner.org/help/CDH_QT.html",
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "comptox": {
+      "name": "CompTox",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1186/s13321-017-0247-6",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "copasi": {
+      "name": "COPASI",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1093/bioinformatics/btl485",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "cplogd": {
+      "name": "cpLogD",
+      "developed_by_vhp": false,
+      "repo": "pharmbio/cplogd-v2.0",
+      "doi": "10.1186/s13321-018-0271-1",
+      "tutorial": "https://docs.vhp4safety.nl/en/latest/tutorials/cplogd/cplogd_tutorial.html",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "danish_qsar_database": {
+      "name": "Danish (Q)SAR Database",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1016/j.toxlet.2016.06.1479",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "decimer": {
+      "name": "DECIMER",
+      "developed_by_vhp": false,
+      "repo": "Kohulan/DECIMER-Image_Transformer",
+      "doi": "10.1186/s13321-021-00538-8",
+      "tutorial": null,
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "dsld": {
+      "name": "NIH Dietary Supplement Label Database",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1093/jn/nxy082",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "ema_documents": {
+      "name": "European Medicines Agency Documents",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": null,
+      "tutorial": null
+    },
+    "endocrine_disruptome": {
+      "name": "Endocrine Disruptome",
+      "developed_by_vhp": false,
+      "repo": "katrakolsek/DoTS",
+      "doi": "10.1021/ci400649p",
+      "tutorial": "http://endocrinedisruptome.ki.si/FAQ.html",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENCE"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "expoportal": {
+      "name": "ExpoPortal (OntoPortal)",
+      "developed_by_vhp": false,
+      "repo": "agroportal/ontoportal_docker",
+      "doi": "10.1093/nar/gkp440",
+      "tutorial": "OntoPortal",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "fairdomhub": {
+      "name": "FAIRDOMHub",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1093/nar/gkw1032",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "fairspace": {
+      "name": "Fairspace",
+      "developed_by_vhp": false,
+      "repo": "thehyve/fairspace",
+      "doi": null,
+      "tutorial": null,
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": false,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "license": "LICENSE"
+        }
+      }
+    },
+    "farmacokompas": {
+      "name": "Farmacotherapeutisch Kompas",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": null,
+      "tutorial": null
+    },
+    "flame": {
+      "name": "Flame",
+      "developed_by_vhp": false,
+      "repo": "phi-grib/flame",
+      "doi": "10.1186/s13321-021-00509-z",
+      "tutorial": null,
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "google": {
+      "name": "Google Search",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": null,
+      "tutorial": null
+    },
+    "gscholar": {
+      "name": "Google Scholar",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": null,
+      "tutorial": null
+    },
+    "jrc_data_catalogue": {
+      "name": "Joint Research Centre Data Catalogue",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.3030/681002",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "llemy": {
+      "name": "Llemy",
+      "developed_by_vhp": true,
+      "repo": null,
+      "doi": "10.64898/2026.03.10.710813",
+      "tutorial": "https://llemy.vhp4safety.nl/",
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "mct8-dock": {
+      "name": "MCT8 Docking for MIE Discovery",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/MCT8-docking",
+      "doi": null,
+      "tutorial": "https://mct8-docking.vhp4safety.nl/#documentation",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE"
+        }
+      }
+    },
+    "molaopanalyser": {
+      "name": "Molecular AOP Analyser",
+      "developed_by_vhp": true,
+      "repo": "marvinm2/molAOP-analyser",
+      "doi": null,
+      "tutorial": "https://molaop-analyser.vhp4safety.nl/documentation;https://docs.vhp4safety.nl/en/latest/tutorials/molaopanalyser/molaopanalyser.html",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      }
+    },
+    "molaopbuilder": {
+      "name": "Molecular AOP Builder",
+      "developed_by_vhp": true,
+      "repo": "marvinm2/molAOP-builder",
+      "doi": null,
+      "tutorial": "https://molaop-builder.vhp4safety.nl/documentation;https://molaop-builder.vhp4safety.nl/api/docs",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      }
+    },
+    "oecd_qsar_toolbox": {
+      "name": "The OECD QSAR Toolbox",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": null,
+      "tutorial": null
+    },
+    "ontox_physiological_maps": {
+      "name": "ONTOX Physiological Maps",
+      "developed_by_vhp": false,
+      "repo": "ontox-maps/map_releases",
+      "doi": "10.14573/altex.2412241",
+      "tutorial": "physiological map",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "oppbk_model": {
+      "name": "OP PBK Model",
+      "developed_by_vhp": true,
+      "repo": null,
+      "doi": "10.1021/acs.est.4c06534",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "opsin": {
+      "name": "OPSIN: Open Parser for Systematic IUPAC nomenclature",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.1021/ci100384d",
+      "tutorial": "opsin",
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "oqt_assistant": {
+      "name": "O-QT \u2014 OECD QSAR Toolbox AI Assistant",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant",
+      "doi": "10.1016/j.comtox.2025.100395",
+      "tutorial": "https://github.com/VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant/blob/main/README.md;https://github.com/VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant/blob/main/README.md#faq",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "pathvisio": {
+      "name": "PathVisio",
+      "developed_by_vhp": true,
+      "repo": "PathVisio/pathvisio",
+      "doi": "10.1371/journal.pcbi.1004085",
+      "tutorial": "pathvisio",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "readme.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "proast": {
+      "name": "PROAST",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": null,
+      "tutorial": null
+    },
+    "qaop_app": {
+      "name": "qAOP-App",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/qAOP-app",
+      "doi": null,
+      "tutorial": "https://docs.vhp4safety.nl/en/latest/tutorials/qaop_app/qaop_tutorial.html",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE"
+        }
+      }
+    },
+    "qsprpred": {
+      "name": "QSPRpred",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/QSPRpred-Docker",
+      "doi": "10.26434/chemrxiv-2025-jr9v7",
+      "tutorial": "https://github.com/VHP4Safety/vhp4safety-docs/blob/main/tutorials/qsprpred_app/qsprpred_tutorial.md",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "r_odaf": {
+      "name": "R-ODAF Shiny",
+      "developed_by_vhp": true,
+      "repo": "fcaiment/R-ODAF",
+      "doi": null,
+      "tutorial": "R-ODAF",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": false,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md"
+        }
+      }
+    },
+    "robot": {
+      "name": "ROBOT",
+      "developed_by_vhp": true,
+      "repo": "abhishek-chattopadhyay/robot",
+      "doi": null,
+      "tutorial": "https://github.com/abhishek-chattopadhyay/robot/blob/main/README.md",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      }
+    },
+    "sombie": {
+      "name": "SOM Prediction",
+      "developed_by_vhp": true,
+      "repo": null,
+      "doi": null,
+      "tutorial": "https://docs.vhp4safety.nl/en/latest/tutorials/sombie/site_of_metabolism_prediction.html"
+    },
+    "sysrev": {
+      "name": "SysRev",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.3389/frai.2021.685298",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "toxtemp_assistant": {
+      "name": "ToxTempAssistant",
+      "developed_by_vhp": true,
+      "repo": "johannehouweling/ToxTempAssistant",
+      "doi": "10.1080/2833373X.2026.2638036",
+      "tutorial": "https://video.edu.nl/videos/embed/mXiqzVCSYytLb4i2YgT7a6",
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "txg_mapr": {
+      "name": "TXG-MAPr",
+      "developed_by_vhp": true,
+      "repo": null,
+      "doi": "10.1007/s00204-021-03141-w",
+      "tutorial": null,
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "vhp_glossary": {
+      "name": "VHP4Safety Glossary",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/glossary",
+      "doi": "10.14573/altex.2407211",
+      "tutorial": null,
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": false,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENCE.md"
+        }
+      },
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "wikibase": {
+      "name": "VHP4Safety Wikibase",
+      "developed_by_vhp": false,
+      "repo": null,
+      "doi": "10.5281/zenodo.13864849",
+      "tutorial": "https://doi.org/10.5281/zenodo.13864849",
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "wikipathways_aop": {
+      "name": "WikiPathways - AOP Portal",
+      "developed_by_vhp": true,
+      "repo": null,
+      "doi": "10.3389/fgene.2018.00661",
+      "tutorial": "WikiPathways",
+      "doi_check": {
+        "response_code": 1,
+        "registered": true
+      }
+    },
+    "xploreaop": {
+      "name": "xploreaop",
+      "developed_by_vhp": true,
+      "repo": "VHP4Safety/xploreaop",
+      "doi": null,
+      "tutorial": null,
+      "repo_assets": {
+        "reachable": true,
+        "status": 403,
+        "source": "raw-probe",
+        "readme": true,
+        "license": true,
+        "citation_cff": true,
+        "files_seen": {
+          "readme": "README.md",
+          "license": "LICENSE",
+          "citation_cff": "CITATION.cff"
+        }
+      }
+    }
+  }
+}

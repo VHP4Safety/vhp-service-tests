@@ -1,0 +1,111 @@
+# Reference-test configuration for the chemistry and transcriptomics services
+# (group key: chem-omics).
+#
+# Merged into services.yaml by vhptests.load_config(); keys here extend a service's record and
+# never replace it, so only settings that services.yaml does not already carry belong here.
+#
+# What the data behind each service is pinned to, and where the pin is read from live:
+#
+#   bridgedb      the mapping databases it has loaded. GET /config gives the software versions,
+#                 GET /{organism}/properties gives one DATASOURCEVERSION + BUILDDATE block per
+#                 loaded derby file. Genes come from Ensembl, metabolites from the
+#                 HMDB-CHEBI-WIKIDATA set; both are recorded in reference/bridgedb/releases.json.
+#   cdkdepict     the CDK release the service prints on its own front page.
+#   cplogd        the model behind the endpoint, from GET /api/v2/modelInfo.
+#   flame         the hashed Angular bundle names in the served index.html; a rebuild changes them.
+#   r_odaf        the published fixed filter settings of the workflow, read off the landing page.
+#   arrayanalysis the version string the running application prints (not the catalogue's).
+#   xploreaop     the adverse outcomes and network variants in its select inputs.
+#   txg_mapr      nothing can be pinned: the application is behind a login (see reports).
+#
+# Four of the eight have no machine API at all. Those are recorded as api: none and tested
+# against real page content, not against HTTP 200.
+
+bridgedb:
+  reference_group: chem-omics
+  # services.yaml already carries the OpenAPI document (swagger.yaml); these are the endpoints the
+  # reference tests call, spelled as that document spells them. The two batch paths differ in
+  # where the *source* data source is given, and only one of them was ever broken, so both are
+  # tested: /xrefsBatch/{systemCode} takes bare identifiers that all share one source,
+  # /xrefsBatch takes one "identifier<TAB>systemCode" per line.
+  base: https://bridgedb.cloud.vhp4safety.nl
+  config_endpoint: https://bridgedb.cloud.vhp4safety.nl/config
+  properties_path: /Human/properties
+  xrefs_path: /Human/xrefs
+  batch_single_source_path: /Human/xrefsBatch/H/targetDs
+  batch_per_line_path: /Human/xrefsBatch/targetDs
+  example:
+    path: https://bridgedb.cloud.vhp4safety.nl/Human/xrefs/H/TP53/En
+    content_type: text/plain
+
+cdkdepict:
+  reference_group: chem-omics
+  # Not in services.yaml. A REST depiction service: GET /depict/{style}/{format}?smi=<SMILES>.
+  group: chem-omics
+  api: rest
+  depict_endpoint: https://cdkdepict.cloud.vhp4safety.nl/depict/bow/svg
+  front_page: https://cdkdepict.cloud.vhp4safety.nl/
+  example:
+    path: https://cdkdepict.cloud.vhp4safety.nl/depict/bow/svg?smi=CCO
+    content_type: image/svg+xml
+
+cplogd:
+  reference_group: chem-omics
+  # Not in services.yaml. A conformal regression API documented at /api/v2.
+  group: chem-omics
+  api: rest
+  predict_endpoint: https://cplogd.cloud.vhp4safety.nl/api/v2/predict
+  model_info_endpoint: https://cplogd.cloud.vhp4safety.nl/api/v2/modelInfo
+  example:
+    path: https://cplogd.cloud.vhp4safety.nl/api/v2/modelInfo
+    content_type: application/json
+
+flame:
+  reference_group: chem-omics
+  # Not in services.yaml. The catalogue URL serves the Angular shell of the web client; the
+  # modelling back end behind it answers nothing under this host, so there is no API to call.
+  # See reports/chem-omics.md.
+  group: chem-omics
+  api: none
+  page: https://flame.cloud.vhp4safety.nl/
+  probed_api_paths:
+    - /api/v1/models
+    - /flame.kh.svc/api/v1/models
+
+r_odaf:
+  reference_group: chem-omics
+  # A Shiny application. What is pinned is the workflow's published fixed filter settings, read off
+  # the Documentation tab: they decide the DEG counts, so a quiet change to one of them changes
+  # every count the platform has reported. The service's real baseline (the bundled doxorubicin
+  # organoid example returning 655 DEGs) needs a websocket-driven upload and is left as a
+  # documented gap, carried by a heavy test; see reports/chem-omics.md.
+  page: https://r-odaf.nl/
+
+arrayanalysis:
+  reference_group: chem-omics
+  # A Shiny application. The version the running app prints (0.1.5) is not the version the
+  # catalogue publishes (0.1.2); the catalogue is the stale side, and the test for it fails on
+  # purpose until the record is corrected in VHP4Safety/cloud.
+  page: https://arrayanalysis.vhp4safety.nl/
+
+xploreaop:
+  reference_group: chem-omics
+  # Not in services.yaml. A Shiny application: no machine API, but its select inputs are rendered
+  # into the first HTML response, so its scope is assertable from outside.
+  group: chem-omics
+  api: none
+  page: https://xploreaop.cloud.vhp4safety.nl/
+  # Requested cold, the versioned Shiny library paths answer 404; they answer 200 only once the
+  # document has been fetched on the same connection. The test fixture loads the document first.
+  assets_need_document_first: true
+
+txg_mapr:
+  reference_group: chem-omics
+  # Not in services.yaml. Partner-hosted at Leiden. The catalogue URL serves a static Quarto
+  # landing page; the application itself is a ShinyProxy behind a login, on a host whose name says
+  # "legacy", with a server migration announced on the landing page. Nothing about an analysis
+  # result can be tested without an account, and this suite does not hold one.
+  group: chem-omics
+  api: none
+  page: https://txg-mapr.eu/
+  login_path: /login/

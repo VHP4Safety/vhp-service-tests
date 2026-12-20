@@ -1,0 +1,50 @@
+{
+  "_comment": [
+    "GET https://xploreaop.cloud.vhp4safety.nl/. A Shiny AOP network explorer with no machine API.",
+    "Its two select inputs are rendered into the initial HTML, so the content of the application",
+    "can be asserted from outside after all: which adverse outcomes it covers and which biomarker",
+    "network variants it offers. Those are the application's scope, and a deployment that lost its",
+    "data would still serve a page but would serve it with an empty or shorter outcome list.",
+    "",
+    "The chemical selector is filled only once the websocket session is up, so it is not asserted",
+    "here beyond its presence.",
+    "",
+    "session_assets are fetched with the same client that fetched the document, in that order, and",
+    "that order matters here: requested cold, the versioned library paths answer 404, and they only",
+    "answer 200 once the document has been requested on the same connection. A test that fetched an",
+    "asset first would fail for the wrong reason, so the fixture always loads the document first."
+  ],
+  "recorded": "2026-12-17",
+  "url": "https://xploreaop.cloud.vhp4safety.nl/",
+  "title": "xploreaop; A Shiny AOP Explorer",
+  "aop_options": [
+    "steatosis",
+    "cholestasis"
+  ],
+  "network_type_options": [
+    "With biomarkers as inbetween nodes",
+    "With biomarkers as end nodes",
+    "No biomarkers"
+  ],
+  "inputs_present": [
+    "aop_type",
+    "network_type",
+    "chemical",
+    "Node_select"
+  ],
+  "page_contains": [
+    "Chose which AOP you would like to display",
+    "Download the data for selected chemicals"
+  ],
+  "session_can_open": true,
+  "reverified": "2026-12-20",
+  "shiny_version_seen": "1.13.0",
+  "served_by": "shiny-server (__assets__/sockjs.min.js, __assets__/shiny-server-client.min.js)",
+  "session_assets": [
+    "/__assets__/sockjs.min.js",
+    "/__assets__/shiny-server-client.min.js",
+    "/jquery-3.7.1/jquery.min.js",
+    "/shiny-javascript-1.13.0/shiny.min.js"
+  ],
+  "asset_paths_need_the_document_first": true
+}

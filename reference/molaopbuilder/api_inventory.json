@@ -1,0 +1,21 @@
+{
+  "endpoint": "GET /api/v1/{mappings,go-mappings,reactome-mappings,aops}",
+  "note": "Curation adds mappings over time, so the totals are checked within a tolerance; the per-mapping references below are exact. Re-record when the tolerance is exceeded for a reason that curation explains.",
+  "recorded": "2026-12-17",
+  "release": {
+    "api_version": "1",
+    "ke_snapshot_date": "2026-12-09",
+    "ke_snapshot_size": 1611,
+    "service_version": "2.10.0"
+  },
+  "tolerance": {
+    "total_fraction": 0.2
+  },
+  "totals": {
+    "aops": 548,
+    "aops_mapped_only": 380,
+    "go-mappings": 358,
+    "mappings": 455,
+    "reactome-mappings": 13
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_comment": [
+    "GET /api/v2/predict?molecule=<SMILES>&confidence=<c> on https://cplogd.cloud.vhp4safety.nl/.",
+    "Pinned to the model the service reports at GET /api/v2/modelInfo (model below). cpLogD is a",
+    "conformal regressor: for one model and one confidence level the answer is deterministic, so",
+    "the midpoint is asserted to three decimals with a small tolerance for arithmetic drift.",
+    "",
+    "The four compounds span the range of the endpoint rather than clustering at one value, and",
+    "their measured logD/logP is given so that the reference says the prediction is sensible and",
+    "not only unchanged. These are regression checks on the deployed model, not a validation of",
+    "cpLogD against experimental data; that is a different question.",
+    "",
+    "conformal_interval_widens records the defining property of a conformal predictor: asking for",
+    "higher confidence must give a wider interval around the same midpoint. A build that lost the",
+    "conformal layer and fell back to a point prediction would still return the right midpoint and",
+    "would only be caught by this."
+  ],
+  "recorded": "2026-12-17",
+  "model": {
+    "modelName": "cpLogD_v2",
+    "version": "1.0.0+2023-12-07T10:35:33.800795Z"
+  },
+  "tolerance": 0.05,
+  "predictions": [
+    {
+      "name": "ethanol",
+      "smiles": "CCO",
+      "confidence": 0.8,
+      "predictionMidpoint": -0.31,
+      "lower": -0.579,
+      "upper": -0.042,
+      "measured": "logP -0.31 (hydrophilic)"
+    },
+    {
+      "name": "aspirin",
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "confidence": 0.8,
+      "predictionMidpoint": -1.79,
+      "lower": -2.099,
+      "upper": -1.48,
+      "measured": "logD7.4 about -1.6 (carboxylic acid, ionised at pH 7.4)"
+    },
+    {
+      "name": "nicotine",
+      "smiles": "CN1CCC[C@H]1c1cccnc1",
+      "confidence": 0.8,
+      "predictionMidpoint": 0.15,
+      "lower": -0.154,
+      "upper": 0.453,
+      "measured": "logD7.4 about 0.4 (basic, partly protonated)"
+    },
+    {
+      "name": "testosterone",
+      "smiles": "CC12CCC3C(CCC4=CC(=O)CCC34C)C1CCC2O",
+      "confidence": 0.8,
+      "predictionMidpoint": 3.308,
+      "lower": 3.117,
+      "upper": 3.499,
+      "measured": "logP 3.32 (neutral, lipophilic)"
+    }
+  ],
+  "conformal_interval_widens": {
+    "smiles": "CCO",
+    "narrow": {"confidence": 0.8, "lower": -0.579, "upper": -0.042},
+    "wide": {"confidence": 0.9, "lower": -0.699, "upper": 0.078}
+  }
+}

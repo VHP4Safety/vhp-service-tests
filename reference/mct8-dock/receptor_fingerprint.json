@@ -1,0 +1,11 @@
+{
+  "atoms": 8333,
+  "endpoint": "GET /api/receptor",
+  "first_line": "ATOM      2  CA  MET A   1     -24.298   3.127   1.415  1.00 27.53           C",
+  "last_line": "END",
+  "name": "MCT8 Receptor",
+  "note": "The receptor and the binding site are the docking target: a change here changes every affinity the service reports, so they are pinned instead of a long run.",
+  "pdb_lines": 8394,
+  "pdb_sha256": "979d1c2270866a1bbd5c934d94230d962ac0a7922ed803901b026127225b47f7",
+  "recorded": "2026-12-17"
+}

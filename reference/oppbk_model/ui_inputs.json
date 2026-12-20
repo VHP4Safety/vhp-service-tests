@@ -1,0 +1,60 @@
+{
+  "endpoint": "GET / (Shiny page; the model itself is only reachable over Shiny's websocket)",
+  "example_compounds": [
+    "Custom",
+    "CPF",
+    "DZN",
+    "PFS",
+    "FNT",
+    "MPT",
+    "EPT",
+    "EPO",
+    "CVP",
+    "BVP",
+    "DMO",
+    "OMO",
+    "IFP"
+  ],
+  "note": "Recorded from the served page because the app has no machine API. A change to the compound list or the dosing controls is a change to what the model offers.",
+  "organisms": [
+    "Rat",
+    "Human"
+  ],
+  "recorded": "2026-12-17",
+  "routes": [
+    "Oral",
+    "IV"
+  ],
+  "run_settings": {
+    "Dose": {
+      "min": "0",
+      "step": "0.1",
+      "type": "number",
+      "value": "1"
+    },
+    "DoseInterval": {
+      "min": "1",
+      "step": "1",
+      "type": "number",
+      "value": "1"
+    },
+    "DoseNbr": {
+      "min": "1",
+      "step": "1",
+      "type": "number",
+      "value": "1"
+    },
+    "SimLength": {
+      "min": "10",
+      "step": "1",
+      "type": "number",
+      "value": "100"
+    }
+  },
+  "simulated_species": [
+    "Main compound",
+    "Oxon metabolite",
+    "Urinary metabolite"
+  ],
+  "title": "OP PBK model"
+}

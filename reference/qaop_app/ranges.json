@@ -1,0 +1,37 @@
+{
+  "endpoint": "GET /api/v1/ranges",
+  "note": "The dose and time windows the two cisplatin models accept, and the narrower windows they were calibrated in. This is the model's declared domain of applicability: a change to it is a recalibration, not a software fix, and must be re-recorded on purpose.",
+  "recorded": "2026-12-20",
+  "release": {
+    "api_version": "1.0.0",
+    "name": "qaop-app",
+    "version": "1.1.0"
+  },
+  "models": {
+    "invitro": {
+      "accepted": {
+        "dose": {"min": 0.001, "max": 150.0, "unit": "\u03bcM"},
+        "time": {"min": 0.1, "max": 168.0, "unit": "hours"}
+      },
+      "calibrated": {
+        "dose": {"min": 0.1, "max": 50.0, "unit": "\u03bcM"},
+        "time": {"min": 0.0, "max": 72.0, "unit": "hours"}
+      }
+    },
+    "invivo": {
+      "accepted": {
+        "dose": {"min": 0.1, "max": 10.0, "unit": "mg/kg"},
+        "time": {"min": 1.0, "max": 2160.0, "unit": "hours"}
+      },
+      "calibrated": {
+        "dose": {"min": 1.0, "max": 7.5, "unit": "mg/kg"},
+        "time": {"min": 0.0, "max": 672.0, "unit": "hours"}
+      }
+    }
+  },
+  "simulation_count": {
+    "default": 250,
+    "min": 1,
+    "max": 1000
+  }
+}

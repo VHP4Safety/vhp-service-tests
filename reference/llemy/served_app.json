@@ -1,0 +1,35 @@
+{
+  "_comment": [
+    "GET the served page, /_stcore/health and /_stcore/host-config of Llemy, 2026-12-20.",
+    "Llemy is a Streamlit app. The HTML it serves is Streamlit's own shell: the title is the framework default and the body is an empty root div, so there is nothing of the tool in it. Everything the tool does happens over a websocket session the suite does not drive. What can be checked from outside is that the app server is up and answering its health endpoint, and that it is still the Streamlit runtime being served.",
+    "This is recorded as a gap, not as a pass: no question put to Llemy can be asked over HTTP, so no reference answer can be pinned."
+  ],
+  "recorded": "2026-12-20",
+  "release": {
+    "runtime": "streamlit",
+    "note": "the app declares no version of its own"
+  },
+  "page_status": 200,
+  "page_title": "Streamlit",
+  "page_markers": [
+    "<div id=\"root\"></div>",
+    "static/js/index"
+  ],
+  "health_status": 200,
+  "health_body": "ok",
+  "host_config_status": 200,
+  "host_config_keys": [
+    "allowedOrigins",
+    "blockErrorDialogs",
+    "enableCustomParentMessages",
+    "enforceDownloadInNewTab",
+    "metricsUrl",
+    "resourceCrossOriginMode",
+    "useExternalAuthToken"
+  ],
+  "gap": {
+    "what": "a recorded answer to a fixed question put to the assistant",
+    "why_not_tested": "the app has no HTTP request/response surface; the session is a websocket",
+    "status": "documented gap, not automated"
+  }
+}

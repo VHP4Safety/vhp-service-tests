@@ -1,0 +1,19 @@
+{
+  "counts_at_snapshot": {
+    "AOPs": 599,
+    "KERs": 2381,
+    "KEs": 1602,
+    "Stressors": 757
+  },
+  "earliest_snapshot": "2018-04-01",
+  "endpoint": "https://aopwiki-dashboard.vhp4safety.nl/download/aop_entity_counts_absolute",
+  "plot": "aop_entity_counts_absolute",
+  "recorded": "2026-12-17",
+  "release": {
+    "data_source": "https://aopwiki-multirdf.vhp4safety.nl/sparql",
+    "graph_uri": "http://aopwiki.org/graph/2026-10-01",
+    "snapshot": "2026-10-01",
+    "snapshots_available": 35
+  },
+  "rows": 140
+}

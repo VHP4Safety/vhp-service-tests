@@ -1,0 +1,55 @@
+{
+  "go_bp": {
+    "endpoint": "GET /api/v1/go-mappings?ke_id=KE 1115",
+    "mappings": [
+      {
+        "confidence_level": "high",
+        "id": "GO:0072593",
+        "ke_name": "Increase, Reactive oxygen species",
+        "title": "reactive oxygen species metabolic process"
+      },
+      {
+        "confidence_level": "high",
+        "id": "GO:1903409",
+        "ke_name": "Increase, Reactive oxygen species",
+        "title": "reactive oxygen species biosynthetic process"
+      }
+    ],
+    "total": 2
+  },
+  "ke_id": "KE 1115",
+  "reactome": {
+    "endpoint": "GET /api/v1/reactome-mappings?ke_id=KE 1115",
+    "mappings": [
+      {
+        "confidence_level": "high",
+        "id": "R-HSA-3299685",
+        "ke_name": "Increase, Reactive oxygen species",
+        "title": "Detoxification of Reactive Oxygen Species"
+      }
+    ],
+    "total": 1
+  },
+  "recorded": "2026-12-17",
+  "release": {
+    "service_version": "2.10.0"
+  },
+  "wikipathways": {
+    "endpoint": "GET /api/v1/mappings?ke_id=KE 1115",
+    "mappings": [
+      {
+        "confidence_level": "high",
+        "id": "WP408",
+        "ke_name": "Increase, Reactive oxygen species",
+        "title": "Oxidative stress response"
+      },
+      {
+        "confidence_level": "high",
+        "id": "WP5477",
+        "ke_name": "Increase, Reactive oxygen species",
+        "title": "Molecular pathway for oxidative stress"
+      }
+    ],
+    "total": 2
+  }
+}

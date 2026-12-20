@@ -1,0 +1,83 @@
+# Reference-test configuration for the molecular AOP services (group key: molaop).
+#
+# Merged into services.yaml by vhptests.load_config(); keys here extend a service's record and
+# never replace it. Only settings that services.yaml does not already carry belong here.
+#
+# What is pinned, and where the pin comes from:
+#
+#   molAOP Builder    the curated mapping set moves whenever a curator's proposal is approved.
+#                     Every GMT export carries its own pin in the comment block at the top:
+#                     "export-revision" (a digest of the exported content) and
+#                     "source-fingerprint" (the number of approved mappings, a digest over them,
+#                     and the size plus mtime of each annotation file behind the gene sets).
+#                     The golden files record both, so a changed mapping state shows up as a
+#                     named difference and not as a mystery. Service version comes from /health.
+#   molAOP Analyser   version from /health; its AOP inventory is derived from the same curated
+#                     mappings the builder serves, so it is cross-checked against the builder.
+#   AOP-Suite         no version endpoint at all. Its bundled AOP and KE tables are static files,
+#                     pinned by Last-Modified and a digest.
+#
+# Requests stay read-only. The builder's curation and admin routes (proposal submission, approval,
+# export regeneration, Zenodo publication) are out of bounds for this suite and are not configured
+# here.
+
+molaopbuilder:
+  reference_group: molaop
+  # services.yaml points at /api/docs, which is the Swagger UI (HTML). The OpenAPI document itself
+  # is served as YAML at /api/v1/spec; it is not referenced here as "openapi" because that key is
+  # read by the shared contract layer, which services.yaml owns.
+  spec: https://molaop-builder.vhp4safety.nl/api/v1/spec
+  health: https://molaop-builder.vhp4safety.nl/health
+  reference:
+    api_base: https://molaop-builder.vhp4safety.nl/api/v1
+    gmt_base: https://molaop-builder.vhp4safety.nl/exports/gmt
+    # KE 1115 "Increase, Reactive oxygen species": the only reference key event mapped in all three
+    # resources at high confidence, and a member of the kidney AOP below.
+    reference_ke: KE 1115
+    # AOP 472 "DNA adduct formation leading to kidney failure": the kidney case the deliverable's
+    # end-to-end test runs on.
+    reference_aop: AOP 472
+    gmt_resources: [ke-wp, ke-go, ke-reactome]
+    # /mappings and /reactome-mappings take an aop_id filter and /go-mappings does not: it
+    # documents no such parameter and ignores it, answering 200 with the whole collection. The GO
+    # coverage of the reference AOP is therefore recorded key event by key event, in
+    # reference/molaopbuilder/aop472_kidney_coverage.json, and a test pins the current behaviour so
+    # that implementing the filter is a named failure rather than a silent change.
+    aop_filter_endpoints: [mappings, reactome-mappings]
+
+molaopanalyser:
+  reference_group: molaop
+  # services.yaml records api: none. That is nearly right - an analysis can only be started by
+  # POSTing an expression table and is session-bound - but the service does serve two read-only
+  # JSON endpoints, /health and /api/aops, which is what the reference tests use.
+  health: https://molaop-analyser.vhp4safety.nl/health
+  reference:
+    base: https://molaop-analyser.vhp4safety.nl
+    aops_endpoint: https://molaop-analyser.vhp4safety.nl/api/aops
+    # /api/aops takes 19-25 s to answer, which is past the 30 s timeout of the suite's shared
+    # client in a bad run, so its reference test builds a client of its own with this timeout and
+    # holds the response time to the budget recorded in reference/molaopanalyser/api_aops.json.
+    aops_timeout_seconds: 90
+    # Checked with GET only, to show they are POST-only entry points. No analysis is started.
+    post_only_paths: [/analyze, /preview, /batch/analyze]
+    pages: ["/", /documentation, /about, /demos]
+
+aopsuite:
+  reference_group: molaop
+  # api: none in services.yaml is correct: the network is assembled over session endpoints
+  # (/session/start, /add_aop_network_data, /load_and_show_genes, ...) that all require a POST and
+  # a server-side session. Nothing read-only and machine-readable but the bundled tables.
+  reference:
+    base: https://aopsuite.cloud.vhp4safety.nl
+    aop_table: https://aopsuite.cloud.vhp4safety.nl/static/data/aopName.csv
+    ke_table: https://aopsuite.cloud.vhp4safety.nl/static/data/keName.csv
+    # Checked only to show that no machine API has appeared where the catalogue claims one.
+    probed_api_paths: [/openapi.json, /swagger.json, /api/docs, /api/v1/aops]
+
+aop-builder:
+  reference_group: molaop
+  api: none
+  # Not deployed. The catalogue record's url and instance.url are both the source repository, so
+  # there is no running service to test. No candidate host presents a valid certificate for its own
+  # name, which is the evidence behind the unreachable verdict.
+  repository: https://github.com/VHP4Safety/aop-builder

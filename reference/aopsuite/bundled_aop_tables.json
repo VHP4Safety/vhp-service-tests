@@ -1,0 +1,31 @@
+{
+  "endpoint": "GET /static/data/{aopName,keName}.csv",
+  "files": {
+    "aopName.csv": {
+      "content_length": 63261,
+      "digest": "0c1c014c493ad8ec",
+      "first_data_row": "\"https://identifiers.org/aop/545\",\"Activation, Pregnane-X receptor, NR1l2 leads to increased plasma low-density lipoprotein (LDL) cholesterol via increased cholesterol synthesis\"",
+      "header": "\"aop\",\"aopname\"",
+      "last_modified": "Wed, 02 Dec 2026 15:59:12 GMT",
+      "row_count": 525
+    },
+    "keName.csv": {
+      "content_length": 121272,
+      "digest": "7b80b2c678f27306",
+      "first_data_row": "\"https://identifiers.org/aop.events/2252\",\"Human leukocyte antigen DQ2/8-gluten complexes, formation\"",
+      "header": "\"ke\",\"kename\"",
+      "last_modified": "Wed, 02 Dec 2026 15:59:12 GMT",
+      "row_count": 1497
+    }
+  },
+  "home_page": {
+    "has_cytoscape_container": true,
+    "status": 200,
+    "title": "AOP Network Builder"
+  },
+  "note": "AOP-Suite serves no machine API: the network is built over session endpoints that require a POST. Its one machine-readable surface is the pair of AOP-Wiki derived tables bundled in the image, pinned here by their Last-Modified date and digest.",
+  "recorded": "2026-12-17",
+  "release": {
+    "bundled_snapshot_last_modified": "Wed, 02 Dec 2026 15:59:12 GMT"
+  }
+}

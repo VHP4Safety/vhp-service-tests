@@ -1,0 +1,32 @@
+{
+  "endpoint": "GET /api/v1/{mappings,go-mappings,reactome-mappings} (all pages, per_page=200)",
+  "note": "Every served mapping should name who proposed it, who approved it and when. 32 of the 455 KE-WP mappings carry proposed_by: null; all of them were approved on or before 2026-03-03 and carry a bare username as approver instead of the github: prefixed identity used since. They predate the proposal workflow that records a proposer, so the gap is historical and closed. What is pinned is that it does not grow: a mapping approved after that date without a proposer would be a new regression. approved_by and approved_at are present on every mapping in all three resources.",
+  "recorded": "2026-12-20",
+  "release": {
+    "service_version": "2.10.0"
+  },
+  "resources": {
+    "go-mappings": {
+      "approver_identity_prefix": "github:",
+      "missing_approved_at": 0,
+      "missing_approved_by": 0,
+      "missing_proposed_by": 0,
+      "total": 358
+    },
+    "mappings": {
+      "approver_identity_prefix": "github:",
+      "legacy_approval_cutoff": "2026-03-03",
+      "missing_approved_at": 0,
+      "missing_approved_by": 0,
+      "missing_proposed_by": 32,
+      "total": 455
+    },
+    "reactome-mappings": {
+      "approver_identity_prefix": "github:",
+      "missing_approved_at": 0,
+      "missing_approved_by": 0,
+      "missing_proposed_by": 0,
+      "total": 13
+    }
+  }
+}

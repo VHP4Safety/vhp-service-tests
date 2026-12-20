@@ -1,0 +1,118 @@
+{
+  "aop": 42,
+  "endpoint": "https://aopwiki.rdf.bigcat-bioinformatics.org/api/v1/aops/42",
+  "key_event_relationships": [
+    {
+      "downstream": 281,
+      "id": 305,
+      "upstream": 277
+    },
+    {
+      "downstream": 277,
+      "id": 309,
+      "upstream": 279
+    },
+    {
+      "downstream": 280,
+      "id": 312,
+      "upstream": 281
+    },
+    {
+      "downstream": 281,
+      "id": 366,
+      "upstream": 279
+    },
+    {
+      "downstream": 402,
+      "id": 403,
+      "upstream": 281
+    },
+    {
+      "downstream": 756,
+      "id": 746,
+      "upstream": 280
+    },
+    {
+      "downstream": 757,
+      "id": 747,
+      "upstream": 756
+    },
+    {
+      "downstream": 402,
+      "id": 748,
+      "upstream": 758
+    },
+    {
+      "downstream": 758,
+      "id": 749,
+      "upstream": 757
+    },
+    {
+      "downstream": 756,
+      "id": 1387,
+      "upstream": 281
+    },
+    {
+      "downstream": 757,
+      "id": 1388,
+      "upstream": 281
+    },
+    {
+      "downstream": 758,
+      "id": 1389,
+      "upstream": 281
+    }
+  ],
+  "key_events": [
+    {
+      "id": 277,
+      "level": "Cellular",
+      "role": "ke",
+      "title": "Thyroid hormone synthesis, Decreased"
+    },
+    {
+      "id": 279,
+      "level": "Molecular",
+      "role": "mie",
+      "title": "Thyroperoxidase, Inhibition"
+    },
+    {
+      "id": 280,
+      "level": "Organ",
+      "role": "ke",
+      "title": "Thyroxine (T4) in neuronal tissue, Decreased"
+    },
+    {
+      "id": 281,
+      "level": "Tissue",
+      "role": "ke",
+      "title": "Thyroxine (T4) in serum, Decreased"
+    },
+    {
+      "id": 402,
+      "level": "Individual",
+      "role": "ao",
+      "title": "Cognitive function, decreased"
+    },
+    {
+      "id": 756,
+      "level": "Tissue",
+      "role": "ke",
+      "title": "Hippocampal gene expression, Altered"
+    },
+    {
+      "id": 757,
+      "level": "Tissue",
+      "role": "ke",
+      "title": "Hippocampal anatomy, Altered"
+    },
+    {
+      "id": 758,
+      "level": "Tissue",
+      "role": "ke",
+      "title": "Hippocampal Physiology, Altered"
+    }
+  ],
+  "recorded": "2026-12-17",
+  "release": "2026.12.14-ff4e699"
+}

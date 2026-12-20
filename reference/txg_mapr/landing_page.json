@@ -1,0 +1,61 @@
+{
+  "_comment": [
+    "GET https://txg-mapr.eu/ and its one internal link, /login/. TXG-MAPr is partner-hosted at",
+    "Leiden University and is the only service in this group that the suite cannot reach the",
+    "working parts of: the catalogue URL serves a static Quarto landing page, and the application",
+    "is a ShinyProxy behind an email-and-password login. The suite holds no account and does not",
+    "probe authentication, so no module score, no eigengene and no uploaded-dataset result can be",
+    "checked from outside.",
+    "",
+    "What is recorded instead is the shape of the gate, because two things about it are findings in",
+    "their own right and both are visible without logging in:",
+    "  - the landing page carried a maintenance notice announcing a server migration;",
+    "  - /login/ redirects off the catalogue host to legacy.txg-mapr.lacdr.leidenuniv.nl, so the",
+    "    only route a platform user is offered leads to a host named 'legacy'.",
+    "The test asserts the landing page still describes the application and that the login gate is",
+    "still served; it does not assert where the redirect points, since the migration is expected to",
+    "move it. When the migration finishes, this file is re-recorded."
+  ],
+  "recorded": "2026-12-17",
+  "url": "https://txg-mapr.eu/",
+  "title": "TXG-MAPr",
+  "serves": {
+    "generator_meta": "quarto-1.9.38",
+    "asset_prefix": "site_libs/"
+  },
+  "nav": [
+    "Home",
+    "Manual",
+    "Login"
+  ],
+  "page_contains": [
+    "Welcome to the TXG-MAPr app!",
+    "Weighted Gene Co‑expression Network Analysis (WGCNA)",
+    "module eigengene scores",
+    "adverse outcome pathway (AOP) key events"
+  ],
+  "maintenance_notice": "We’re migrating the TXG-MAPr server to new infrastructure.",
+  "login_gate": {
+    "path": "/login/",
+    "status": 200,
+    "redirects_to": "https://legacy.txg-mapr.lacdr.leidenuniv.nl/shinyproxy/login",
+    "page_contains": [
+      "TXG-MAPr",
+      "Please sign in",
+      "Email address",
+      "Password"
+    ],
+    "account_held_by_suite": false,
+    "redirect_hops": 2
+  },
+  "test_systems_listed_on_page": [
+    "PHH",
+    "HepG2",
+    "iPSC-derived HLC",
+    "iPSC-derived PTLC",
+    "RPTEC/TERT1",
+    "rat liver",
+    "rat kidney"
+  ],
+  "reverified": "2026-12-20"
+}

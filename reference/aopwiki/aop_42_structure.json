@@ -1,0 +1,72 @@
+{
+  "adverse_outcome": 402,
+  "aop": 42,
+  "endpoint": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+  "key_event_relationships": {
+    "1387": [
+      281,
+      756
+    ],
+    "1388": [
+      281,
+      757
+    ],
+    "1389": [
+      281,
+      758
+    ],
+    "305": [
+      277,
+      281
+    ],
+    "309": [
+      279,
+      277
+    ],
+    "312": [
+      281,
+      280
+    ],
+    "366": [
+      279,
+      281
+    ],
+    "403": [
+      281,
+      402
+    ],
+    "746": [
+      280,
+      756
+    ],
+    "747": [
+      756,
+      757
+    ],
+    "748": [
+      758,
+      402
+    ],
+    "749": [
+      757,
+      758
+    ]
+  },
+  "key_events": {
+    "277": "Thyroid hormone synthesis, Decreased",
+    "279": "Thyroperoxidase, Inhibition",
+    "280": "Thyroxine (T4) in neuronal tissue, Decreased",
+    "281": "Thyroxine (T4) in serum, Decreased",
+    "402": "Cognitive function, decreased",
+    "756": "Hippocampal gene expression, Altered",
+    "757": "Hippocampal anatomy, Altered",
+    "758": "Hippocampal Physiology, Altered"
+  },
+  "molecular_initiating_event": 279,
+  "recorded": "2026-12-17",
+  "release": {
+    "created_on": "2026-12-14",
+    "version": "2026.12.14"
+  },
+  "title": "Inhibition of Thyroperoxidase and Subsequent Adverse Neurodevelopmental Outcomes in Mammals"
+}

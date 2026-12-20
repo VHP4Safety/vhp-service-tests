@@ -1,0 +1,45 @@
+{
+  "endpoint": "POST /api/v1/predict",
+  "endpoints": {
+    "dna_damage": {
+      "final_mean": 1.5070459566813097,
+      "final_median": 1.5120974358128958
+    },
+    "inflammation": {
+      "final_mean": 2.2029168744336887,
+      "final_median": 2.2119334919522293
+    },
+    "kidney_failure": {
+      "final_mean": 0.601545051989965,
+      "final_median": 0.5985239248607983
+    },
+    "necrosis": {
+      "final_mean": 0.10363824836892963,
+      "final_median": 0.10392229174261636
+    }
+  },
+  "recorded": "2026-12-17",
+  "release": {
+    "api_version": "1.0.0",
+    "name": "qaop-app",
+    "version": "1.1.0"
+  },
+  "request": {
+    "dose": 5,
+    "model_type": "invivo",
+    "simulation_count": 250,
+    "time": 672
+  },
+  "request_echo": {
+    "dose": 5.0,
+    "dose_unit": "mg/kg",
+    "model_type": "invivo",
+    "time": 672.0,
+    "time_unit": "hours"
+  },
+  "time_points": 100,
+  "tolerance": {
+    "note": "The model is Monte Carlo over posterior draws with no seed. Five repeated 250-iteration requests on 2026-12-17 spread by 1.1-3.6 per cent; 15 per cent leaves headroom while still catching a structural change.",
+    "relative": 0.15
+  }
+}

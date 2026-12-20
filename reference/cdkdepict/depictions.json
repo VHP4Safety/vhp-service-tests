@@ -1,0 +1,60 @@
+{
+  "_comment": [
+    "GET /depict/bow/svg?smi=... on https://cdkdepict.cloud.vhp4safety.nl/.",
+    "Pinned to the toolkit release the service names on its own front page (renderer below).",
+    "",
+    "What is asserted is the chemistry of the drawing, not its pixels. CDK marks every bond it",
+    "draws with class='bond' and every atom it labels with class='atom', so the SVG can be counted:",
+    "the number of bond elements must equal the molecule's heavy-atom bond count, and the number of",
+    "labelled atoms must equal its heteroatom count (carbon is drawn as a vertex, not a label).",
+    "Coordinates are left out on purpose; they move with layout changes without anything being",
+    "wrong, while a wrong bond count means the structure itself came out wrong.",
+    "",
+    "The front page names two versions and they are different things: 'Depict v1.14' is the",
+    "application and 'CDK v2.12.' is the chemistry toolkit it draws with. The application version",
+    "is the one the service catalogue publishes, and here the two agree, which is why this service",
+    "carries the same catalogue-against-deployed check that ArrayAnalysis fails. Keeping the check",
+    "in a place where it passes is what makes the ArrayAnalysis failure a finding about that one",
+    "record rather than a quirk of how the version is read off a page."
+  ],
+  "recorded": "2026-12-17",
+  "reverified": "2026-12-20",
+  "renderer": "CDK v2.12.",
+  "app_version_on_page": "Depict v1.14",
+  "catalogue_version": "1.14",
+  "molecules": [
+    {
+      "name": "ethanol",
+      "smiles": "CCO",
+      "bonds": 2,
+      "labelled_atoms": 1,
+      "heteroatoms": "1 O"
+    },
+    {
+      "name": "benzene",
+      "smiles": "c1ccccc1",
+      "bonds": 6,
+      "labelled_atoms": 0,
+      "heteroatoms": "none"
+    },
+    {
+      "name": "aspirin",
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "bonds": 13,
+      "labelled_atoms": 4,
+      "heteroatoms": "4 O"
+    },
+    {
+      "name": "caffeine",
+      "smiles": "CN1C=NC2=C1C(=O)N(C)C(=O)N2C",
+      "bonds": 15,
+      "labelled_atoms": 6,
+      "heteroatoms": "4 N, 2 O"
+    }
+  ],
+  "invalid_smiles": {
+    "input": "notasmiles[",
+    "status": 400,
+    "body_contains": "Invalid SMILES"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "health": {
+    "database": true,
+    "status": "healthy"
+  },
+  "note": "The analyser is a session-based web application: every analysis starts with a POST of an expression table, so there is no machine API for its results. What is pinned here is the surface a client can reach without starting an analysis.",
+  "pages": {
+    "/": {
+      "content_type": "text/html",
+      "length": 91818,
+      "status": 200
+    },
+    "/about": {
+      "content_type": "text/html",
+      "length": 7055,
+      "status": 200
+    },
+    "/demos": {
+      "content_type": "text/html",
+      "length": 5521,
+      "status": 200
+    },
+    "/documentation": {
+      "content_type": "text/html",
+      "length": 39127,
+      "status": 200
+    }
+  },
+  "recorded": "2026-12-17",
+  "release": {
+    "service_version": "6.1.0"
+  }
+}

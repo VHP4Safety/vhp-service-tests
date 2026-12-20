@@ -1,0 +1,85 @@
+# Group "metadata": the consistency layer, plus the services whose only public surface is an
+# interface. Only settings that services.yaml does not already carry.
+#
+# The consistency layer is not about one service. It checks the catalogue against the platform's
+# case-study pages, and the catalogued tools against their public repositories, so that a tool
+# which is named on a case page but has no record, or a record without a README, licence,
+# citation file, resolving DOI or tutorial, shows up as a test failure rather than as a reading
+# of the catalogue by hand.
+
+consistency:
+  group: metadata
+  api: none
+  # The case-study pages are driven by these three configuration files. Read from the public
+  # repository rather than a local checkout so the tests run anywhere.
+  case_config_base: https://raw.githubusercontent.com/VHP4Safety/ui-casestudy-config/main/
+  case_studies: [kidney, parkinson, thyroid]
+  # Catalogue records vendored in this repository, so the comparison has a fixed left-hand side.
+  catalogue_dir: catalogue/docs/service
+  # Assays and methods have their own records in the same catalogue repository, but the suite's
+  # build step vendors only docs/service, so the method ids are read from the repository listing.
+  # Without them every assay named on a case page would look like an orphan.
+  methods_listing: https://api.github.com/repos/VHP4Safety/cloud/contents/docs/methods
+  # Template leftovers that the case pages still show; counted apart from genuine orphans.
+  placeholder_labels: ["Tool A", "Tool B", "Placeholder"]
+  # Registered-identifier check: the DOI handle API answers without blocking automated clients,
+  # where publisher landing pages return 403 to them.
+  handle_api: https://doi.org/api/handles/
+  github_api: https://api.github.com/repos/
+
+llemy:
+  group: metadata
+  # Streamlit app. The served HTML is Streamlit's own shell; everything the tool does happens over
+  # a websocket session, so there is no HTTP surface for a question and its answer.
+  api: none
+  reference:
+    page: https://llemy.vhp4safety.nl/
+    health: https://llemy.vhp4safety.nl/_stcore/health
+
+toxtemp_assistant:
+  group: metadata
+  # Django app behind a login. The landing page carries the version and the fixed shape of the
+  # questionnaire, which is the part worth watching from outside.
+  api: none
+  reference:
+    page: https://toxtempassistant.vhp4safety.nl/
+
+robot:
+  group: metadata
+  # services.yaml already carries the OpenAPI document. Everything in it but /v1/auth/config and
+  # the /ui pages answers 401 without an ORCID session.
+  reference:
+    openapi: https://robot.vhp4safety.nl/openapi.json
+    auth_config: https://robot.vhp4safety.nl/v1/auth/config
+    ui: https://robot.vhp4safety.nl/ui
+    # A documented read endpoint, used only to confirm that it is behind the login.
+    guarded_endpoint: https://robot.vhp4safety.nl/v1/form-spec/qaop
+
+pathvisio:
+  group: metadata
+  # Desktop software; the catalogue URL is its project website.
+  api: none
+  reference:
+    page: https://pathvisio.org/
+    tutorials: https://pathvisio.org/tutorials
+
+expoportal:
+  group: metadata
+  # OntoPortal instance. Its REST API answers without credentials at the root only; every route
+  # carrying data (the ontology list, the term search) answers 401 without an account key, which
+  # the suite does not hold. The triple store behind the portal answers SPARQL without one, and
+  # that is the testable surface.
+  api: sparql
+  sparql: https://sparql.expoportal.biohackeu.bigcat-bioinformatics.org/sparql
+  reference:
+    sparql: https://sparql.expoportal.biohackeu.bigcat-bioinformatics.org/sparql
+    rest_api: https://data.expoportal.biohackeu.bigcat-bioinformatics.org/
+    page: https://expoportal.biohackeu.bigcat-bioinformatics.org/
+
+oqt_assistant:
+  group: metadata
+  # No deployed instance: the catalogue URL is the source repository, so the repository is what
+  # can be checked.
+  api: none
+  reference:
+    readme: https://raw.githubusercontent.com/VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant/main/README.md

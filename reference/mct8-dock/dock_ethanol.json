@@ -1,0 +1,29 @@
+{
+  "affinity": {
+    "kcal_per_mol": -2.4,
+    "assessment": "Unlikely Inhibitor"
+  },
+  "endpoint": "POST /api",
+  "inchikey": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+  "input_name": "ethanol",
+  "note": "The smallest ligand the service will dock, at the lowest search settings its own documentation offers, so the regression check costs about two seconds rather than the two to four minutes a real ligand takes. There is no version endpoint, so the docking target is pinned by the SHA-256 of the receptor served at GET /api/receptor, recorded in receptor_fingerprint.json; a new receptor changes every affinity the service reports and must show up here.",
+  "receptor_sha256": "979d1c2270866a1bbd5c934d94230d962ac0a7922ed803901b026127225b47f7",
+  "recorded": "2026-12-17",
+  "request": {
+    "format": "json",
+    "params": {
+      "autobox_add": 6.0,
+      "cnn": "none",
+      "exhaustiveness": 2,
+      "num_modes": 1
+    },
+    "smiles": [
+      "CCO"
+    ]
+  },
+  "standardized_smiles": "[H]OCC",
+  "tolerance": {
+    "affinity_abs": 0.5,
+    "note": "Gnina's Monte Carlo search is unseeded. Five repeated runs on 2026-12-17 gave -2.467, -2.379, -2.381, -2.380 and -2.384 kcal/mol, a spread of 0.09; 0.5 kcal/mol leaves headroom while still catching a changed receptor, binding site or scoring function."
+  }
+}

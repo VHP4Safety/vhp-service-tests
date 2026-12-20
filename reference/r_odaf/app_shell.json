@@ -1,0 +1,56 @@
+{
+  "_comment": [
+    "GET https://r-odaf.nl/. R-ODAF Shiny has no machine API, so nothing about an analysis result",
+    "can be checked from outside. What the landing page does carry is the workflow's fixed filter",
+    "settings, and those are the thing worth watching: they decide how many genes come out as",
+    "differentially expressed. If one of them silently changes, every DEG count the platform has",
+    "ever reported changes with it, and a report comparing runs would be comparing two pipelines.",
+    "",
+    "The real regression baseline for this service is the bundled human doxorubicin organoid",
+    "example returning 655 differentially expressed genes. Reaching it needs a counts + metadata",
+    "upload driven over the Shiny websocket session; see heavy_gap below. The number is not printed",
+    "anywhere on the served page, so it cannot be checked from outside at all. Until the upload is",
+    "automated, the published parameters plus a session that can be opened are the whole check.",
+    "",
+    "fixed_filter_settings are copied verbatim from the Documentation tab, which prints each",
+    "setting as one 'label: value' string. The sidebar prints the same six settings with different",
+    "wording and the label split from the value across elements, so the documentation wording is",
+    "the one the test matches against the whitespace-normalised page text.",
+    "",
+    "The Shiny version is taken from the versioned asset directory names the page loads. It is",
+    "recorded, and the assets are fetched to prove the session machinery is served, but the version",
+    "string itself is not asserted: the platform upgrades R packages routinely."
+  ],
+  "recorded": "2026-12-17",
+  "reverified": "2026-12-20",
+  "url": "https://r-odaf.nl/",
+  "shiny_version_seen": "1.13.0",
+  "served_by": "shiny-server (__assets__/shiny-server-client.min.js)",
+  "fixed_filter_settings": [
+    "Minimum coverage per sample: 5000000",
+    "Minimum CPM: 1",
+    "Main DEG FDR cutoff: 0.01",
+    "Outlier variance cutoff (%): 20",
+    "Pathway input DEG FDR cutoff: 0.01",
+    "Pathway result FDR cutoff: 0.05"
+  ],
+  "page_contains": [
+    "Welcome to R-ODAF",
+    "fixed DESeq2 workflow",
+    "Human doxorubicin organoid example",
+    "Rodrigues et al., 2022",
+    "Fixed analysis settings"
+  ],
+  "nav_tabs": ["Home", "Analysis", "Tutorial", "Documentation", "Citation", "License"],
+  "session_assets": [
+    "/__assets__/shiny-server-client.min.js",
+    "/shiny-javascript-1.13.0/shiny.min.js"
+  ],
+  "session_can_open": true,
+  "heavy_gap": {
+    "what": "bundled human doxorubicin organoid example returns 655 differentially expressed genes",
+    "why_not_tested": "needs a counts + metadata upload driven over the Shiny websocket; no HTTP route to it",
+    "also": "the count is not printed on the served page, so it cannot be read off it either",
+    "status": "documented gap, not automated"
+  }
+}

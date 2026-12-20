@@ -1,0 +1,33 @@
+{
+  "_comment": [
+    "GET https://flame.cloud.vhp4safety.nl/. Flame's hosted instance serves the Angular single-page",
+    "shell only; the modelling back end it talks to is not reachable under the catalogue URL, so no",
+    "prediction can be requested from outside. What is checked instead is that the shell is served",
+    "whole: the document plus every script bundle it asks for. An Angular shell served without its",
+    "bundles still answers 200 and still looks alive to an uptime check, while the application does",
+    "not start at all, so the bundles are the substance here.",
+    "",
+    "base_href records that the deployed index.html declares <base href=\"/flame.kh.svc/\">, a path",
+    "left over from another deployment. It is recorded rather than asserted as correct: the",
+    "instance happens to serve the bundles under both that prefix and the root, which is why the",
+    "application works despite it. If the prefix stops being served, the shell breaks silently."
+  ],
+  "recorded": "2026-12-17",
+  "url": "https://flame.cloud.vhp4safety.nl/",
+  "title": "Flame",
+  "base_href": "/flame.kh.svc/",
+  "root_element": "<app-root>",
+  "bundles": [
+    "/flame.kh.svc/static/runtime-es2015.7ff3900d91d2d0eef21f.js",
+    "/flame.kh.svc/static/polyfills-es2015.0ae8ad054d502a518428.js",
+    "/flame.kh.svc/static/scripts.27574a40536c09bea672.js",
+    "/flame.kh.svc/static/main-es2015.50c11cf41da35d15a379.js"
+  ],
+  "stylesheet": "/flame.kh.svc/static/styles.c5fcdc6e7320b7401784.css",
+  "http_redirects_to_https": true,
+  "api": {
+    "status": "not reachable",
+    "probed": ["/api/v1/models", "/api/v1/", "/flame.kh.svc/api/v1/models"],
+    "result": "404 from the application, not from the proxy"
+  }
+}

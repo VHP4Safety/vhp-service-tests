@@ -1,0 +1,27 @@
+{
+  "_comment": [
+    "The data releases behind every BridgeDb reference output in this directory, as the service",
+    "itself reports them. Gene mappings come from GET /config and GET /Human/properties;",
+    "metabolite mappings come from the HMDB-CHEBI-WIKIDATA derby in the same properties dump.",
+    "When a release here no longer matches the live service, the golden files beside it are",
+    "re-recorded on purpose, in their own commit. A changed release is not a regression."
+  ],
+  "recorded": "2026-12-17",
+  "instance": "https://bridgedb.cloud.vhp4safety.nl/",
+  "runtime": {
+    "bridgedb.version": "3.0.31",
+    "webservice.version": "2.1.9"
+  },
+  "gene_mapping_release": {
+    "datasource": "Ensembl",
+    "version": "111",
+    "builddate": "20241022",
+    "series": "Homo sapiens genes and proteins"
+  },
+  "metabolite_mapping_release": {
+    "datasource": "HMDB-CHEBI-WIKIDATA",
+    "version": "HMDB5.0.20260102-CHEBI247-WIKIDATA20260102",
+    "builddate": "20260102",
+    "series": "standard_metabolite"
+  }
+}

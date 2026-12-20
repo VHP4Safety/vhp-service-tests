@@ -1,0 +1,59 @@
+{
+  "endpoint": "GET /api/aops",
+  "entry_count": 50,
+  "entry_keys": [
+    "aop_id",
+    "ke_count",
+    "mapped_ke_by_resource",
+    "mapped_ke_count",
+    "title"
+  ],
+  "note": "A read-only inventory of the AOPs the analyser offers, ranked by mapping coverage and cut at a fixed length. The counts come from the same curated mappings the builder serves, so they are cross-checked against it. The endpoint is slow: it answered in 19.1 s and 24.9 s on 2026-12-20, which is past the 30 s timeout of the suite's shared client in a bad run, so the reference test uses a client of its own with a longer timeout and checks the response time against the budget below.",
+  "recorded": "2026-12-20",
+  "reference_entries": {
+    "AOP:377": {
+      "aop_id": "AOP:377",
+      "ke_count": 30,
+      "mapped_ke_by_resource": {
+        "GO_BP": 14,
+        "Reactome": 4,
+        "WikiPathways": 20
+      },
+      "mapped_ke_count": 21,
+      "title": "Dysregulated prolonged Toll Like Receptor 9 (TLR9) activation leading to Multi Organ Failure involving Acute Respiratory Distress Syndrome (ARDS)"
+    },
+    "AOP:464": {
+      "aop_id": "AOP:464",
+      "ke_count": 19,
+      "mapped_ke_by_resource": {
+        "GO_BP": 17,
+        "Reactome": 3,
+        "WikiPathways": 14
+      },
+      "mapped_ke_count": 18,
+      "title": "Calcium overload in dopaminergic neurons of the substantia nigra leading to parkinsonian motor deficits"
+    },
+    "AOP:472": {
+      "aop_id": "AOP:472",
+      "ke_count": 9,
+      "mapped_ke_by_resource": {
+        "GO_BP": 7,
+        "Reactome": 7,
+        "WikiPathways": 8
+      },
+      "mapped_ke_count": 8,
+      "title": "DNA adduct formation leading to kidney failure"
+    }
+  },
+  "release": {
+    "service_version": "6.1.0"
+  },
+  "response_time": {
+    "budget_seconds": 45,
+    "note": "A budget, not a measurement: the test fails above it. The shared client's 30 s timeout is below the observed range, which is the finding.",
+    "recorded_seconds": [
+      19.1,
+      24.9
+    ]
+  }
+}

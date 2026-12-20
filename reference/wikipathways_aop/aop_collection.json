@@ -1,0 +1,38 @@
+{
+  "collection_tag": "http://vocabularies.wikipathways.org/wp#Curation:AOP",
+  "endpoint": "https://sparql.wikipathways.org/sparql",
+  "pathways": {
+    "WP4944": {
+      "data_nodes": 20,
+      "interactions": 22,
+      "iri": "https://identifiers.org/wikipathways/WP4944_r129304",
+      "organism": "Homo sapiens",
+      "revision": "r129304",
+      "title": "Mitochondrial complex I inhibition leading to chemical-induced Fanconi syndrome"
+    },
+    "WP4945": {
+      "data_nodes": 16,
+      "interactions": 17,
+      "iri": "https://identifiers.org/wikipathways/WP4945_r137837",
+      "organism": "Homo sapiens",
+      "revision": "r137837",
+      "title": "Mitochondrial complex I inhibition leading to parkinsonian motor deficits"
+    }
+  },
+  "pathways_in_collection": 125,
+  "portal": {
+    "bytes": 605,
+    "redirects_to": "https://wikipathways.org/communities/aop.html",
+    "status_code": 200,
+    "url": "https://aop.wikipathways.org/"
+  },
+  "recorded": "2026-12-17",
+  "release": {
+    "created": "2026-12-10T00:49:27.872Z",
+    "dataset": "https://data.wikipathways.org/20261210/rdf/",
+    "title": "WikiPathways RDF 20261210"
+  },
+  "tolerance": {
+    "relative": 0.1
+  }
+}

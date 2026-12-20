@@ -1,0 +1,35 @@
+{
+  "_comment": [
+    "GET /Human/xrefs/Ce/CHEBI:27732 on https://bridgedb.cloud.vhp4safety.nl/ (caffeine).",
+    "Pinned to metabolite_mapping_release in releases.json.",
+    "Every identifier below was checked by hand against the source database, so this file also",
+    "says the mapping is right, not only that it is unchanged: CAS 58-08-2, InChIKey",
+    "RYYVLZVUVIJVGH-UHFFFAOYSA-N, PubChem CID 2519, ChEMBL113, DrugBank DB00201, Wikidata Q60235,",
+    "HMDB0001847, EPA CompTox DTXSID0020232, KEGG C07481 are all caffeine."
+  ],
+  "recorded": "2026-12-17",
+  "query": {"organism": "Human", "systemCode": "Ce", "identifier": "CHEBI:27732"},
+  "xrefs": [
+    ["407", "Guide to Pharmacology"],
+    ["HMDB01847", "HMDB"],
+    ["D00528", "KEGG Drug"],
+    ["DTXSID0020232", "EPA CompTox"],
+    ["2424", "Chemspider"],
+    ["C00001492", "KNApSAcK"],
+    ["DB00201", "DrugBank"],
+    ["2519", "PubChem-compound"],
+    ["27732", "ChEBI"],
+    ["58-08-2", "CAS"],
+    ["RYYVLZVUVIJVGH-UHFFFAOYSA-N", "InChIKey"],
+    ["C07481", "KEGG Compound"],
+    ["CHEMBL113", "ChEMBL compound"],
+    ["HMDB0001847", "HMDB"],
+    ["Q60235", "Wikidata"],
+    ["CHEBI:27732", "ChEBI"]
+  ],
+  "targets": {
+    "Ch": ["HMDB01847", "HMDB0001847"],
+    "Wd": ["Q60235"],
+    "Cpc": ["2519"]
+  }
+}

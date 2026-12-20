@@ -1,0 +1,46 @@
+{
+  "_comment": [
+    "Batch identifier mapping on https://bridgedb.cloud.vhp4safety.nl/, pinned to",
+    "gene_mapping_release in releases.json (Ensembl 111, built 20241022).",
+    "",
+    "Three HGNC symbols that map to three different genes. The point of the reference is not the",
+    "identifiers themselves (the single-lookup reference already covers those) but that a batch",
+    "answers each input separately. BridgeDb has shipped a batch that returned the union of all",
+    "inputs' mappings for every input; that defect is invisible in a batch of one and invisible in",
+    "a batch whose inputs happen to map to the same thing.",
+    "",
+    "Both batch shapes are recorded, because only one of them was ever broken:",
+    "  single_source -> POST /{organism}/xrefsBatch/{systemCode}[/targetDs] (bare ids in the body)",
+    "  per_line      -> POST /{organism}/xrefsBatch[/targetDs]              (id<TAB>systemCode)"
+  ],
+  "recorded": "2026-12-17",
+  "single_source": {
+    "organism": "Human",
+    "systemCode": "H",
+    "identifiers": ["TP53", "INS", "BRCA2"],
+    "targets": {
+      "En": {
+        "TP53": ["ENSG00000141510"],
+        "INS": ["ENSG00000254647"],
+        "BRCA2": ["ENSG00000139618"]
+      },
+      "L": {
+        "TP53": ["7157"],
+        "INS": ["3630"],
+        "BRCA2": ["675"]
+      }
+    },
+    "datasource": "HGNC"
+  },
+  "per_line": {
+    "organism": "Human",
+    "lines": [["TP53", "H"], ["ENSG00000139618", "En"]],
+    "targets": {
+      "L": {
+        "TP53": ["7157"],
+        "ENSG00000139618": ["675"]
+      }
+    },
+    "datasources": {"TP53": "HGNC", "ENSG00000139618": "Ensembl"}
+  }
+}

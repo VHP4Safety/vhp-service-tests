@@ -1,0 +1,94 @@
+{
+  "_comment": [
+    "GET pathvisio.org and pathvisio.org/tutorials, 2026-12-20.",
+    "PathVisio is desktop software; the catalogue URL is its project website, which is a static GitHub Pages site. There is no machine API to probe, so what is pinned is that the site is served and still carries the pages the catalogue and the completeness criteria depend on: downloads, documentation, tutorials, a citation page and an FAQ.",
+    "The tutorial links are written relative to the site root with the GitHub Pages path left in (`/pathvisio.github.io/tutorials/...`). They do resolve on the pathvisio.org domain and serve the tutorial itself, which is what `tutorial_pages` records: the href, the status and the page title each one serves. An earlier draft of this recording called them broken; they are not."
+  ],
+  "recorded": "2026-12-20",
+  "release": {
+    "note": "a static site; it carries no release identifier"
+  },
+  "pages": {
+    "home": {
+      "url": "https://pathvisio.org/",
+      "status": 200,
+      "title": "PathVisio biological pathway editor | PathVisio",
+      "links": [
+        "/pathvisio.github.io/assets/css/style.css?v=3f8f54f3a3c45e0c84fa0c6e0f255c66abff4349",
+        "https://github.com/PathVisio",
+        "https://github.com/wikipathways/wikipathways-help/discussions",
+        "https://pathvisio.github.io",
+        "https://pathvisio.github.io//pathvisio.github.io/",
+        "https://pathvisio.github.io/cite",
+        "https://pathvisio.github.io/contact",
+        "https://pathvisio.github.io/documentation",
+        "https://pathvisio.github.io/downloads",
+        "https://pathvisio.github.io/faq",
+        "https://pathvisio.github.io/plugins/plugins-repo",
+        "https://pathvisio.github.io/tutorials",
+        "https://www.wikipathways.org"
+      ]
+    },
+    "tutorials": {
+      "url": "https://pathvisio.org/tutorials",
+      "status": 200,
+      "title": "Tutorials | PathVisio",
+      "links": [
+        "/pathvisio.github.io/assets/css/style.css?v=3f8f54f3a3c45e0c84fa0c6e0f255c66abff4349",
+        "/pathvisio.github.io/tutorials/getting-started.html",
+        "/pathvisio.github.io/tutorials/handson1.html",
+        "/pathvisio.github.io/tutorials/multi-omics-tutorial.html",
+        "/pathvisio.github.io/tutorials/visualization.html",
+        "http://academy.wikipathways.org/",
+        "https://github.com/PathVisio",
+        "https://github.com/gladstone-institutes/Bioinformatics-Workshops/wiki/Introduction-to-Pathway-Modeling",
+        "https://github.com/wikipathways/wikipathways-help/discussions",
+        "https://pathvisio.github.io",
+        "https://pathvisio.github.io//pathvisio.github.io/tutorials.html",
+        "https://pathvisio.github.io/cite",
+        "https://pathvisio.github.io/contact",
+        "https://pathvisio.github.io/documentation",
+        "https://pathvisio.github.io/downloads",
+        "https://pathvisio.github.io/faq",
+        "https://pathvisio.github.io/plugins/plugins-repo",
+        "https://pathvisio.github.io/tutorials"
+      ]
+    }
+  },
+  "required_links": [
+    "https://pathvisio.github.io/downloads",
+    "https://pathvisio.github.io/documentation",
+    "https://pathvisio.github.io/tutorials",
+    "https://pathvisio.github.io/cite",
+    "https://pathvisio.github.io/faq",
+    "https://github.com/PathVisio"
+  ],
+  "tutorial_headings": [
+    "Introduction to pathway modeling",
+    "Getting started with PathVisio",
+    "Basic tutorials",
+    "Advanced tutorials"
+  ],
+  "tutorial_pages": [
+    {
+      "href": "/pathvisio.github.io/tutorials/getting-started.html",
+      "status": 200,
+      "title": "Getting Started With PathVisio | PathVisio"
+    },
+    {
+      "href": "/pathvisio.github.io/tutorials/handson1.html",
+      "status": 200,
+      "title": "Hands-on example analyzing a lung cancer transcriptomics dataset | PathVisio"
+    },
+    {
+      "href": "/pathvisio.github.io/tutorials/multi-omics-tutorial.html",
+      "status": 200,
+      "title": "Tutorial: Multi-omics data visualization with PathVisio | PathVisio"
+    },
+    {
+      "href": "/pathvisio.github.io/tutorials/visualization.html",
+      "status": 200,
+      "title": "Data visualization in PathVisio | PathVisio"
+    }
+  ]
+}

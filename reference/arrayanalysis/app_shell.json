@@ -1,0 +1,44 @@
+{
+  "_comment": [
+    "GET https://arrayanalysis.vhp4safety.nl/. ArrayAnalysis is a Shiny application with no machine",
+    "API; a session that loads with its four workflow stages present is all that can be asserted",
+    "from outside. The version string is taken from the page itself, which is the only place the",
+    "deployed version is visible from outside the cluster.",
+    "",
+    "Note the version recorded here is the one the running application prints, and it is not the",
+    "one in the service catalogue. The catalogue record is the stale side; see reports/chem-omics.md.",
+    "",
+    "session_assets are fetched as well as the document: a Shiny page served without its client",
+    "bundle still answers 200 and still looks alive to an uptime check, while no session can open.",
+    "The Shiny version is read off the versioned asset directory names and is not asserted."
+  ],
+  "recorded": "2026-12-17",
+  "url": "https://arrayanalysis.vhp4safety.nl/",
+  "version_on_page": "ArrayAnalysis version 0.1.5",
+  "catalogue_version": "0.1.2",
+  "workflow_stages": [
+    "Upload",
+    "Pre-processing",
+    "Statistical analysis",
+    "Gene set analysis"
+  ],
+  "page_contains": [
+    "Welcome to ArrayAnalysis!",
+    "Do you want to analyze microarray or RNA-Seq data?",
+    "Series Matrix"
+  ],
+  "data_routes": [
+    "Raw counts",
+    "Processed counts",
+    "CEL files",
+    "Processed intensities"
+  ],
+  "session_can_open": true,
+  "reverified": "2026-12-20",
+  "shiny_version_seen": "1.11.1",
+  "served_by": "shiny-server (__assets__/shiny-server-client.min.js)",
+  "session_assets": [
+    "/__assets__/shiny-server-client.min.js",
+    "/shiny-javascript-1.11.1/shiny.min.js"
+  ]
+}
