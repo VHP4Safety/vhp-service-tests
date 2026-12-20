@@ -28,7 +28,9 @@ for every run.
 
 Every run writes `results/junit.xml` and `results/live-counts.json`, the counts measured live (how
 many services passed each check, out of which population, on which date). Run outputs are not
-committed; a run kept as a baseline for a report is copied into `results/baseline-<date>/`.
+committed; a run kept as a baseline for a report is copied into `results/baseline-<date>/` and
+then scrubbed with `python scripts/scrub_run.py results/baseline-<date>`, which removes the local
+paths and the machine name that pytest writes into `junit.xml`.
 
 ## Running locally
 
