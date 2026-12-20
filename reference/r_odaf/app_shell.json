@@ -13,9 +13,26 @@
     "automated, the published parameters plus a session that can be opened are the whole check.",
     "",
     "fixed_filter_settings are copied verbatim from the Documentation tab, which prints each",
-    "setting as one 'label: value' string. The sidebar prints the same six settings with different",
-    "wording and the label split from the value across elements, so the documentation wording is",
-    "the one the test matches against the whitespace-normalised page text.",
+    "setting as one 'label: value' list item under the heading 'Fixed analysis settings'. The test",
+    "reads that list off the page and compares it with this one item by item, in both directions:",
+    "a value that changed (including one that only grew a digit, '1' to '10'), a setting that was",
+    "dropped and a setting that was added all fail it. A substring check would have missed the",
+    "first and the last.",
+    "",
+    "analysis_form_settings are the same thresholds as the Analysis tab's sidebar prints them, next",
+    "to the Run analysis button, with different labels and the pathway thresholds written as",
+    "'padj < x'. They are read and compared the same way, and form_to_documentation maps each form",
+    "label to the documentation label whose value it must equal, so that the form a user runs and",
+    "the documentation describing it are also checked against each other live, not only against",
+    "this file.",
+    "form_to_documentation has to cover every form threshold and every documented setting:",
+    "the test asserts that before cross-checking, so emptying or shortening the map fails instead of",
+    "switching the cross-check off.",
+    "",
+    "nav_tabs are the data-value attributes of the navigation bar's tab links, compared as a set in",
+    "both directions. They used to be looked for in the page text, where every name also occurs",
+    "outside the navigation bar, so a removed tab went unnoticed. Reading the links showed a seventh",
+    "tab, 'Contact / Help', which the earlier list did not name; it was added on 2026-12-20.",
     "",
     "The Shiny version is taken from the versioned asset directory names the page loads. It is",
     "recorded, and the assets are fetched to prove the session machinery is served, but the version",
@@ -34,6 +51,22 @@
     "Pathway input DEG FDR cutoff: 0.01",
     "Pathway result FDR cutoff: 0.05"
   ],
+  "analysis_form_settings": {
+    "Min total reads / sample": "5000000",
+    "Min CPM threshold": "1",
+    "FDR cutoff (alpha)": "0.01",
+    "Outlier variance cutoff (%)": "20",
+    "Input DEG threshold": "padj < 0.01",
+    "Pathway result filter": "padj < 0.05"
+  },
+  "form_to_documentation": {
+    "Min total reads / sample": "Minimum coverage per sample",
+    "Min CPM threshold": "Minimum CPM",
+    "FDR cutoff (alpha)": "Main DEG FDR cutoff",
+    "Outlier variance cutoff (%)": "Outlier variance cutoff (%)",
+    "Input DEG threshold": "Pathway input DEG FDR cutoff",
+    "Pathway result filter": "Pathway result FDR cutoff"
+  },
   "page_contains": [
     "Welcome to R-ODAF",
     "fixed DESeq2 workflow",
@@ -41,7 +74,15 @@
     "Rodrigues et al., 2022",
     "Fixed analysis settings"
   ],
-  "nav_tabs": ["Home", "Analysis", "Tutorial", "Documentation", "Citation", "License"],
+  "nav_tabs": [
+    "Home",
+    "Analysis",
+    "Tutorial",
+    "Documentation",
+    "Citation",
+    "License",
+    "Contact / Help"
+  ],
   "session_assets": [
     "/__assets__/shiny-server-client.min.js",
     "/shiny-javascript-1.13.0/shiny.min.js"

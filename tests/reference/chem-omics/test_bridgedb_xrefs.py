@@ -144,7 +144,9 @@ def test_a_gene_symbol_maps_to_the_recorded_identifiers(http):
 
 def test_a_metabolite_maps_to_the_recorded_identifiers(http):
     """Caffeine by ChEBI. Every recorded identifier was checked against its source database, so
-    this asserts that the mapping is right and not only that it is unchanged."""
+    this asserts that the mapping is right and not only that it is unchanged. The comparison runs
+    both ways: a cross-reference lost and one gained are both reported, since a gained one could be
+    another compound's identifier attached to caffeine."""
     golden = load_golden(SERVICE, "human_chebi_caffeine.json")
     query = golden["query"]
     base = (
@@ -160,6 +162,13 @@ def test_a_metabolite_maps_to_the_recorded_identifiers(http):
     assert not missing, (
         f"caffeine no longer maps to {sorted(missing)}; these were verified against their source "
         "databases, so a disappearance is a lost mapping file, not a correction"
+    )
+    extra = live - recorded
+    assert not extra, (
+        f"caffeine now also maps to {sorted(extra)}, which the reference does not have. The "
+        "metabolite release is pinned above, so under the same release this is a mapping that "
+        "appeared from nowhere, possibly another compound's; check each against its source "
+        "database before adding it to the reference"
     )
 
     for code, want in golden["targets"].items():
@@ -257,10 +266,18 @@ def test_the_two_batch_shapes_agree_with_the_single_lookup(http):
     """The same question asked three ways gives the same answer.
 
     A batch that quietly answers from a different mapping file than the single lookup would pass
-    both tests above and still be wrong.
+    both tests above and still be wrong. So TP53 is mapped to Entrez Gene three times against the
+    live service, by single lookup, by single-source batch and by per-line batch, and the three
+    live answers are compared with each other before any of them is compared with the reference.
+    Comparing each with the reference alone would not test that the paths agree.
     """
-    batch = load_golden(SERVICE, "human_hgnc_batch.json")
     single = load_golden(SERVICE, "human_hgnc_tp53.json")
+    recorded = sorted(single["targets"]["L"]["identifiers"])
+
+    url = f"{CONFIG['base']}{CONFIG['xrefs_path']}/H/TP53/L"
+    resp = http.get(url)
+    assert resp.status_code == 200, f"{url} returned {resp.status_code}"
+    from_single = sorted(i for i, _ in parse_xrefs(resp.text))
 
     resp = http.post(
         CONFIG["base"] + CONFIG["batch_single_source_path"],
@@ -268,16 +285,24 @@ def test_the_two_batch_shapes_agree_with_the_single_lookup(http):
         content="TP53\n",
         headers={"Content-Type": "text/plain"},
     )
-    assert resp.status_code == 200, f"batch of one returned {resp.status_code}"
-    from_batch = parse_batch(resp.text)["TP53"]["mapped"]
+    assert resp.status_code == 200, f"single-source batch of one returned {resp.status_code}"
+    from_single_source = sorted(parse_batch(resp.text)["TP53"]["mapped"])
 
-    assert from_batch == batch["single_source"]["targets"]["L"]["TP53"], (
-        f"a batch of one returned {from_batch} for TP53, recorded "
-        f"{batch['single_source']['targets']['L']['TP53']}"
+    resp = http.post(
+        CONFIG["base"] + CONFIG["batch_per_line_path"],
+        params={"targetDs": "L"},
+        content="TP53\tH\n",
+        headers={"Content-Type": "text/plain"},
     )
-    assert from_batch == single["targets"]["L"]["identifiers"], (
-        f"the batch returned {from_batch} for TP53 to Entrez Gene while the single lookup returns "
-        f"{single['targets']['L']['identifiers']}; the two paths disagree"
+    assert resp.status_code == 200, f"per-line batch of one returned {resp.status_code}"
+    from_per_line = sorted(parse_batch(resp.text)["TP53"]["mapped"])
+
+    assert from_single == from_single_source == from_per_line, (
+        f"TP53 to Entrez Gene: the single lookup returns {from_single}, the single-source batch "
+        f"{from_single_source} and the per-line batch {from_per_line}; the three paths disagree"
+    )
+    assert from_single == recorded, (
+        f"all three paths agree on {from_single} for TP53 to Entrez Gene, recorded {recorded}"
     )
 
 

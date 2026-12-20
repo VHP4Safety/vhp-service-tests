@@ -10,7 +10,17 @@
     "base_href records that the deployed index.html declares <base href=\"/flame.kh.svc/\">, a path",
     "left over from another deployment. It is recorded rather than asserted as correct: the",
     "instance happens to serve the bundles under both that prefix and the root, which is why the",
-    "application works despite it. If the prefix stops being served, the shell breaks silently."
+    "application works despite it. If the prefix stops being served, the shell breaks silently.",
+    "",
+    "bundles are the scripts a current browser loads: the document's <script> tags without the",
+    "nomodule attribute. The test reads them off the document and compares them with this list in",
+    "both directions, so a bundle added is noticed as well as one removed. The three nomodule",
+    "fallbacks (runtime-es5, polyfills-es5, main-es5) are for legacy browsers and are not pinned.",
+    "",
+    "stylesheet is the one stylesheet the document loads from this server. The test collects every",
+    "<link rel=stylesheet> whose href is not on another host, with a leading slash or relative (a",
+    "relative href resolves through base href to the same server), and requires exactly this one.",
+    "The Google font stylesheets are on another host and are not pinned."
   ],
   "recorded": "2026-12-17",
   "url": "https://flame.cloud.vhp4safety.nl/",
@@ -27,7 +37,11 @@
   "http_redirects_to_https": true,
   "api": {
     "status": "not reachable",
-    "probed": ["/api/v1/models", "/api/v1/", "/flame.kh.svc/api/v1/models"],
+    "probed": [
+      "/api/v1/models",
+      "/api/v1/",
+      "/flame.kh.svc/api/v1/models"
+    ],
     "result": "404 from the application, not from the proxy"
   }
 }

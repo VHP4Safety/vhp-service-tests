@@ -76,7 +76,6 @@ def test_the_login_gate_is_served_and_the_suite_cannot_pass_it(http):
     Only that the login form is served is asserted. Where it redirects to is recorded, not asserted:
     the announced migration is expected to move it.
     """
-    assert GOLDEN["login_gate"]["account_held_by_suite"] is False
     resp = http.get(GOLDEN["url"].rstrip("/") + GOLDEN["login_gate"]["path"])
     assert resp.status_code == GOLDEN["login_gate"]["status"], (
         f"the login route returned {resp.status_code}; TXG-MAPr cannot be reached by a platform "

@@ -5,22 +5,54 @@
     "from outside. The version string is taken from the page itself, which is the only place the",
     "deployed version is visible from outside the cluster.",
     "",
+    "workflow_stages and data_routes together give the stage-by-route matrix: the page must carry a",
+    "navigation tab link with data-value panel_<stage key>_<route key> and the stage's label for every",
+    "pair (16 today), and no other panel_ link, and the tab panel with that data-value must contain the",
+    "stage's panel_contains markup. Each stage name occurs once per route, so the earlier substring",
+    "check found a stage as long as one route still had it; the matrix fails when a stage is gone from",
+    "any one route. The route labels are the choices the home page offers for each kind of input.",
+    "",
+    "The page prints 'ArrayAnalysis version <x>' (twice, today). The test reads every",
+    "version the page prints and requires them all to be deployed_version, so a page that moved to",
+    "0.1.50 or 0.1.5.1 fails, which a substring check for 'ArrayAnalysis version 0.1.5' would not.",
+    "",
     "Note the version recorded here is the one the running application prints, and it is not the",
     "one in the service catalogue. The catalogue record is the stale side; see reports/chem-omics.md.",
     "",
     "session_assets are fetched as well as the document: a Shiny page served without its client",
     "bundle still answers 200 and still looks alive to an uptime check, while no session can open.",
-    "The Shiny version is read off the versioned asset directory names and is not asserted."
+    "The Shiny version is read off the versioned asset directory names and is not asserted.",
+    "",
+    "catalogue_version is what the catalogue said when this was recorded, kept for the report. The",
+    "catalogue test does not compare against it: it reads the catalogue at run time and compares",
+    "that with the version the page prints at run time, so correcting the record makes it pass."
   ],
   "recorded": "2026-12-17",
   "url": "https://arrayanalysis.vhp4safety.nl/",
   "version_on_page": "ArrayAnalysis version 0.1.5",
+  "deployed_version": "0.1.5",
   "catalogue_version": "0.1.2",
   "workflow_stages": [
-    "Upload",
-    "Pre-processing",
-    "Statistical analysis",
-    "Gene set analysis"
+    {
+      "key": "upload",
+      "label": "Upload",
+      "panel_contains": "<strong>1. Upload expression data</strong>"
+    },
+    {
+      "key": "preprocessing",
+      "label": "Pre-processing",
+      "panel_contains": "<strong>Pre-processing</strong>"
+    },
+    {
+      "key": "statistics",
+      "label": "Statistical analysis",
+      "panel_contains": "<strong>Statistical analysis</strong>"
+    },
+    {
+      "key": "ORA",
+      "label": "Gene set analysis",
+      "panel_contains": "<strong>Gene set analysis</strong>"
+    }
   ],
   "page_contains": [
     "Welcome to ArrayAnalysis!",
@@ -28,10 +60,22 @@
     "Series Matrix"
   ],
   "data_routes": [
-    "Raw counts",
-    "Processed counts",
-    "CEL files",
-    "Processed intensities"
+    {
+      "key": "microarray_raw",
+      "label": "CEL files"
+    },
+    {
+      "key": "microarray_norm",
+      "label": "Processed intensities"
+    },
+    {
+      "key": "rnaseq_raw",
+      "label": "Raw counts"
+    },
+    {
+      "key": "rnaseq_norm",
+      "label": "Processed counts"
+    }
   ],
   "session_can_open": true,
   "reverified": "2026-12-20",

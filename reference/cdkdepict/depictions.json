@@ -7,6 +7,29 @@
     "draws with class='bond' and every atom it labels with class='atom', so the SVG can be counted:",
     "the number of bond elements must equal the molecule's heavy-atom bond count, and the number of",
     "labelled atoms must equal its heteroatom count (carbon is drawn as a vertex, not a label).",
+    "Counts alone do not identify a molecule: ethanol (CCO) and ethylamine (CCN), or caffeine and",
+    "the same skeleton with one N swapped for O, have the same bond and label counts. So each",
+    "molecule is also drawn a second time in the colour style (element_style below), where CDK fills",
+    "every labelled atom with its element colour, and elements_drawn records how many atoms of each",
+    "element are labelled. element_colours maps the colours this CDK release uses back to element",
+    "symbols; a colour not in the table is reported as unknown and fails the comparison. The labels",
+    "themselves are drawn as outlined paths, not text, so colour is the one machine-readable trace of",
+    "the element in the SVG.",
+    "bond_orders counts the drawn bonds by their number of strokes ('1': single, '2': double, '3':",
+    "triple); CDK draws aromatic rings in Kekule form, so benzene is three and three. It catches a",
+    "bond order changing without the bond count changing (acetaldehyde for ethanol, cyclohexane for",
+    "benzene).",
+    "whole_molecule_smarts is the molecule written as a SMARTS pattern in which every heavy atom is",
+    "bracketed with its element, degree (D), hydrogen count (H) and charge, and every bond is written",
+    "out. The test draws the molecule with that pattern highlighted (highlight below: the style and the",
+    "colour CDK uses) and requires every bond and labelled atom to come out in the highlight colour.",
+    "Because each atom's degree is fixed, one match covers the whole molecule, so a full highlight",
+    "means the drawn graph is exactly this one: isomers (aspirin's para isomer, isocaffeine), charge",
+    "changes (ethoxide) and hydrogen changes are all left uncoloured. The pattern is checked for",
+    "completeness before use (bracketed atoms only, D, H and charge on each, no wildcard or 'or', and",
+    "as many bonds as recorded), so it cannot be loosened into one that colours anything. Caffeine's",
+    "ring bonds are written '~' (any order) because whether CDK's matcher calls its rings aromatic is",
+    "beside the point; bond_orders checks the orders.",
     "Coordinates are left out on purpose; they move with layout changes without anything being",
     "wrong, while a wrong bond count means the structure itself came out wrong.",
     "",
@@ -15,41 +38,83 @@
     "is the one the service catalogue publishes, and here the two agree, which is why this service",
     "carries the same catalogue-against-deployed check that ArrayAnalysis fails. Keeping the check",
     "in a place where it passes is what makes the ArrayAnalysis failure a finding about that one",
-    "record rather than a quirk of how the version is read off a page."
+    "record rather than a quirk of how the version is read off a page.",
+    "",
+    "app_version is read off the front page ('Depict v<x>') and compared exactly; the catalogue",
+    "test compares the catalogue at run time with the same live value, so catalogue_version here",
+    "is only what the catalogue said when this was recorded."
   ],
   "recorded": "2026-12-17",
   "reverified": "2026-12-20",
   "renderer": "CDK v2.12.",
   "app_version_on_page": "Depict v1.14",
+  "app_version": "1.14",
   "catalogue_version": "1.14",
+  "element_style": "cow",
+  "element_colours": {
+    "#FF0D0D": "O",
+    "#3050F8": "N",
+    "#C6C62C": "S",
+    "#1FF01F": "Cl"
+  },
+  "highlight": {
+    "style": "bow",
+    "colour": "#FF0000"
+  },
   "molecules": [
     {
       "name": "ethanol",
       "smiles": "CCO",
       "bonds": 2,
       "labelled_atoms": 1,
-      "heteroatoms": "1 O"
+      "elements_drawn": {
+        "O": 1
+      },
+      "bond_orders": {
+        "1": 2
+      },
+      "whole_molecule_smarts": "[CH3;D1;+0]-[CH2;D2;+0]-[OH1;D1;+0]"
     },
     {
       "name": "benzene",
       "smiles": "c1ccccc1",
       "bonds": 6,
       "labelled_atoms": 0,
-      "heteroatoms": "none"
+      "elements_drawn": {},
+      "bond_orders": {
+        "1": 3,
+        "2": 3
+      },
+      "whole_molecule_smarts": "[cH1;D2;+0]1:[cH1;D2;+0]:[cH1;D2;+0]:[cH1;D2;+0]:[cH1;D2;+0]:[cH1;D2;+0]:1"
     },
     {
       "name": "aspirin",
       "smiles": "CC(=O)Oc1ccccc1C(=O)O",
       "bonds": 13,
       "labelled_atoms": 4,
-      "heteroatoms": "4 O"
+      "elements_drawn": {
+        "O": 4
+      },
+      "bond_orders": {
+        "1": 8,
+        "2": 5
+      },
+      "whole_molecule_smarts": "[CH3;D1;+0]-[CH0;D3;+0](=[OH0;D1;+0])-[OH0;D2;+0]-[cH0;D3;+0]1:[cH1;D2;+0]:[cH1;D2;+0]:[cH1;D2;+0]:[cH1;D2;+0]:[cH0;D3;+0]:1-[CH0;D3;+0](=[OH0;D1;+0])-[OH1;D1;+0]"
     },
     {
       "name": "caffeine",
       "smiles": "CN1C=NC2=C1C(=O)N(C)C(=O)N2C",
       "bonds": 15,
       "labelled_atoms": 6,
-      "heteroatoms": "4 N, 2 O"
+      "elements_drawn": {
+        "N": 4,
+        "O": 2
+      },
+      "bond_orders": {
+        "1": 11,
+        "2": 4
+      },
+      "whole_molecule_smarts": "[CH3;D1;+0]-[#7H0;D3;+0]1~[#6H1;D2;+0]~[#7H0;D2;+0]~[#6H0;D3;+0]2~[#6H0;D3;+0]~1~[#6H0;D3;+0](=[OH0;D1;+0])~[#7H0;D3;+0](-[CH3;D1;+0])~[#6H0;D3;+0](=[OH0;D1;+0])~[#7H0;D3;+0]~2-[CH3;D1;+0]"
     }
   ],
   "invalid_smiles": {

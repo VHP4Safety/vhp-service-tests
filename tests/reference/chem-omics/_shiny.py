@@ -41,13 +41,27 @@ def fetch_document(http, url: str) -> str:
     return resp.text
 
 
-def assert_session_assets_served(http, base: str, assets: list[str], service_id: str) -> None:
-    """Every client bundle the document asks for is really served.
+def assert_session_assets_served(
+    http, base: str, assets: list[str], service_id: str, document: str
+) -> None:
+    """Every recorded client bundle is still asked for by the document, and is really served.
+
+    The first half matters as much as the second: after a Shiny upgrade an old versioned library
+    path can stay served while the page has moved on to a new one, and fetching only the recorded
+    paths would then test bundles nobody loads.
 
     Call only after the document itself has been fetched with the same client: at least one of
     these services answers 404 for its library paths until the document has been requested on the
     same connection.
     """
+    asked_for = {
+        src.lstrip("./") for src in re.findall(r'<script[^>]*\bsrc="([^"]+)"', document)
+    }
+    not_asked = [a for a in assets if a.lstrip("/") not in asked_for]
+    assert not not_asked, (
+        f"the document no longer asks for {not_asked}; the client bundles changed, so re-record "
+        f"reference/{service_id}/ on purpose"
+    )
     for asset in assets:
         resp = http.get(base.rstrip("/") + asset)
         assert resp.status_code == 200, (

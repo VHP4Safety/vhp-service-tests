@@ -48,11 +48,32 @@ def test_the_client_document_is_the_recorded_build(shell):
         f"the declared base href is {base!r}, recorded {GOLDEN['base_href']!r}; the bundle paths "
         "below are relative to it"
     )
-    for bundle in GOLDEN["bundles"]:
-        assert bundle in shell, (
-            f"the document no longer asks for {bundle}; the build has changed, so re-record "
-            f"reference/{SERVICE}/app_shell.json on purpose"
-        )
+    # The scripts a current browser loads are the ones without `nomodule`; the `nomodule` ones are
+    # the legacy-browser fallback and are not part of what this reference pins. Compared as sets in
+    # both directions, so a bundle added to the document is noticed as well as one removed, and
+    # the next test then fetches exactly what the document asks for.
+    scripts = [
+        src
+        for tag, src in re.findall(r'(<script\b[^>]*\bsrc="([^"]+)"[^>]*>)', shell)
+        if not re.search(r"\bnomodule\b", tag)
+    ]
+    assert sorted(scripts) == sorted(GOLDEN["bundles"]), (
+        f"the document asks for the scripts {scripts}, recorded {GOLDEN['bundles']}; the build has "
+        f"changed, so re-record reference/{SERVICE}/app_shell.json on purpose"
+    )
+    # Every stylesheet served from this host counts: one with a leading slash, and one with a
+    # relative href, which the browser resolves through <base href> to the same server. Only those
+    # on another host (the Google fonts, written as http(s):// or //) are left out.
+    stylesheets = [
+        href
+        for tag, href in re.findall(r"""(<link\b[^>]*\bhref=["']([^"']+)["'][^>]*>)""", shell)
+        if re.search(r"""\brel=["']?[^"'>]*\bstylesheet\b""", tag, re.I)
+        and not re.match(r"(?:[a-z][a-z0-9+.-]*:)?//", href, re.I)
+    ]
+    assert stylesheets == [GOLDEN["stylesheet"]], (
+        f"the document asks for the local stylesheets {stylesheets}, recorded "
+        f"{[GOLDEN['stylesheet']]}"
+    )
 
 
 def test_every_bundle_the_client_asks_for_is_served(http, shell):

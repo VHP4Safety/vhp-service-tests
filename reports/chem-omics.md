@@ -4,18 +4,169 @@ Group key `chem-omics`. Eight services: BridgeDb, CDK Depict, cpLogD, Flame, R-O
 ArrayAnalysis, TXG-MAPr and xploreaop.
 
 Baseline run **17 December 2026**; every service re-probed and every golden re-verified against the
-live service on **20 December 2026**, which reproduced the 17 December result unchanged. Every probe
+live service on **20 December 2026**, which reproduced the 17 December result unchanged. Later on
+20 December the tests that could only notice one kind of wrong answer were made two-sided; see
+"One-sided tests made two-sided" below. A second review the same day found four more checks that
+passed against a wrong answer; see "Second review" below. Every probe
 was read-only and made with the suite's own User-Agent, a handful of sequential requests per
 service. No authentication was attempted anywhere, and no management endpoint was touched.
 
 Tests: `tests/reference/chem-omics/`. Recorded outputs: `reference/<service id>/`. Extra
 configuration: `services.d/chem-omics.yaml`.
 
-    .venv/bin/python -m pytest tests/reference/chem-omics -q
-    39 collected, 38 passed, 1 failed, 2 heavy deselected
+    .venv/bin/python -m pytest -p no:cacheprovider tests/reference/chem-omics -q -m "not heavy"
+    1 failed, 43 passed, 2 deselected
 
 The one failure is deliberate and is finding F1 below. The two heavy tests are deliberate failures
-too: they carry the two gaps this group cannot close from outside.
+too: they carry the two gaps this group cannot close from outside. The 44 selected tests are five
+more than on 17 December: R-ODAF gained a test that the settings on its analysis form agree with
+its documentation, and CDK Depict a structure test for each of its four molecules.
+
+**Populations.** All eight services are in the 28-service population the contract and reference
+tests run on (`populations()["in_scope"]`, read from `services.generated.json` at run time). Five
+are project-developed and so also in the 24-service population for the documentation criteria
+(BridgeDb, R-ODAF, ArrayAnalysis, TXG-MAPr, xploreaop); three are third-party tools hosted on
+project infrastructure (CDK Depict, cpLogD, Flame).
+
+### One-sided tests made two-sided (20 December)
+
+An adversarial review found tests here that would pass against one kind of wrong answer. Each was
+rewritten to read the value off the live service and compare it exactly, and each fix was
+mutation-checked: the reference (or, for page-side changes, a saved copy of the live page) was
+altered in the way the old test missed, the new test was run and failed, and the file was restored
+and compared byte for byte with a backup.
+
+- **R-ODAF, `test_the_fixed_filter_settings_are_the_recorded_ones`.** It checked that each recorded
+  `label: value` string occurred somewhere on the page. That misses a value that only grows
+  ("Minimum CPM: 1" is still inside "Minimum CPM: 10", and the coverage threshold is still found
+  if the page gains a zero) and misses a seventh threshold being added. It now reads the list under
+  the Documentation tab's "Fixed analysis settings" heading and compares it item by item in both
+  directions. Mutations that now fail: a recorded value that is a prefix of the live one; a
+  setting on the page that is not recorded; on the saved page, CPM 1 to 10 and an added setting,
+  both of which the old check passed.
+- **R-ODAF, new `test_the_analysis_form_uses_the_documented_settings`.** The Analysis tab's sidebar,
+  next to the Run analysis button, prints the same six thresholds with its own labels. It was not
+  checked at all, so the form a run is started from could drift from the documentation unseen.
+  Its six values are now read, compared with the reference, and compared with the Documentation
+  tab from the same response. Mutations that fail: a changed form value, a dropped form setting, a
+  form label mapped to the wrong documented threshold, and on the saved page the form's CPM alone
+  changed to 10.
+- **ArrayAnalysis, `test_the_deployed_version_is_the_recorded_one`.** It checked that
+  "ArrayAnalysis version 0.1.5" occurred on the page, which an upgrade to 0.1.50 or 0.1.5.1 still
+  satisfies. It now reads every version the page prints (twice today) and requires the set to be
+  exactly `{0.1.5}`. Mutations that fail: recorded 0.1 (a prefix of the live 0.1.5), recorded 0.1.6,
+  and on the saved page 0.1.50 and one of the two prints changed.
+- **CDK Depict, `test_a_molecule_is_drawn_with_the_right_bonds_and_labels`.** Bond and label
+  counts do not identify a molecule. Changing the recorded ethanol to ethylamine (`CCN`) or
+  ethanethiol (`CCS`), or aspirin's ester oxygen to an amide nitrogen, keeps both counts and the
+  old test passed all three. The atom labels are drawn as outlined paths, not text, so the element
+  cannot be read off the black-on-white drawing. Each molecule is now drawn a second time in CDK's
+  colour style (`/depict/cow/svg`), where every labelled atom is filled with its element colour,
+  and the labelled atoms are counted per element (ethanol O 1, benzene none, aspirin O 4, caffeine
+  N 4 and O 2). The colour table is recorded in the reference for this CDK release. All three
+  mutations now fail, as do recording caffeine as N 3 and O 3 and drawing pyridine for benzene.
+  This closes heteroatom swaps only; the second review showed that bond order, charge and
+  connectivity were still invisible to it, and they are now checked as well (see below).
+- **CDK Depict, the two version tests.** The renderer test accepted the recorded CDK release among
+  any others the page named, and the catalogue test checked that "Depict v1.14" occurred in the
+  page, which "Depict v1.140" would satisfy. Both now read the version out and compare exactly.
+- **ArrayAnalysis and CDK Depict, the catalogue comparison.** Both compared the catalogue with a
+  catalogue version recorded in the reference first, so correcting the catalogue would have failed
+  the test with "re-record" instead of passing it. They now read the catalogue at run time with
+  `vhptests.catalogue_version()` and compare it with the version the page prints at run time with
+  `vhptests.compare_versions()`. ArrayAnalysis still fails (0.1.2 against 0.1.5, F1); CDK Depict
+  still passes (1.14 against 1.14).
+
+Found in the same read of the group and fixed because it was cheap:
+
+- **xploreaop**, the scope test, checked that "steatosis" and "cholestasis" occurred somewhere in
+  the page text. An adverse outcome added to the explorer went unnoticed, and a removed one could
+  have been masked by the word appearing elsewhere on the page. The options are now read out of
+  the `aop_type` and `network_type` selectors and compared as sets. Mutations that fail: a recorded
+  list missing an outcome or a network variant, and on the saved page an added outcome.
+- **Flame**, the build test, checked that each recorded bundle was named in the document, and the
+  bundle test fetched only the recorded bundles, so a module bundle added to the document would be
+  neither noticed nor fetched although the test is named for "every bundle the client asks for".
+  The document's non-`nomodule` scripts and local stylesheets are now read and compared with the
+  reference in both directions. Mutations that fail: a bundle missing from the reference, a
+  changed stylesheet hash.
+- **BridgeDb**, the caffeine test, only reported cross-references that disappeared. A gained one,
+  which could be another compound's identifier attached to caffeine, passed. It now fails both
+  ways (mutation: one of the 16 recorded cross-references removed from the reference).
+- **BridgeDb**, `test_the_two_batch_shapes_agree_with_the_single_lookup`, compared one live batch
+  answer with two reference files and never asked the single lookup or the per-line batch, so
+  despite its name it did not test that the paths agree. It now asks all three live and compares
+  them with each other before the reference (mutation: an extra identifier injected into the
+  per-line answer fails it).
+- **Shiny session assets** (R-ODAF, ArrayAnalysis, xploreaop): the recorded bundles were fetched
+  without checking the page still asks for them, so after a Shiny upgrade an old library path that
+  stayed served would keep the test green while the page loaded a different one. The helper now
+  first checks that the document still asks for every recorded asset (mutation: a recorded
+  `shiny-javascript-1.12.0` path fails it).
+- Four assertions that compared a reference value with a constant (`session_can_open is True`
+  twice, `asset_paths_need_the_document_first is True`, `account_held_by_suite is False`) could not
+  fail against the live service and were removed; the facts they recorded stay in the reference
+  files and docstrings.
+
+Left as they are, on purpose: TXG-MAPr's test systems and landing-page phrases are presence checks
+(a test system added to the page is not a fault); BridgeDb's UniProt isoform count keeps its
+tolerance of five; cpLogD's predictions were already compared both ways within a tolerance.
+
+### Second review (20 December)
+
+An adversarial review of the fixes above found four checks that still passed against a wrong
+answer, and two smaller gaps. All six are fixed. Each fix was mutation-checked in the same way as
+above, with the live responses rewritten at request time (through an httpx plugin loaded only for
+the check) for the page-side cases, and every reference file restored and compared byte for byte
+with a backup.
+
+- **CDK Depict, the molecule test still passed for different molecules.** Elements and bond and
+  label counts let through acetaldehyde, vinyl alcohol and ethoxide for ethanol, cyclohexane for
+  benzene, aspirin's para isomer, and isocaffeine. Two checks were added. The existing test now
+  also counts each bond's strokes (one per order; aromatic rings are drawn in Kekule form) against
+  a recorded tally: ethanol two single; benzene three single and three double; aspirin eight and
+  five; caffeine eleven and four. A new test, `test_the_drawn_molecule_has_the_recorded_structure`,
+  draws each molecule with a recorded SMARTS pattern highlighted. The pattern brackets every heavy
+  atom with its element, degree, hydrogen count and charge and writes out every bond, so a match
+  that colours every bond and labelled atom means the drawn graph is exactly the recorded one. The
+  match is done by the service's own matcher; the test reads the colour of each drawn bond and atom.
+  Before use, the pattern is checked for completeness (only bracketed atoms, each with D, H and
+  charge, no wildcard, 'or' or 'not', and as many bonds as recorded). Without that check a pattern
+  re-recorded as `*~*` would colour any drawing. Mutations that fail, sent as input: CC=O, C=CO,
+  CC[O-], CCN and CCS for ethanol; C1CCCCC1 for benzene; the para isomer and the amide for aspirin;
+  isocaffeine for caffeine. In the reference: cyclohexane or CC=O recorded as the SMILES, the
+  pattern loosened to `*~*~*`, its D primitives dropped, an 'or' added, an atom dropped, the pattern
+  rewritten to the para isomer, the highlight colour changed, benzene recorded as six single
+  bonds, caffeine as N 3 and O 3. In the response: one bond left uncoloured, the highlight ignored,
+  a double bond drawn single. Stereochemistry is still not checked; none of the four molecules has
+  any.
+- **R-ODAF, the navigation tabs.** The tab names were looked for in the page text, where each
+  also occurs outside the navigation bar, so removing the Analysis, Tutorial and License tabs still
+  passed. The test now reads the `data-value` of every tab link and compares the set with the
+  reference in both directions. Reading the links showed a seventh tab, "Contact / Help", which
+  the earlier list did not name; it was added to the reference. Mutations that fail: the three tab
+  links removed from the response, an eighth tab link added, the seventh tab dropped from the
+  reference.
+- **ArrayAnalysis, the workflow stages.** Each stage name occurs once per data route, so a stage
+  gone from three of the four routes still passed. The test now builds the stage-by-route matrix:
+  for each of the 16 pairs the page must carry a tab link `panel_<stage>_<route>` with the stage's
+  label, no other `panel_` link, and a tab panel with that `data-value` containing the stage's own
+  heading. Mutations that fail: the Gene set analysis link removed from three routes, the
+  Pre-processing link removed from one, one link relabelled, one panel removed with its link kept,
+  one panel's heading removed, an extra stage link, an upload panel without its upload form; in the
+  reference, a route or a stage dropped and a stage label changed.
+- **R-ODAF, the form-against-documentation cross-check** iterated over the reference's map from
+  form labels to documentation labels, so an emptied map passed. The map must now cover every form
+  threshold and every documented setting before the values are compared (mutations: map emptied,
+  one entry dropped).
+- **Flame, local stylesheets** were collected only when the href started with '/', so a relative
+  stylesheet (resolved through `<base href>` to the same server) went unnoticed. Every stylesheet
+  link not on another host now counts, in either quoting (mutations: a relative, a single-quoted and
+  a leading-slash stylesheet added all fail; an added stylesheet on another host still passes, as
+  intended).
+- **xploreaop, the select options** were read from `value="..."` only, so an option without a value
+  attribute was invisible. An option without one now counts by its text, as a browser submits it
+  (mutations: an option with and one without `value=` added, an option dropped).
 
 ### What was inherited and what changed on 20 December
 
@@ -40,10 +191,10 @@ own sake. What changed:
 | Service | API | Status | What is tested |
 | --- | --- | --- | --- |
 | bridgedb | REST, OpenAPI | pass | a gene and a metabolite map to recorded cross-references; both batch shapes answer each input separately |
-| cdkdepict | REST | pass | four molecules are drawn with the right bond and heteroatom-label counts; an unparseable SMILES is refused; the catalogue version matches the deployed one |
+| cdkdepict | REST | pass | four molecules are drawn with the recorded structure (bonds and their orders, labelled elements, and a full highlight of a whole-molecule pattern); an unparseable SMILES is refused; the catalogue version matches the deployed one |
 | cplogd | REST | pass | four compounds get the recorded conformal prediction; higher confidence widens the interval |
 | flame | none reachable | warn | the Angular client is served whole, bundles included; the modelling back end is unreachable |
-| r_odaf | none | no-api | the published fixed filter settings are the recorded ones; a session opens |
+| r_odaf | none | no-api | the published fixed filter settings are exactly the recorded ones, and the analysis form uses them; a session opens |
 | arrayanalysis | none | **fail** | all four workflow stages and data routes are served, but the catalogue publishes the wrong version |
 | txg_mapr | none | warn | the landing page and the login gate are served; nothing behind the login is reachable |
 | xploreaop | none | no-api | the adverse outcomes and network variants it covers are the recorded ones; a session opens |
@@ -116,7 +267,13 @@ What is asserted is the chemistry of the drawing, not its pixels. CDK marks ever
 `class="bond"` and every labelled atom with `class="atom"`, so the SVG can be counted: bond
 elements must equal the molecule's heavy-atom bond count, and labelled atoms must equal its
 heteroatom count, since carbon is drawn as a vertex and not a label. Ethanol (2 bonds, 1 label),
-benzene (6, 0), aspirin (13, 4) and caffeine (15, 6). Coordinates are deliberately not recorded:
+benzene (6, 0), aspirin (13, 4) and caffeine (15, 6). Counts do not say which molecule it is, so
+three more things are read from the drawings. Each bond's strokes give its order. Each molecule is
+drawn in the colour style, and its labelled atoms are counted by element colour (ethanol O 1,
+aspirin O 4, caffeine N 4 and O 2). Each is also drawn with a recorded whole-molecule SMARTS pattern
+highlighted, and every bond and atom must come out highlighted, which fixes connectivity, hydrogen
+counts and charges. Isomers and ions with the same counts fail it; see "Second review" above.
+Stereochemistry is not covered. Coordinates are deliberately not recorded:
 they move with any layout change while nothing is wrong, whereas a wrong bond count means the
 structure came out wrong. An unparseable SMILES is refused with HTTP 400 and an `Invalid SMILES`
 message rather than a blank image.
@@ -169,12 +326,15 @@ own Documentation tab, and which are the thing worth watching here: they decide 
 out as differentially expressed, so if one changes quietly then every DEG count the platform has
 reported changes with it and a report comparing two runs is comparing two pipelines.
 
-Recorded and asserted verbatim: minimum coverage per sample 5000000, minimum CPM 1, main DEG FDR
-cutoff 0.01, outlier variance cutoff 20 per cent, pathway input DEG FDR cutoff 0.01, pathway result
-FDR cutoff 0.05. The landing page prints the same six settings twice with different wording; the
-Documentation tab's wording is the one matched, against the whitespace-normalised page text.
+Recorded and asserted exactly, read item by item off the Documentation tab's list and compared in
+both directions: minimum coverage per sample 5000000, minimum CPM 1, main DEG FDR cutoff 0.01,
+outlier variance cutoff 20 per cent, pathway input DEG FDR cutoff 0.01, pathway result FDR cutoff
+0.05. The Analysis tab's sidebar prints the same six with its own labels; those are read and
+compared too, with the reference and with the Documentation tab, so the form a run starts from
+cannot drift from its documentation unseen.
 
-Beyond that: the six navigation tabs are present, and a session can open — the Shiny client bundles
+Beyond that: the navigation bar has exactly the seven recorded tabs, read off the tab links, and a
+session can open — the Shiny client bundles
 the page asks for are fetched and must really be served, since a Shiny page served without them
 answers 200 and starts nothing.
 
@@ -188,10 +348,11 @@ is finding F4.
 
 ### ArrayAnalysis — fail
 
-A Shiny application with no machine API. All four workflow stages (Upload, Pre-processing,
-Statistical analysis, Gene set analysis) and all four input-data routes (raw counts, processed
-counts, CEL files, processed intensities) are served and asserted; a deployment that came up with
-half its modules missing would still answer 200.
+A Shiny application with no machine API. Each of the four workflow stages (Upload, Pre-processing,
+Statistical analysis, Gene set analysis) is checked on each of the four input-data routes (raw
+counts, processed counts, CEL files, processed intensities): 16 tab links, each with a panel that
+carries the stage's own heading. A deployment that came up with half its modules missing would
+still answer 200, and this test fails if a stage is missing from even one route.
 
 Pinned to the version the running application prints, which is the only place the deployed version
 is visible from outside the cluster: **ArrayAnalysis version 0.1.5**, on Shiny 1.11.1.
@@ -199,6 +360,8 @@ is visible from outside the cluster: **ArrayAnalysis version 0.1.5**, on Shiny 1
 The verdict is fail because the service catalogue publishes **0.1.2** for this instance, and the
 running application is 0.1.5. The catalogue is the stale side. That is carried as a failing test
 rather than a passing one, because what should make it pass is correcting the catalogue record.
+Both sides are read at run time, the catalogue through `vhptests.catalogue_version()` and the page
+version read out exactly, so correcting the record makes the test pass without re-recording.
 This is finding F1 and is the group's one real failure.
 
 ### TXG-MAPr — warn
@@ -238,8 +401,9 @@ A Shiny AOP network explorer with no machine API, but unlike the others here it 
 inputs into the first HTML response rather than filling them over the websocket. That makes the
 application's scope assertable from outside, and the scope is what is pinned: the adverse outcomes
 it covers (**steatosis, cholestasis**) and the three biomarker network variants (biomarkers as
-in-between nodes, as end nodes, none). A deployment whose data did not load would still serve a
-page, with a shorter or empty outcome list, and nothing but this assertion separates the two. The
+in-between nodes, as end nodes, none), read out of the two selectors and compared as sets. A
+deployment whose data did not load would still serve a page, with a shorter or empty outcome list,
+and nothing but this assertion separates the two. The
 four inputs the application is driven through (`aop_type`, `network_type`, `chemical`,
 `Node_select`) are asserted present; the chemical selector is filled only once the session is up,
 so only its presence is checked.
@@ -264,6 +428,11 @@ written the other way round would fail for entirely the wrong reason.
 | F8 | xploreaop | Versioned Shiny library paths answer 404 until the document has been requested on the same connection. Harmless for browsers, a trap for tests. | recorded, with the fixture ordered around it |
 | F9 | bridgedb | The catalogue publishes version 2.3.3, which matches nothing the running service reports about itself (bridgedb 3.0.31, webservice 2.1.9). | reported here, not asserted; see below |
 | F10 | catalogue | `xploreaop` carries the same version string as `bridgedb` (2.3.3) and `r_odaf` carries an empty one, so the field cannot be relied on across this group. | reported here, not asserted |
+
+For the record, two more catalogue versions in the group cannot be checked from outside: cpLogD's
+record says 2.0.0 while its `/api/v2/modelInfo` reports the model as
+`1.0.0+2023-12-07T10:35:33.800795Z` (the record may mean the API, which is v2), and Flame's says
+1.2.0 while the served client prints no version. Neither is asserted.
 
 F9 and F10 are reported rather than carried as failing tests, which is a judgement worth stating.
 The catalogue's `instance.version` field is checked against the deployment for the two services
@@ -296,14 +465,8 @@ at this address.
 
 ## Changes needed outside this group's paths
 
-None were made. Two are worth considering, both in shared files:
-
-- `services.yaml` has `cdkdepict`, `cplogd`, `flame`, `txg_mapr` and `xploreaop` missing entirely,
-  and `r_odaf`/`arrayanalysis` present only as `api: none` with no page to check. Their test
-  configuration currently lives in `services.d/chem-omics.yaml`, which works, but the group file is
-  documented as carrying only what `services.yaml` does not; the `api`, `group` and `example` keys
-  for those five belong in `services.yaml` itself.
-- `services.yaml` groups `r_odaf` and `arrayanalysis` under `group: transcriptomics` and BridgeDb
-  under `group: aop-stack`, while this work used the group key `chem-omics`. The fragment adds a
-  separate `reference_group` key so nothing is overwritten, but the two naming schemes should be
-  reconciled before the suite is published.
+None were made. The two raised on 17 December have since been settled in the shared files:
+`services.yaml` now carries all eight services with `group: chem-omics`, so the group key and the
+`api` and `example` keys live where the rest of the suite expects them. The version comparisons
+here use the shared `vhptests.catalogue_version()` and `vhptests.compare_versions()` rather than a
+local reading of the catalogue file.
