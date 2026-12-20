@@ -22,10 +22,8 @@
 # here.
 
 molaopbuilder:
-  reference_group: molaop
-  # services.yaml points at /api/docs, which is the Swagger UI (HTML). The OpenAPI document itself
-  # is served as YAML at /api/v1/spec; it is not referenced here as "openapi" because that key is
-  # read by the shared contract layer, which services.yaml owns.
+  # The OpenAPI document, served as YAML. services.yaml carries the same URL as "openapi" for the
+  # contract layer; the reference test reads it under this key.
   spec: https://molaop-builder.vhp4safety.nl/api/v1/spec
   health: https://molaop-builder.vhp4safety.nl/health
   reference:
@@ -46,25 +44,22 @@ molaopbuilder:
     aop_filter_endpoints: [mappings, reactome-mappings]
 
 molaopanalyser:
-  reference_group: molaop
-  # services.yaml records api: none. That is nearly right - an analysis can only be started by
-  # POSTing an expression table and is session-bound - but the service does serve two read-only
-  # JSON endpoints, /health and /api/aops, which is what the reference tests use.
+  # An analysis can only be started by POSTing an expression table and is session-bound, but the
+  # service serves two read-only JSON endpoints, /health and /api/aops, which is what the reference
+  # tests use (api: json in services.yaml).
   health: https://molaop-analyser.vhp4safety.nl/health
   reference:
     base: https://molaop-analyser.vhp4safety.nl
     aops_endpoint: https://molaop-analyser.vhp4safety.nl/api/aops
-    # /api/aops takes 19-25 s to answer, which is past the 30 s timeout of the suite's shared
-    # client in a bad run, so its reference test builds a client of its own with this timeout and
-    # holds the response time to the budget recorded in reference/molaopanalyser/api_aops.json.
-    aops_timeout_seconds: 90
+    # /api/aops takes 19-25 s to answer, past the suite's default 30 s timeout in a bad run, so
+    # services.yaml gives this service timeout: 90, and the reference test holds the response time
+    # to the budget recorded in reference/molaopanalyser/api_aops.json.
     # Checked with GET only, to show they are POST-only entry points. No analysis is started.
     post_only_paths: [/analyze, /preview, /batch/analyze]
     pages: ["/", /documentation, /about, /demos]
 
 aopsuite:
-  reference_group: molaop
-  # api: none in services.yaml is correct: the network is assembled over session endpoints
+  # api: none in services.yaml: the network is assembled over session endpoints
   # (/session/start, /add_aop_network_data, /load_and_show_genes, ...) that all require a POST and
   # a server-side session. Nothing read-only and machine-readable but the bundled tables.
   reference:
@@ -75,9 +70,7 @@ aopsuite:
     probed_api_paths: [/openapi.json, /swagger.json, /api/docs, /api/v1/aops]
 
 aop-builder:
-  reference_group: molaop
-  api: none
-  # Not deployed. The catalogue record's url and instance.url are both the source repository, so
+  # Not deployed (api: none in services.yaml). The catalogue record's url and instance.url are both the source repository, so
   # there is no running service to test. No candidate host presents a valid certificate for its own
   # name, which is the evidence behind the unreachable verdict.
   repository: https://github.com/VHP4Safety/aop-builder

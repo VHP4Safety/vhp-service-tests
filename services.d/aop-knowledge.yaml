@@ -22,8 +22,6 @@
 # membership of one endorsed AOP, and the labels of named glossary terms, are checked exactly.
 
 aopwiki:
-  reference_group: aop-knowledge
-  sparql: https://aopwiki.rdf.bigcat-bioinformatics.org/sparql
   ui: https://aopwiki.rdf.bigcat-bioinformatics.org/
   # The Snorql explorer is a client-side page: it holds no data itself, and its query editor,
   # endpoint box and example browser only work if these three scripts are served with it. They are
@@ -44,17 +42,11 @@ aopwiki:
   count_tolerance: 0.10
 
 aopwikiapi:
-  reference_group: aop-knowledge
   api_base: https://aopwiki.rdf.bigcat-bioinformatics.org/api
-  openapi: https://aopwiki.rdf.bigcat-bioinformatics.org/api/openapi.json
-  example:
-    path: https://aopwiki.rdf.bigcat-bioinformatics.org/api/v1/dataset
-    content_type: application/json
   reference_aop: 42
   count_tolerance: 0.10
 
 aopwiki_rdf_dashboard:
-  reference_group: aop-knowledge
   api_base: https://aopwiki-dashboard.vhp4safety.nl
   # /api/plot/<name> returns the rendered Plotly figure as HTML; /download/<name> returns the same
   # figure's data as CSV behind a commented header, which is what the reference test reads.
@@ -63,14 +55,12 @@ aopwiki_rdf_dashboard:
   count_tolerance: 0.10
 
 wikipathways_aop:
-  reference_group: aop-knowledge
   # The catalogue URL serves a client-side redirect stub, not the portal; the portal itself is the
   # WikiPathways community page. See reports/aop-knowledge.md.
   portal: https://aop.wikipathways.org/
   community_page: https://wikipathways.org/communities/aop.html
-  # The catalogue record names SPARQL as this service's API; WikiPathways serves it here, and the
-  # AOP community is the set of pathways tagged wp:Curation:AOP.
-  sparql: https://sparql.wikipathways.org/sparql
+  # The catalogue record names SPARQL as this service's API; services.yaml carries the endpoint,
+  # and the AOP community is the set of pathways tagged wp:Curation:AOP.
   void_graph: http://rdf.wikipathways.org/graph/void
   reference_pathway: WP4945
   # The kidney member of the collection, for the kidney strand of D1.3.3.
@@ -78,9 +68,8 @@ wikipathways_aop:
   count_tolerance: 0.10
 
 vhp_glossary:
-  reference_group: aop-knowledge
-  api: none
-  # No query API: the glossary publishes one ontology file next to the rendered pages.
+  # No query API (api: none in services.yaml): the glossary publishes one ontology file next to
+  # the rendered pages.
   ontology: https://glossary.vhp4safety.nl/glossary.owl
   page: https://glossary.vhp4safety.nl/
   # The two terms every service record in the catalogue dereferences, as "stage" and "substage";

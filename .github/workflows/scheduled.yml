@@ -19,13 +19,21 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
+      # The catalogue's own git history stays in the checkout, so build_service_list.py can record
+      # the commit the run was taken against. docs/methods is needed by the consistency layer,
+      # which resolves assays named on the case pages against the method records.
       - name: Check out the service catalogue
         uses: actions/checkout@v4
         with:
           repository: VHP4Safety/cloud
           path: catalogue
-          sparse-checkout: docs/service
+          persist-credentials: false
+          sparse-checkout: |
+            docs/service
+            docs/methods
 
       - uses: actions/setup-python@v5
         with:
@@ -38,9 +46,12 @@ jobs:
         run: python scripts/build_service_list.py --catalogue catalogue/docs/service
 
       - name: Run the tests
+        env:
+          HEAVY: ${{ inputs.heavy }}
         run: |
           marker='not heavy'
-          if [ "${{ inputs.heavy }}" = "true" ]; then marker=''; fi
+          if [ "$HEAVY" = "true" ]; then marker=''; fi
+          mkdir -p results
           pytest -m "$marker" --junitxml=results/junit.xml || true
 
       - uses: actions/upload-artifact@v4
@@ -48,4 +59,6 @@ jobs:
           name: results-${{ github.run_id }}
           path: |
             results/junit.xml
+            results/live-counts.json
             services.generated.json
+          if-no-files-found: warn

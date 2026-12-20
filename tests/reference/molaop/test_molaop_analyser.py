@@ -24,10 +24,9 @@ from __future__ import annotations
 
 import time
 
-import httpx
 import pytest
 
-from vhptests import load_golden, service_config
+from vhptests import client, load_golden, service_config
 
 SERVICE = "molaopanalyser"
 CONFIG = service_config(SERVICE)
@@ -36,16 +35,16 @@ BUILDER_API = service_config("molaopbuilder")["reference"]["api_base"]
 
 
 @pytest.fixture(scope="module")
-def inventory(http):
-    """The AOP inventory, fetched with a client of this module's own.
+def inventory():
+    """The AOP inventory, fetched with this service's own read timeout.
 
-    `/api/aops` took 19.1 s and 24.9 s when recorded, so the suite's shared 30 s timeout is not a
-    safe margin for it; a longer one here keeps the test failing for the right reason instead of
-    failing as a timeout. The response time itself is then asserted against a recorded budget, so
-    the slowness is reported rather than worked around.
+    `/api/aops` took 19.1 s and 24.9 s when recorded, so the suite's default 30 s timeout is not a
+    safe margin for it; services.yaml gives the analyser a longer one (its "timeout" key), which
+    keeps the test failing for the right reason instead of failing as a timeout. The response time
+    itself is then asserted against a recorded budget, so the slowness is reported rather than
+    worked around.
     """
-    timeout = httpx.Timeout(float(REF["aops_timeout_seconds"]), connect=10.0)
-    with httpx.Client(headers=http.headers, timeout=timeout, follow_redirects=True) as patient:
+    with client(SERVICE) as patient:
         started = time.monotonic()
         resp = patient.get(REF["aops_endpoint"])
         elapsed = time.monotonic() - started

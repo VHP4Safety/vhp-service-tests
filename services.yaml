@@ -1,47 +1,112 @@
 # Hand-maintained test configuration per service, keyed by catalogue id.
 # The list of services itself comes from the catalogue (scripts/build_service_list.py);
-# this file only adds what the catalogue does not know: where the machine-readable API is,
-# and which example request to make.
+# this file only adds what the catalogue does not know: what kind of machine API a service has,
+# where it is described, and which example request to make. It carries one entry for every
+# service in scope (28 at catalogue commit 26993f3: 24 developed in the project, 4 third-party
+# tools hosted on project infrastructure). Settings that only the reference tests read live in
+# the fragment of their group, services.d/<group>.yaml.
 #
-# openapi:   URL of the OpenAPI document (JSON or YAML)
-# example:   one cheap GET request whose response is checked against the OpenAPI schema
-#            (path, expected content type)
-# api:       none   -> the service has no machine API (UI only); recorded, not failed
-# group:     reference-test group for WP1.3 services (aop-stack, molaop, models, transcriptomics)
+# group:     reference-test group, which is also the name of the fragment in services.d/ and of
+#            the directory in tests/reference/: aop-knowledge, chem-omics, models, molaop, metadata
+# api:       what kind of machine API the service has, when the keys below do not say it already:
+#              none    no machine API (UI only, desktop software, or not deployed); recorded, not
+#                      failed
+#              sparql  a SPARQL endpoint, given under sparql:
+#              json    read-only JSON endpoints and no OpenAPI document; example: is required and
+#                      is the contract
+#              rest    an HTTP API described in prose (docs:) and not in an OpenAPI document
+# openapi:   URL of the machine-readable API description, OpenAPI 3.x or Swagger 2.0, JSON or
+#            YAML. The contract layer validates it against the version it declares.
+# docs:      human-readable API documentation. On its own it is not a declaration, since nothing in
+#            the contract layer can check it: an entry with docs: also needs api: or one of
+#            openapi:, sparql:, example:
+# sparql:    URL of the SPARQL endpoint
+# example:   one cheap GET request that must answer 200 with the stated content type (JSON is also
+#            parsed): path (full URL), content_type
+# timeout:   read timeout in seconds for this service, where the default 30 s is too short for a
+#            correct answer (vhptests.client(service_id) applies it)
+
+# --- aop-knowledge ------------------------------------------------------------------------------
 
 aopwiki:
-  group: aop-stack
+  group: aop-knowledge
   api: sparql
   sparql: https://aopwiki.rdf.bigcat-bioinformatics.org/sparql
 
 aopwikiapi:
-  group: aop-stack
+  group: aop-knowledge
+  openapi: https://aopwiki.rdf.bigcat-bioinformatics.org/api/openapi.json
   docs: https://aopwiki.rdf.bigcat-bioinformatics.org/api/docs
+  example:
+    path: https://aopwiki.rdf.bigcat-bioinformatics.org/api/v1/dataset
+    content_type: application/json
 
 aopwiki_rdf_dashboard:
-  group: aop-stack
+  group: aop-knowledge
+  api: json
   example:
     path: https://aopwiki-dashboard.vhp4safety.nl/api/plot/aop_entity_counts_absolute
     content_type: application/json
 
-bridgedb:
-  group: aop-stack
-  openapi: https://bridgedb.cloud.vhp4safety.nl/swagger.yaml
+wikipathways_aop:
+  group: aop-knowledge
+  api: sparql
+  sparql: https://sparql.wikipathways.org/sparql
 
-molaopbuilder:
-  group: molaop
-  docs: https://molaop-builder.vhp4safety.nl/api/docs
+vhp_glossary:
+  group: aop-knowledge
+  # No query API: the glossary publishes one ontology file next to the rendered pages.
+  api: none
+
+# --- chem-omics ---------------------------------------------------------------------------------
+
+bridgedb:
+  group: chem-omics
+  openapi: https://bridgedb.cloud.vhp4safety.nl/swagger.yaml
   example:
-    path: https://molaop-builder.vhp4safety.nl/api/v1/aops
+    path: https://bridgedb.cloud.vhp4safety.nl/Human/xrefs/H/TP53/En
+    content_type: text/plain
+
+cdkdepict:
+  group: chem-omics
+  # GET /depict/{style}/{format}?smi=<SMILES>; documented on its own front page.
+  api: rest
+  docs: https://cdkdepict.cloud.vhp4safety.nl/
+  example:
+    path: https://cdkdepict.cloud.vhp4safety.nl/depict/bow/svg?smi=CCO
+    content_type: image/svg+xml
+
+cplogd:
+  group: chem-omics
+  openapi: https://cplogd.cloud.vhp4safety.nl/api/openapi.json
+  example:
+    path: https://cplogd.cloud.vhp4safety.nl/api/v2/modelInfo
     content_type: application/json
 
-molaopanalyser:
-  group: molaop
+flame:
+  group: chem-omics
+  # The catalogue URL serves the web client only; its modelling back end answers nothing under
+  # this host. See reports/chem-omics.md.
   api: none
 
-aopsuite:
-  group: molaop
+r_odaf:
+  group: chem-omics
   api: none
+
+arrayanalysis:
+  group: chem-omics
+  api: none
+
+xploreaop:
+  group: chem-omics
+  api: none
+
+txg_mapr:
+  group: chem-omics
+  # Partner-hosted; the application is behind a login.
+  api: none
+
+# --- models -------------------------------------------------------------------------------------
 
 qsprpred:
   group: models
@@ -53,18 +118,99 @@ qsprpred:
 qaop_app:
   group: models
   openapi: https://qaop.vhp4safety.nl/openapi.json
+  example:
+    path: https://qaop.vhp4safety.nl/api/v1/health
+    content_type: application/json
 
 mct8-dock:
   group: models
+  # A JSON API (POST /api, GET /api/receptor, GET /api/binding_site, GET /api/pose/{id}),
+  # documented in the Documentation tab of its own front page; no OpenAPI document.
+  api: rest
+  docs: https://mct8-docking.vhp4safety.nl/#documentation
+  example:
+    path: https://mct8-docking.vhp4safety.nl/api/binding_site
+    content_type: application/json
+
+sombie:
+  group: models
+  # The catalogue points only at the Colab notebook, but the notebook calls this REST service,
+  # which describes itself in Swagger 2.0.
+  openapi: https://sombie.cloud.vhp4safety.nl/swagger.json
+  docs: https://sombie.cloud.vhp4safety.nl/ui
+  example:
+    path: https://sombie.cloud.vhp4safety.nl/smartcyp_info
+    content_type: application/json
+
+oppbk_model:
+  group: models
+  # A Shiny dashboard: the model runs over Shiny's websocket protocol.
   api: none
 
-r_odaf:
-  group: transcriptomics
+# --- molaop -------------------------------------------------------------------------------------
+
+molaopbuilder:
+  group: molaop
+  openapi: https://molaop-builder.vhp4safety.nl/api/v1/spec
+  docs: https://molaop-builder.vhp4safety.nl/api/docs
+  example:
+    path: https://molaop-builder.vhp4safety.nl/api/v1/aops
+    content_type: application/json
+
+molaopanalyser:
+  group: molaop
+  # An analysis is started by POSTing an expression table and is session-bound, but /health and
+  # /api/aops are read-only JSON.
+  api: json
+  example:
+    path: https://molaop-analyser.vhp4safety.nl/health
+    content_type: application/json
+  # A cold /api/aops took 19-25 s when recorded and once more than 30 s.
+  timeout: 90
+
+aopsuite:
+  group: molaop
+  # The network is assembled over POST session endpoints; nothing read-only is machine-readable
+  # but its bundled tables.
   api: none
 
-arrayanalysis:
-  group: transcriptomics
+aop-builder:
+  group: molaop
+  # Not deployed: the catalogue URL is the source repository.
   api: none
+
+# --- metadata -----------------------------------------------------------------------------------
 
 robot:
+  group: metadata
   openapi: https://robot.vhp4safety.nl/openapi.json
+  example:
+    path: https://robot.vhp4safety.nl/v1/auth/config
+    content_type: application/json
+
+expoportal:
+  group: metadata
+  # The OntoPortal REST routes that carry data need an account key; the triple store behind the
+  # portal answers SPARQL without one.
+  api: sparql
+  sparql: https://sparql.expoportal.biohackeu.bigcat-bioinformatics.org/sparql
+
+llemy:
+  group: metadata
+  # Streamlit app: everything happens over a websocket session.
+  api: none
+
+toxtemp_assistant:
+  group: metadata
+  # Django app behind a login.
+  api: none
+
+pathvisio:
+  group: metadata
+  # Desktop software; the catalogue URL is its project website.
+  api: none
+
+oqt_assistant:
+  group: metadata
+  # No deployed instance: the catalogue URL is the source repository.
+  api: none
