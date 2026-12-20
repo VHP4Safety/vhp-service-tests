@@ -15,7 +15,7 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from vhptests import service_config
+from vhptests import load_services, service_config
 
 SERVICE = "aop-builder"
 CONFIG = service_config(SERVICE)
@@ -29,10 +29,13 @@ CANDIDATE_HOSTS = [
 def test_the_catalogue_still_points_at_a_repository_rather_than_an_instance(http):
     """What the catalogue promises. The record is not wrong about the software existing; it is
     wrong, for the purposes of a platform service catalogue, about there being a service."""
-    assert CONFIG.get("api") == "none", (
-        "the group configuration no longer records aop-builder as having no API"
+    record = next((s for s in load_services() if s["id"] == SERVICE), None)
+    assert record, f"{SERVICE} is no longer in the catalogue"
+    assert record["url"] == CONFIG["repository"], (
+        f"the catalogue record now gives {record['url']!r} as the service URL, not the repository "
+        f"{CONFIG['repository']}; a deployment may have been catalogued"
     )
-    resp = http.get(CONFIG["repository"])
+    resp = http.get(record["url"])
     assert resp.status_code == 200, (
         f"the catalogued URL {CONFIG['repository']} returns {resp.status_code}; the record points "
         "at a repository, and now not even that resolves"

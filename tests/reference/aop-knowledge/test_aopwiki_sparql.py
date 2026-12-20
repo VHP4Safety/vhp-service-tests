@@ -99,11 +99,15 @@ def test_endorsed_aop_structure_is_unchanged(http, structure):
     )
 
 
-def test_every_edge_of_the_endorsed_aop_joins_two_of_its_key_events(structure):
-    """A consistency check on the recorded answer itself: the upstream and downstream ends of each
-    relationship are key events of the same AOP. If a reload broke that, the two assertions above
-    would pass only by both being wrong in the same way."""
-    members = set(structure["key_events"])
-    for ker, (upstream, downstream) in structure["key_event_relationships"].items():
+def test_every_edge_of_the_endorsed_aop_joins_two_of_its_key_events(http):
+    """The endpoint's own answer is consistent: the upstream and downstream ends of each
+    relationship it returns for the AOP are key events it returns for the same AOP. Asked of the
+    live endpoint and not of the recording, so a reload that left dangling relationships fails here
+    even if the recording were re-made from it."""
+    members = {str(local(row["ke"])) for row in sparql(http, ENDPOINT, AOP_MEMBERSHIP % {"aop": AOP})}
+    kers = sparql(http, ENDPOINT, AOP_KERS % {"aop": AOP})
+    assert members and kers, f"AOP {AOP} returned {len(members)} key events and {len(kers)} relationships"
+    for row in kers:
+        ker, upstream, downstream = local(row["ker"]), local(row["upstream"]), local(row["downstream"])
         assert str(upstream) in members, f"KER {ker} starts outside AOP {AOP}: KE {upstream}"
         assert str(downstream) in members, f"KER {ker} ends outside AOP {AOP}: KE {downstream}"

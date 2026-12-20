@@ -15,11 +15,9 @@ GITHUB_TOKEN.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
-import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 import httpx
@@ -102,23 +100,21 @@ def method_ids() -> set[str]:
 
 
 def catalogue_commit() -> str:
-    """Which catalogue the run read: the commit of the clone, or a digest of its records.
+    """Which catalogue the run read, as scripts/build_service_list.py pinned it.
 
-    `catalogue/` is a git clone of VHP4Safety/cloud. Git is asked only when the clone keeps its
-    own `.git`: otherwise git walks up and answers with this repository's commit, which reads like
-    a catalogue pin and is not one. Without one, the records themselves are digested.
+    One pin per run: the build step records the commit of a clean clone, or a sha256 of the
+    records (with the commit it started from) when the clone is dirty or keeps no `.git`. Reading
+    it from services.generated.json keeps this layer from pinning the same catalogue a second,
+    different way.
     """
-    if (CATALOGUE / ".git").exists():
-        out = subprocess.run(["git", "-C", str(CATALOGUE), "rev-parse", "HEAD"],
-                             capture_output=True, text=True, timeout=20, check=False)
-        if out.returncode == 0 and out.stdout.strip():
-            return f"commit {out.stdout.strip()}"
-    digest = hashlib.sha256()
-    paths = sorted(SERVICE_DIR.glob("*.json")) + sorted(METHOD_DIR.glob("*.json"))
-    for path in paths:
-        digest.update(path.name.encode())
-        digest.update(path.read_bytes())
-    return f"{len(paths)} files sha256:{digest.hexdigest()[:12]}"
+    state = json.loads((ROOT / "services.generated.json").read_text()).get("catalogue") or {}
+    if state.get("commit"):
+        return f"commit {state['commit']}"
+    if state.get("sha256"):
+        base = f" on {state['base_commit']}" if state.get("base_commit") else ""
+        return f"sha256:{state['sha256'][:12]}{base}"
+    raise RuntimeError("services.generated.json records no catalogue pin; re-run "
+                       "scripts/build_service_list.py")
 
 
 def repo_of(record: dict) -> str | None:

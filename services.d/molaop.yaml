@@ -24,7 +24,6 @@
 molaopbuilder:
   # The OpenAPI document, served as YAML. services.yaml carries the same URL as "openapi" for the
   # contract layer; the reference test reads it under this key.
-  spec: https://molaop-builder.vhp4safety.nl/api/v1/spec
   health: https://molaop-builder.vhp4safety.nl/health
   reference:
     api_base: https://molaop-builder.vhp4safety.nl/api/v1

@@ -342,8 +342,11 @@ SPARQL_ACRONYMS = """PREFIX omv: <http://omv.ontoware.org/2005/05/ontology#>
 SELECT ?a WHERE { ?o a <http://data.bioontology.org/metadata/Ontology> ; omv:acronym ?a }
 ORDER BY ?a"""
 
-SPARQL_METADATA_COUNTS = """SELECT ?t (COUNT(*) AS ?n) WHERE {
-  ?s a ?t FILTER(STRSTARTS(STR(?t), "http://data.bioontology.org/metadata/"))
+SPARQL_METADATA_COUNTS = """PREFIX meta: <http://data.bioontology.org/metadata/>
+SELECT ?t (COUNT(*) AS ?n) WHERE {
+  VALUES ?t { meta:Ontology meta:OntologySubmission meta:Metrics meta:MappingCount
+              meta:SubmissionStatus meta:OntologyFormat meta:OntologyType }
+  ?s a ?t
 } GROUP BY ?t ORDER BY DESC(?n)"""
 
 SPARQL_AOPO_CLASSES = """SELECT ?g (COUNT(*) AS ?n) WHERE {

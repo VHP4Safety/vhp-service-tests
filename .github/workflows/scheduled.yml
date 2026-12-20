@@ -48,11 +48,21 @@ jobs:
       - name: Run the tests
         env:
           HEAVY: ${{ inputs.heavy }}
+          # Read-only token of this run, used only when a raw-file probe gets no definite answer
+          # and the consistency layer falls back to the GitHub API (60 calls an hour without it).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           marker='not heavy'
           if [ "$HEAVY" = "true" ]; then marker=''; fi
           mkdir -p results
           pytest -m "$marker" --junitxml=results/junit.xml || true
+
+      # Each run's folder is self-contained, so two runs can be compared later with
+      # `python scripts/summarise.py <run A> <run B>`.
+      - name: Summarise the run per service
+        run: |
+          cp services.generated.json results/
+          python scripts/summarise.py results
 
       - uses: actions/upload-artifact@v4
         with:
@@ -60,5 +70,7 @@ jobs:
           path: |
             results/junit.xml
             results/live-counts.json
-            services.generated.json
+            results/services.generated.json
+            results/summary.json
+            results/summary.md
           if-no-files-found: warn

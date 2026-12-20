@@ -42,7 +42,7 @@ def test_the_api_describes_itself_where_the_reference_tests_read_it(http):
     around it. The shared contract layer currently skips this service because services.yaml records
     only the UI, so the document is checked here until that is corrected."""
     golden = load_golden(SERVICE, "api_inventory.json")["release"]
-    resp = http.get(CONFIG["spec"])
+    resp = http.get(CONFIG["openapi"])
     assert resp.status_code == 200, f"/api/v1/spec returned {resp.status_code}"
     spec = yaml.safe_load(resp.text)
     assert spec.get("openapi", "").startswith("3."), (

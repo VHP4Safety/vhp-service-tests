@@ -100,11 +100,14 @@ def test_reference_pathway_content(http, golden, wp, live_release):
     )
 
 
-def test_the_kidney_pathway_is_in_the_collection(golden):
+def test_the_kidney_pathway_is_in_the_collection(http):
     """D1.3.3 uses the kidney strand, so the kidney member of the collection is named explicitly
-    rather than left to whichever pathway happens to be first."""
-    kidney = golden["pathways"][CONFIG["kidney_pathway"]]
-    assert "Fanconi syndrome" in kidney["title"], (
-        f"{CONFIG['kidney_pathway']} was recorded as the kidney AOP pathway but is titled "
-        f"{kidney['title']!r}"
+    rather than left to whichever pathway happens to be first. Asked of the live endpoint: the
+    configured identifier must still be in the AOP collection and still be the Fanconi syndrome
+    pathway."""
+    wp = CONFIG["kidney_pathway"]
+    rows = sparql(http, ENDPOINT, WP_PATHWAY % {"wp": wp})
+    assert len(rows) == 1, f"{wp} resolved to {len(rows)} pathways in the AOP collection, expected one"
+    assert "Fanconi syndrome" in rows[0]["title"], (
+        f"{wp} is configured as the kidney AOP pathway but is titled {rows[0]['title']!r}"
     )

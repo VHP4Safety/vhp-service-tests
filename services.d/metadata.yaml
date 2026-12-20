@@ -38,24 +38,19 @@ consistency:
     wikipathways_aop: ["AOP portal", "aop.wikipathways.org"]
 
 llemy:
-  group: metadata
   # Streamlit app. The served HTML is Streamlit's own shell; everything the tool does happens over
   # a websocket session, so there is no HTTP surface for a question and its answer.
-  api: none
   reference:
     page: https://llemy.vhp4safety.nl/
     health: https://llemy.vhp4safety.nl/_stcore/health
 
 toxtemp_assistant:
-  group: metadata
   # Django app behind a login. The landing page carries the version and the fixed shape of the
   # questionnaire, which is the part worth watching from outside.
-  api: none
   reference:
     page: https://toxtempassistant.vhp4safety.nl/
 
 robot:
-  group: metadata
   # services.yaml already carries the OpenAPI document. Everything in it but /v1/auth/config and
   # the /ui pages answers 401 without an ORCID session.
   reference:
@@ -66,30 +61,23 @@ robot:
     guarded_endpoint: https://robot.vhp4safety.nl/v1/form-spec/qaop
 
 pathvisio:
-  group: metadata
   # Desktop software; the catalogue URL is its project website.
-  api: none
   reference:
     page: https://pathvisio.org/
     tutorials: https://pathvisio.org/tutorials
 
 expoportal:
-  group: metadata
   # OntoPortal instance. Its REST API answers without credentials at the root only; every route
   # carrying data (the ontology list, the term search) answers 401 without an account key, which
   # the suite does not hold. The triple store behind the portal answers SPARQL without one, and
   # that is the testable surface.
-  api: sparql
-  sparql: https://sparql.expoportal.biohackeu.bigcat-bioinformatics.org/sparql
   reference:
     sparql: https://sparql.expoportal.biohackeu.bigcat-bioinformatics.org/sparql
     rest_api: https://data.expoportal.biohackeu.bigcat-bioinformatics.org/
     page: https://expoportal.biohackeu.bigcat-bioinformatics.org/
 
 oqt_assistant:
-  group: metadata
   # No deployed instance: the catalogue URL is the source repository, so the repository is what
   # can be checked.
-  api: none
   reference:
     readme: https://raw.githubusercontent.com/VHP4Safety/O-QT-OECD-QSAR-Toolbox-AI-assistant/main/README.md

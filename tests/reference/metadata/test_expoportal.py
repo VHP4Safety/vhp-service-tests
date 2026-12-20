@@ -26,8 +26,13 @@ ACRONYMS = """PREFIX omv: <http://omv.ontoware.org/2005/05/ontology#>
 SELECT ?a WHERE { ?o a <http://data.bioontology.org/metadata/Ontology> ; omv:acronym ?a }
 ORDER BY ?a"""
 
-METADATA_COUNTS = """SELECT ?t (COUNT(*) AS ?n) WHERE {
-  ?s a ?t FILTER(STRSTARTS(STR(?t), "http://data.bioontology.org/metadata/"))
+# Only the types that describe ontologies and their submissions. The store holds other
+# OntoPortal types too; they are not part of what a user comes for and are not pinned.
+METADATA_COUNTS = """PREFIX meta: <http://data.bioontology.org/metadata/>
+SELECT ?t (COUNT(*) AS ?n) WHERE {
+  VALUES ?t { meta:Ontology meta:OntologySubmission meta:Metrics meta:MappingCount
+              meta:SubmissionStatus meta:OntologyFormat meta:OntologyType }
+  ?s a ?t
 } GROUP BY ?t ORDER BY DESC(?n)"""
 
 AOPO_CLASSES = """SELECT (COUNT(*) AS ?n) WHERE {
