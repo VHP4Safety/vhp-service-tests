@@ -355,6 +355,11 @@ SPARQL_AOPO_CLASSES = """SELECT ?g (COUNT(*) AS ?n) WHERE {
 } GROUP BY ?g ORDER BY ?g"""
 
 
+def _submission_number(binding: dict) -> int:
+    tail = binding["g"]["value"].rstrip("/").rsplit("/", 1)[-1]
+    return int(tail) if tail.isdigit() else -1
+
+
 def ask(http, endpoint: str, query: str) -> list[dict]:
     resp = http.post(endpoint, data={"query": query},
                      headers={"Accept": "application/sparql-results+json"})
@@ -368,7 +373,10 @@ def record_expoportal(http) -> dict:
     acronyms = sorted(b["a"]["value"] for b in ask(http, endpoint, SPARQL_ACRONYMS))
     counts = {b["t"]["value"].rsplit("/", 1)[-1]: int(b["n"]["value"])
               for b in ask(http, endpoint, SPARQL_METADATA_COUNTS)}
-    aopo = ask(http, endpoint, SPARQL_AOPO_CLASSES)
+    # Newest submission first, by its number: sorting the graph names as text would put
+    # .../submissions/10 before .../submissions/2.
+    aopo = sorted(ask(http, endpoint, SPARQL_AOPO_CLASSES),
+                  key=_submission_number, reverse=True)
     rest_root = http.get(cfg["rest_api"])
     rest_data = http.get(cfg["rest_api"].rstrip("/") + "/ontologies")
     existing = json.loads((ROOT / "reference" / "expoportal" / "sparql_ontologies.json").read_text())

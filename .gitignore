@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 catalogue/
-services.generated.json
+/services.generated.json
 site/
 
 # Run outputs. A baseline worth quoting is copied into results/baseline-<date>/ and committed;

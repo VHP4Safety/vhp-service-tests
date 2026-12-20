@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from vhptests import client, load_services, record_live_count
+from vhptests import LIVE_COUNTS, client, load_services, record_live_count
 
 SERVICES = load_services()
 FULL = [s for s in SERVICES if s["scope"] == "full"]
@@ -51,6 +51,18 @@ def service_http(service, http):
 
 
 POPULATIONS = {"service": FULL, "developed_service": DEVELOPED, "linked_service": LINKED}
+
+
+def pytest_sessionstart(session):
+    """Start every run with an empty live-counts.json.
+
+    record_live_count merges into the file, so without this a partial run (-k, one module, a run
+    that dies in collection) would leave the previous run's counts in place under the new run's
+    name. Only the controller clears it; xdist workers start after it has.
+    """
+    if hasattr(session.config, "workerinput") or session.config.option.collectonly:
+        return
+    LIVE_COUNTS.unlink(missing_ok=True)
 
 
 def pytest_generate_tests(metafunc):
