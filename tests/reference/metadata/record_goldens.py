@@ -8,15 +8,17 @@ It rewrites the golden files under `reference/` that the tests in this directory
 against. Re-recording is deliberate: the diff of a golden file is the record of what changed in
 the catalogue, on a case-study page, in a public repository or on a served page.
 
-The GitHub part uses the unauthenticated API (60 requests an hour). Set GITHUB_TOKEN to raise
-that; the script reports how many calls it made.
+For the consistency group it records only the gaps known today, which the tests use as their
+ratchet; the gaps themselves are recomputed live by the tests on every run, through the same
+functions (`consistency_live.py`). Repository files are asked of raw.githubusercontent, which the
+GitHub API's sixty-an-hour limit does not cover; the API is a fallback for a repository in which
+no usual file name answered, and is sent GITHUB_TOKEN when the environment has one.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -24,373 +26,121 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import consistency_live as live  # noqa: E402
 from vhptests import client, service_config  # noqa: E402
 
 TODAY = dt.date.today().isoformat()
 CFG = service_config("consistency")
-
-
-# --------------------------------------------------------------------------- catalogue reading
-
-def catalogue_records() -> dict[str, dict]:
-    """Every real service record in the vendored catalogue, keyed by id."""
-    out = {}
-    for path in sorted((ROOT / CFG["catalogue_dir"]).glob("*.json")):
-        record = json.loads(path.read_text())
-        if not record.get("id") or record["id"] == "template":
-            continue
-        out[record["id"]] = record
-    return out
-
-
-def case_tools(http, case: str) -> list[dict]:
-    """The `type: tool` nodes of one case-study configuration, in the order the page shows them."""
-    url = f"{CFG['case_config_base']}{case}_content.json"
-    resp = http.get(url)
-    resp.raise_for_status()
-    found: list[dict] = []
-
-    def walk(node):
-        if isinstance(node, dict):
-            if node.get("type") == "tool":
-                found.append({"label": (node.get("label") or "").strip(), "id": node.get("id") or None})
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(json.loads(resp.text))
-    # The same tool is named at several workflow steps; keep one entry per label+id.
-    seen, unique = set(), []
-    for tool in found:
-        key = (tool["label"], tool["id"])
-        if key not in seen:
-            seen.add(key)
-            unique.append(tool)
-    return unique
-
-
-CASE_OF_FLAG = {"1": "kidney", "2": "parkinson", "3": "thyroid"}
-
-
-def claimed_cases(record: dict) -> list[str]:
-    """Case studies a catalogue record claims through its regulatory-question flags."""
-    flags = record.get("regulatory-question") or {}
-    return sorted({CASE_OF_FLAG[k[0]] for k, v in flags.items()
-                   if k[:1] in CASE_OF_FLAG and str(v).lower() == "true"})
+github_headers = live.github_headers
 
 
 # ------------------------------------------------------------------- catalogue vs case pages
 
-def method_ids(http) -> tuple[set[str], str]:
-    """Ids of the assay and method records in the same catalogue repository.
-
-    The suite's build step vendors only docs/service, and the catalogue's published sitemap covers
-    only the service pages, so the method ids have to come from a listing. The GitHub contents API
-    gives one but allows sixty calls an hour unauthenticated; when it refuses, fall back to a
-    sibling checkout of the catalogue, and failing that keep what the golden already carries.
-    """
-    resp = http.get(CFG["methods_listing"], headers=github_headers())
-    if resp.status_code == 200:
-        return ({item["name"].removesuffix(".json") for item in resp.json()
-                 if item["name"].endswith(".json")}, "github-contents-api")
-
-    local = Path(CFG["catalogue_dir"]).name
-    sibling = ROOT.parent / "cloud" / "docs" / "methods"
-    if sibling.is_dir():
-        return ({p.stem for p in sibling.glob("*.json")}, f"local checkout beside {local}")
-
-    previous = ROOT / "reference" / "consistency" / "case_catalogue_crosswalk.json"
-    if previous.exists():
-        recorded = json.loads(previous.read_text()).get("method_ids")
-        if recorded:
-            print(f"  methods listing returned {resp.status_code}; keeping the recorded ids")
-            return (set(recorded), "kept from the previous recording")
-    raise RuntimeError(f"methods listing returned {resp.status_code} and no fallback is available")
-
-
-def github_headers() -> dict[str, str]:
-    token = os.environ.get("GITHUB_TOKEN")
-    return {"Authorization": f"Bearer {token}"} if token else {}
-
-
-def is_placeholder(label: str) -> bool:
-    return any(label.startswith(p) for p in CFG["placeholder_labels"])
-
-
 def record_crosswalk(http) -> dict:
-    records = catalogue_records()
-    methods, methods_source = method_ids(http)
-    cases = {case: case_tools(http, case) for case in CFG["case_studies"]}
+    """The gaps between the catalogue and the case pages known today, for the ratchet tests.
 
-    named_by_case: dict[str, list[str]] = {}
-    orphans: list[dict] = []
-    placeholders: list[dict] = []
-    as_methods: list[dict] = []
-    for case, tools in cases.items():
-        ids = []
-        for tool in tools:
-            if tool["id"] and tool["id"] in records:
-                ids.append(tool["id"])
-            elif tool["id"] and tool["id"] in methods:
-                as_methods.append({"case": case, "label": tool["label"], "id": tool["id"]})
-            elif is_placeholder(tool["label"]):
-                placeholders.append({"case": case, "label": tool["label"]})
-            else:
-                orphans.append({"case": case, "label": tool["label"], "declared_id": tool["id"]})
-        named_by_case[case] = sorted(set(ids))
-
-    # An orphan whose label is the name of a catalogued service is a different fault from one with
-    # no record at all: the record exists, but the case page does not carry its id, so the page
-    # cannot link to it.
-    by_name = {r.get("service", "").strip().lower(): sid for sid, r in records.items()}
-    named_without_id, true_orphans = [], []
-    for orphan in orphans:
-        sid = by_name.get(orphan["label"].strip().lower())
-        (named_without_id if sid else true_orphans).append(
-            {**orphan, "catalogue_id": sid} if sid else orphan)
-    orphans = true_orphans
-
-    all_named = {i for ids in named_by_case.values() for i in ids}
-    claimed = {sid: claimed_cases(r) for sid, r in records.items()}
-
-    unlinked = sorted(sid for sid in records if sid not in all_named and not claimed[sid])
-    claimed_not_shown = sorted(sid for sid in records if sid not in all_named and claimed[sid])
-    flag_mismatch = []
-    for sid in sorted(all_named):
-        named_on = sorted(c for c, ids in named_by_case.items() if sid in ids)
-        if named_on != claimed[sid]:
-            flag_mismatch.append({"id": sid, "named_on": named_on, "claims": claimed[sid]})
-
+    The tests recompute every gap live; this golden keeps only which gaps were already known, so
+    that a test can tell a known gap from a new one and from one that has closed. Placeholders
+    are not recorded: their test fails on any, because there is nothing to weigh up about them.
+    """
+    x = live.crosswalk(http)
     return {
         "_comment": [
-            f"Catalogue records in {CFG['catalogue_dir']} against the `type: tool` nodes of the three "
-            "case-study configuration files that drive the platform's case pages, recorded "
-            f"{TODAY}.",
-            "The case configurations are read from the public ui-casestudy-config repository, so the "
-            "comparison runs anywhere; the catalogue side is the copy vendored in this repository, so "
-            "the left-hand side is fixed until the vendored catalogue is refreshed.",
-            "Three mismatches are recorded. `orphans`: a tool named on a case page with no catalogue "
-            "record of any kind, so no query over the catalogue can find it. `unlinked`: a catalogue "
-            "record that no case page names and that claims no case study through its "
-            "regulatory-question flags. `claimed_not_shown`: a record that claims a case study but is "
-            "named on no case page.",
-            "`flag_mismatch` holds the records whose regulatory-question flags disagree with the "
-            "cases that actually name them, in either direction.",
-            "`resolved_as_method` is not a fault: those labels carry an id that belongs to the assay "
-            "and method catalogue in the same repository rather than to the service catalogue. They "
-            "are listed so the orphan count is not inflated by them.",
-            "`placeholders` are template leftovers still shown on a case page. `named_without_id` "
-            "is a label that matches the name of a catalogued service, on a node that carries no id: "
-            "the record exists but the page cannot link to it.",
+            f"The gaps between the catalogue and the platform's three case pages known on {TODAY}. "
+            "The tests recompute every gap at run time from the catalogue clone in catalogue/ and "
+            "the case-study configuration files in VHP4Safety/ui-casestudy-config; this file "
+            "supplies only the list of gaps already known, the ratchet, never the gap itself.",
+            "`orphans`: a tool node on a case page with no catalogue record of any kind, keyed "
+            "`case/label`. `named_without_id`: a node whose label is the name of a catalogued "
+            "service but which does not carry its id, keyed `case/label`, valued with the id. "
+            "`not_on_a_case_page`: a catalogue record that no case page names, with the cases its "
+            "regulatory-question flags claim. `flag_mismatch`: a record named on a case page "
+            "whose flags disagree with the pages that name it.",
+            "`named_by_case` and `case_tool_node_counts` are what the pages offered at recording, "
+            "for the tests that guard against a tool dropping off a page. `not_gaps` lists the "
+            "nodes that carry the id of an assay or method record: catalogued, so not orphans.",
+            "Template placeholder nodes are not recorded: their test fails on any.",
         ],
         "recorded": TODAY,
         "release": {
-            "catalogue_pin": catalogue_pin(),
+            "catalogue_commit": x["catalogue_commit"],
             "case_config_source": CFG["case_config_base"],
             "case_studies": list(CFG["case_studies"]),
         },
-        "catalogue_record_count": len(records),
-        "method_record_count": len(methods),
-        "method_ids": sorted(methods),
-        "method_ids_source": methods_source,
-        "case_tool_node_counts": {case: len(tools) for case, tools in cases.items()},
-        "named_by_case": named_by_case,
-        "resolved_as_method": sorted(as_methods, key=lambda o: (o["case"], o["label"])),
-        "placeholders": sorted(placeholders, key=lambda o: (o["case"], o["label"])),
-        "named_without_id": sorted(named_without_id, key=lambda o: (o["case"], o["label"])),
-        "orphans": sorted(orphans, key=lambda o: (o["case"], o["label"])),
-        "unlinked": unlinked,
-        "claimed_not_shown": claimed_not_shown,
-        "flag_mismatch": flag_mismatch,
+        "catalogue_record_count": len(x["record_ids"]),
+        "method_record_count": x["method_record_count"],
+        "case_tool_node_counts": x["case_tool_node_counts"],
+        "named_by_case": x["named_by_case"],
+        "known_gaps": {
+            "orphans": {live.item_key(o): {"declared_id": o["declared_id"]}
+                        for o in x["orphans"]},
+            "named_without_id": {live.item_key(o): o["catalogue_id"]
+                                 for o in x["named_without_id"]},
+            "not_on_a_case_page": x["not_on_a_case_page"],
+            "flag_mismatch": x["flag_mismatch"],
+        },
+        "not_gaps": {"resolved_as_method": {live.item_key(o): o["id"]
+                                            for o in x["resolved_as_method"]}},
     }
-
-
-def catalogue_pin() -> str:
-    """A pin for the vendored catalogue, so the left-hand side of the comparison is fixed.
-
-    The build step clones the catalogue with `--depth 1` and the clone's `.git` is not kept, so
-    there is no commit to read: asking git inside `catalogue/` walks up and answers with this
-    repository's own commit, which looks like a catalogue pin and is not one. The pin is therefore
-    a digest of the vendored records themselves, which is what the comparison actually reads.
-    """
-    import hashlib
-    import subprocess
-
-    if (ROOT / "catalogue" / ".git").exists():
-        out = subprocess.run(
-            ["git", "-C", str(ROOT / "catalogue"), "rev-parse", "--short=12", "HEAD"],
-            capture_output=True, text=True, timeout=20, check=False,
-        )
-        if out.stdout.strip():
-            return f"commit {out.stdout.strip()}"
-
-    digest = hashlib.sha256()
-    paths = sorted((ROOT / CFG["catalogue_dir"]).glob("*.json"))
-    for path in paths:
-        digest.update(path.name.encode())
-        digest.update(path.read_bytes())
-    return f"{len(paths)} files sha256:{digest.hexdigest()[:12]}"
 
 
 # ----------------------------------------------------------------- documentation criteria
 
-GITHUB_RE = re.compile(r"github\.com/([^/\s#?]+)/([^/\s#?]+)")
-TUTORIAL_KEYS = ("intro", "workflow", "workflow2", "demo", "peertube")
-
-
-def repo_of(record: dict) -> str | None:
-    """The public source repository a catalogue record points at, as `owner/name`."""
-    candidates = [
-        (record.get("instance") or {}).get("source"),
-        (record.get("instance") or {}).get("ins_source"),
-        record.get("url"),
-        record.get("deployment_docs"),
-        record.get("release_notes"),
-    ]
-    for value in candidates:
-        match = GITHUB_RE.search(str(value or ""))
-        if match:
-            return f"{match.group(1)}/{match.group(2).removesuffix('.git')}"
-    return None
-
-
-def tutorial_of(record: dict) -> str | None:
-    """A page that teaches the service: its intro, workflow, demo or recorded walk-through."""
-    for key in TUTORIAL_KEYS:
-        block = record.get(key)
-        if isinstance(block, dict) and block.get("url"):
-            return block["url"]
-    tess = (record.get("ELIXIR") or {}).get("tess")
-    return tess or None
-
-
-def doi_of(record: dict) -> str | None:
-    raw = (record.get("doi") or "").strip()
-    if not raw:
-        return None
-    return re.sub(r"^(https?://(dx\.)?doi\.org/)", "", raw).strip()
-
-
-RAW_BASE = "https://raw.githubusercontent.com/"
-# raw.githubusercontent is case sensitive where the contents API is not, so the lower-case
-# spellings are probed too; PathVisio's readme really is `readme.md`.
-RAW_CANDIDATES = {
-    "readme": ["README.md", "readme.md", "README.rst", "README.txt", "README"],
-    "license": ["LICENSE", "LICENSE.md", "LICENSE.txt", "license", "license.md",
-                "LICENCE", "LICENCE.md", "COPYING"],
-    "citation_cff": ["CITATION.cff", "citation.cff"],
-}
-
-
-def repo_assets(http, repo: str, calls: list[int]) -> dict:
-    """Which of README, LICENSE and CITATION.cff sit in the root of a public repository.
-
-    The contents API answers in one call and sees every file name, so it is tried first. When it
-    refuses -- a private repository, or the sixty-an-hour limit reached -- fall back to asking
-    raw.githubusercontent for the usual file names, which is not rate limited but only sees the
-    names it is told to ask for.
-    """
-    resp = http.get(f"{CFG['github_api']}{repo}/contents/", headers=github_headers())
-    calls.append(1)
-    if resp.status_code == 200:
-        names = {item["name"].lower() for item in resp.json() if item.get("type") == "file"}
-        return {
-            "reachable": True,
-            "status": 200,
-            "source": "contents-api",
-            "readme": any(n.startswith("readme") for n in names),
-            "license": any(n.startswith("license") or n.startswith("licence") or n == "copying"
-                           for n in names),
-            "citation_cff": "citation.cff" in names,
-        }
-
-    found = {}
-    for asset, filenames in RAW_CANDIDATES.items():
-        hit = None
-        for filename in filenames:
-            probe = http.head(f"{RAW_BASE}{repo}/HEAD/{filename}")
-            if probe.status_code == 200:
-                hit = filename
-                break
-        found[asset] = hit
-    if not any(found.values()):
-        # Nothing at all came back: the repository is private or gone, which the API status says.
-        return {"reachable": resp.status_code != 404 and None or False,
-                "status": resp.status_code, "source": "contents-api"}
-    return {
-        "reachable": True,
-        "status": resp.status_code,
-        "source": "raw-probe",
-        "readme": bool(found["readme"]),
-        "license": bool(found["license"]),
-        "citation_cff": bool(found["citation_cff"]),
-        "files_seen": {k: v for k, v in found.items() if v},
-    }
-
-
-def doi_resolves(http, doi: str) -> dict:
-    """Whether a DOI is registered, asked of the handle API rather than the publisher's page."""
-    resp = http.get(f"{CFG['handle_api']}{doi}")
-    body = resp.json() if resp.headers.get("content-type", "").startswith("application/json") else {}
-    return {"response_code": body.get("responseCode"), "registered": body.get("responseCode") == 1}
-
-
 def record_criteria(http) -> dict:
-    records = catalogue_records()
-    calls: list[int] = []
-    rows = {}
-    for sid, record in sorted(records.items()):
-        repo = repo_of(record)
-        doi = doi_of(record)
-        row = {
-            "name": record.get("service", sid),
-            "developed_by_vhp": str(record.get("developed-by-VHP")).lower() == "true",
-            "repo": repo,
-            "doi": doi,
-            "tutorial": tutorial_of(record),
-        }
-        if repo:
-            row["repo_assets"] = repo_assets(http, repo, calls)
-        if doi:
-            row["doi_check"] = doi_resolves(http, doi)
-        rows[sid] = row
+    """The documentation gaps known today, per criterion and service, for the ratchet tests.
 
-    vhp = [r for r in rows.values() if r["developed_by_vhp"]]
+    Refuses to record when a live source could not be asked: a gap recorded because a probe
+    timed out would be a known gap that is not one.
+    """
+    rows = live.documentation_rows(http)
+    results = {name: {sid: live.criterion(row, name) for sid, row in rows.items()}
+               for name in live.CRITERIA}
+    unchecked = {f"{name}/{sid}": why for name, outcome in results.items()
+                 for sid, (met, why) in outcome.items() if met is None}
+    if unchecked:
+        raise RuntimeError(f"not recorded, live sources did not answer: {unchecked}")
+    rate_limited = sorted({row["repo"] for row in rows.values() if row["files"]
+                           and row["files"]["api_listing_status"] in (403, 429)})
+    if rate_limited:
+        print("  the GitHub API refused the fallback listing (rate limit) for "
+              f"{', '.join(rate_limited)}; their missing files rest on the raw probes alone")
+    records = live.catalogue_records()
 
-    def count(predicate) -> int:
-        return sum(1 for r in vhp if predicate(r))
+    def plain(why: str) -> str:
+        # The note about the API fallback describes this run, not the gap.
+        return re.sub(r" \((GitHub API|confirmed by).*\)$", "", why)
 
     return {
         "_comment": [
-            "Documentation criteria over the catalogue and the public repositories behind it, "
-            f"recorded {TODAY}. Criteria from the consortium requirement checklist and the "
-            "Hackathon-7 completeness audit: a source repository carrying a README, a licence file "
-            "and a CITATION.cff, a DOI that resolves, and a page that teaches the service.",
-            "These are checks over the catalogue and over GitHub, not over the live services. A "
-            "service can be up and still fail them.",
-            "Only records with developed-by-VHP true are summarised: for a third-party tool the "
-            "project hosts, the citation file and the licence are the upstream's business.",
-            "The GitHub and DOI lookups are re-made only by the tests marked heavy, because the "
-            "unauthenticated GitHub API allows sixty requests an hour; the ordinary tests compare "
-            "the catalogue side against what is recorded here.",
+            f"The documentation gaps known on {TODAY}, per criterion, for the services that "
+            "services.generated.json marks developed_by_vhp. The tests recompute every criterion "
+            "at run time, from the catalogue clone, raw.githubusercontent, the DOI handle API, the "
+            "tutorial pages and TeSS; this file supplies only which gaps were already known, the "
+            "ratchet, never the gap itself. The reason beside each is for the reader.",
+            "Criteria from the consortium requirement checklist and the Hackathon-7 completeness "
+            "audit. The third-party tools the project hosts are not in the population: their "
+            "licence, citation file, DOI and documentation are the upstream's business.",
+            "`baseline` is the number of services meeting each criterion at recording, the floor "
+            "for test_documentation_criteria_do_not_regress. `catalogue_pointers` is the "
+            "repository and DOI each record named at recording, so a changed pointer is visible.",
         ],
         "recorded": TODAY,
-        "release": {"catalogue_pin": catalogue_pin(),
-                    "github_api_calls_when_recorded": len(calls)},
-        "summary_developed_by_vhp": {
-            "records": len(vhp),
-            "with_repo": count(lambda r: r["repo"]),
-            "with_readme": count(lambda r: r.get("repo_assets", {}).get("readme")),
-            "with_licence_file": count(lambda r: r.get("repo_assets", {}).get("license")),
-            "with_citation_cff": count(lambda r: r.get("repo_assets", {}).get("citation_cff")),
-            "with_doi": count(lambda r: r["doi"]),
-            "with_resolving_doi": count(lambda r: r.get("doi_check", {}).get("registered")),
-            "with_tutorial": count(lambda r: r["tutorial"]),
+        "release": {
+            "catalogue_commit": live.catalogue_commit(),
+            "population": "developed_by_vhp in services.generated.json",
         },
-        "services": rows,
+        "population": sorted(rows),
+        "criteria": live.CRITERIA,
+        "baseline": {name: sum(1 for met, _ in outcome.values() if met)
+                     for name, outcome in results.items()},
+        "known_gaps": {name: {sid: plain(why) for sid, (met, why) in sorted(outcome.items())
+                              if met is False}
+                       for name, outcome in results.items()},
+        "catalogue_pointers": {sid: {"repo": live.repo_of(records.get(sid) or {}),
+                                     "doi": live.doi_of(records.get(sid) or {})}
+                               for sid in sorted(rows)},
     }
 
 
@@ -560,7 +310,16 @@ def record_robot(http) -> dict:
     guarded = http.get(cfg["guarded_endpoint"])
     ui = http.get(cfg["ui"])
     existing = json.loads((ROOT / "reference" / "robot" / "api_surface.json").read_text())
+    path = urlparse(cfg["guarded_endpoint"]).path
+    declared = live.declares_login(doc, path)
+    known_gaps = {}
+    if guarded.status_code == 401 and not declared:
+        known_gaps["openapi_document_incomplete"] = {
+            "recorded": TODAY,
+            "what": f"the OpenAPI document does not fully describe GET {path}",
+        }
     return existing | {
+        "known_gaps": known_gaps,
         "recorded": TODAY,
         "release": {
             "openapi": doc.get("openapi"),

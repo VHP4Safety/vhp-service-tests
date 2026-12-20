@@ -14,18 +14,28 @@ consistency:
   # repository rather than a local checkout so the tests run anywhere.
   case_config_base: https://raw.githubusercontent.com/VHP4Safety/ui-casestudy-config/main/
   case_studies: [kidney, parkinson, thyroid]
-  # Catalogue records vendored in this repository, so the comparison has a fixed left-hand side.
+  # The catalogue is a git clone of VHP4Safety/cloud, read as it stands at run time; the commit
+  # it was read at is written to results/live-counts.json with every run.
   catalogue_dir: catalogue/docs/service
-  # Assays and methods have their own records in the same catalogue repository, but the suite's
-  # build step vendors only docs/service, so the method ids are read from the repository listing.
-  # Without them every assay named on a case page would look like an orphan.
-  methods_listing: https://api.github.com/repos/VHP4Safety/cloud/contents/docs/methods
+  # Assays and methods have their own records in the same catalogue. Without their ids every
+  # assay named on a case page would look like an orphan.
+  methods_dir: catalogue/docs/methods
   # Template leftovers that the case pages still show; counted apart from genuine orphans.
   placeholder_labels: ["Tool A", "Tool B", "Placeholder"]
   # Registered-identifier check: the DOI handle API answers without blocking automated clients,
   # where publisher landing pages return 403 to them.
   handle_api: https://doi.org/api/handles/
   github_api: https://api.github.com/repos/
+  # A record's ELIXIR TeSS identifier is a term, not a URL; the training registry's JSON API says
+  # whether any material is listed under it.
+  tess_api: https://tess.elixir-europe.org/materials.json_api
+  # Records whose TeSS term names a wider resource than the service. WikiPathways AOP's term is
+  # "WikiPathways", under which TeSS lists BiGCaT and WikiPathways-database material (WikiPathways
+  # Academy, the BiGCaT SPARQL endpoints, ...), none of it on the AOP portal (read 2026-12-20).
+  # For these records only TeSS materials that mention one of the phrases count, so the gap
+  # closes by itself once material on the portal is listed.
+  tess_must_mention:
+    wikipathways_aop: ["AOP portal", "aop.wikipathways.org"]
 
 llemy:
   group: metadata

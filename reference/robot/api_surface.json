@@ -1,9 +1,12 @@
 {
   "_comment": [
-    "GET https://robot.vhp4safety.nl/openapi.json and /v1/auth/config, recorded 2026-12-17.",
+    "GET https://robot.vhp4safety.nl/openapi.json and /v1/auth/config, first recorded 2026-12-17, re-recorded on the date below.",
     "ROBOT serves a real OpenAPI document, but every endpoint that carries data answers 401 without",
     "an ORCID session, so what can be checked from outside is the shape of the API, the login",
-    "configuration, and the fact that the guarded endpoints stay guarded."
+    "configuration, and the fact that the guarded endpoints stay guarded.",
+    "`known_gaps` is the ratchet for test_openapi_document_declares_the_login_it_enforces, which compares",
+    "the document with the service live on every run; this file only says the gap was known on the date",
+    "recorded with it."
   ],
   "recorded": "2026-12-20",
   "release": {
@@ -88,5 +91,11 @@
     "why_not_tested": "every draft, build and validate route needs an ORCID session; no anonymous route to one",
     "status": "documented gap, not automated"
   },
-  "ui_page_status": 200
+  "ui_page_status": 200,
+  "known_gaps": {
+    "openapi_document_incomplete": {
+      "recorded": "2026-12-20",
+      "what": "the OpenAPI document does not fully describe GET /v1/form-spec/qaop"
+    }
+  }
 }

@@ -5,12 +5,18 @@ so from outside the login what can be pinned is the shape of the API, the login 
 that the guarded routes stay guarded. The thing the service is for -- an RO-Crate built from a
 filled form, and its validation report -- cannot be reached by an anonymous client at all; that
 gap is recorded in the golden file and in the group report rather than papered over.
+
+Whether the document describes the login the service enforces is a live ratchet: both are asked on
+every run, and the golden lists a known gap under `known_gaps` with the date it was recorded.
 """
 
 from __future__ import annotations
 
+from urllib.parse import urlparse
+
 import pytest
 
+from consistency_live import declares_login
 from vhptests import load_golden, service_config
 
 CFG = service_config("robot")["reference"]
@@ -89,11 +95,42 @@ def test_ui_page_describes_both_builders(http):
     assert not missing, f"the interface page no longer carries {missing}"
 
 
-def test_openapi_document_declares_the_login_it_enforces(document):
-    """The document describes the login that the service enforces on its guarded routes."""
-    guarded = CFG["guarded_endpoint"].split("robot.vhp4safety.nl")[-1]
-    operation = document.get("paths", {}).get(guarded, {}).get("get", {})
-    if "security" not in operation and not document.get("security"):
+def test_openapi_document_declares_the_login_it_enforces(document, http):
+    """The document declares the login that the service enforces on its guarded routes.
+
+    Both halves are asked live on every run -- the route without a session, and the
+    document for a non-empty security requirement on the operation or, failing that, globally (an
+    explicit `security: []` marks the route open and does not count) -- and the outcome is a
+    ratchet against the gap recorded in the golden. A known gap still open is an expected
+    failure. If the document starts declaring a scheme, the gap has closed and the test fails
+    until it is re-recorded. If the route stops answering 401, the premise of the gap has
+    changed and the test fails saying so, rather than staying an expected failure about a login
+    that is no longer there.
+    """
+    path = urlparse(CFG["guarded_endpoint"]).path
+    resp = http.get(CFG["guarded_endpoint"])
+    declared = declares_login(document, path)
+    schemes = sorted((document.get("components") or {}).get("securitySchemes") or {})
+    recorded = GOLDEN["recorded"]
+    if resp.status_code != GOLDEN["guarded_endpoint_status"]:
+        pytest.fail(
+            f"the premise changed: GET {path} without a session answered {resp.status_code}, "
+            f"recorded {GOLDEN['guarded_endpoint_status']} on {recorded}, so there is no enforced "
+            f"login for the document to declare (document declares one: {declared}); check "
+            "test_guarded_endpoint_is_still_guarded and re-record"
+        )
+    known = "openapi_document_incomplete" in GOLDEN.get("known_gaps", {})
+    if not declared and known:
         pytest.xfail(
-            f"the OpenAPI document does not fully describe GET {guarded}"
+            f"the OpenAPI document does not fully describe GET {path}; known gap since {recorded}"
+        )
+    if not declared:
+        pytest.fail(
+            f"regression: the OpenAPI document does not fully describe GET {path}; not a gap known "
+            f"on {recorded}"
+        )
+    if known:
+        pytest.fail(
+            f"gap closed, re-record: the document now declares a security requirement for {path} "
+            f"(schemes: {schemes or 'none in components'}); listed as a known gap on {recorded}"
         )

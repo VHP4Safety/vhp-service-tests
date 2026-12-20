@@ -1,229 +1,172 @@
 """The documentation criteria, over the catalogue and the public repositories behind it.
 
 Criteria from the consortium's requirement checklist and the Hackathon-7 completeness audit
-(`VHP4Safety/vhp-service-completeness`): a service developed in the project has a source
-repository carrying a README, a licence file and a CITATION.cff, a DOI that resolves, and a page
-that teaches it.
+(`VHP4Safety/vhp-service-completeness`): a service developed in the project names a public source
+repository that carries a README, a licence file and a CITATION.cff; it has a DOI, and the DOI is
+registered; and something teaches it -- a tutorial, workflow or demo page that loads, or training
+material listed under its TeSS identifier.
 
-These are checks over metadata and over GitHub, not over the live services: a service can be
-running perfectly and fail every one of them. Services the project only hosts are out of scope --
-the licence and the citation file of a third-party tool are the upstream's business.
+The population is every service that services.generated.json marks `developed_by_vhp`, read at
+run time (24 on 20 December 2026). The four third-party tools the project hosts and tests for
+their contract (CDKDepict, cplogd, ExpoPortal, Flame) are left out on purpose: their licence,
+citation file, DOI and documentation belong to their upstream projects, and the project could not
+close a gap there by its own work. So the documentation criteria run over 24 services, and the
+contract and reference layers over 28.
 
-The ordinary tests read what the catalogue says and compare it with the recorded baseline, so
-they make no GitHub calls. The tests marked heavy re-ask GitHub and the DOI handle API; the
-unauthenticated GitHub API allows sixty calls an hour, which is why they do not run by default.
+Every test here is a live ratchet. The state of the criterion is asked now: the catalogue as it
+stands in the `catalogue/` clone, the repository files from raw.githubusercontent, the DOI from
+the handle API, the tutorial pages and TeSS by fetching them. The golden file holds only the gaps
+that were known on the day it was recorded. A known gap that is still open is an expected failure,
+stated with the live count over its denominator; a known gap that has closed fails with "gap
+closed, re-record", so the improvement is written down and cannot quietly regress; a gap that is
+not known fails as a regression. Re-record with `tests/reference/metadata/record_goldens.py
+consistency`.
+
+These are checks over metadata and over GitHub, not over the running services: a service can be
+up and fail every one of them.
 """
 
 from __future__ import annotations
 
-import json
-import re
-
 import pytest
 
-from vhptests import ROOT, load_golden, service_config
+import consistency_live as live
+from vhptests import load_golden
 
-CFG = service_config("consistency")
 GOLDEN = load_golden("consistency", "documentation_criteria.json")
-VHP_SERVICES = sorted(sid for sid, row in GOLDEN["services"].items() if row["developed_by_vhp"])
-
-GITHUB_RE = re.compile(r"github\.com/([^/\s#?]+)/([^/\s#?]+)")
-TUTORIAL_KEYS = ("intro", "workflow", "workflow2", "demo", "peertube")
-
-
-def records() -> dict[str, dict]:
-    out = {}
-    for path in sorted((ROOT / CFG["catalogue_dir"]).glob("*.json")):
-        record = json.loads(path.read_text())
-        if record.get("id") and record["id"] != "template":
-            out[record["id"]] = record
-    return out
+RECORDED = GOLDEN["recorded"]
+KNOWN = GOLDEN["known_gaps"]
+POPULATION = live.documentation_population()
+RECORDS = live.catalogue_records()
 
 
-RECORDS = records()
+def check(documentation, name: str, service_id: str) -> None:
+    """One service against one criterion, through the ratchet."""
+    met, reason = documentation["results"][name][service_id]
+    meeting = sum(1 for ok, _ in documentation["results"][name].values() if ok)
+    standing = (f"{meeting} of {len(documentation['results'][name])} project-developed services "
+                f"meet it today ({live.CRITERIA[name]})")
+    joined = "" if service_id in GOLDEN["population"] else \
+        " [not in the population when the golden was recorded]"
+    live.ratchet(gap=None if met is None else not met, known=service_id in KNOWN[name],
+                 subject=f"{service_id}{joined}", reason=reason, standing=standing,
+                 recorded=RECORDED)
 
 
-def repo_of(record: dict) -> str | None:
-    for value in [(record.get("instance") or {}).get("source"),
-                  (record.get("instance") or {}).get("ins_source"),
-                  record.get("url"), record.get("deployment_docs"), record.get("release_notes")]:
-        match = GITHUB_RE.search(str(value or ""))
-        if match:
-            return f"{match.group(1)}/{match.group(2).removesuffix('.git')}"
-    return None
+# ------------------------------------------------------------------- one test per criterion
+
+@pytest.mark.parametrize("service_id", POPULATION)
+def test_every_vhp_service_names_a_source_repository(service_id, documentation):
+    """The catalogue record names a public repository, where the other files can be looked for."""
+    check(documentation, "source_repository", service_id)
 
 
-def tutorial_of(record: dict) -> str | None:
-    for key in TUTORIAL_KEYS:
-        block = record.get(key)
-        if isinstance(block, dict) and block.get("url"):
-            return block["url"]
-    return (record.get("ELIXIR") or {}).get("tess") or None
+@pytest.mark.parametrize("service_id", POPULATION)
+def test_every_vhp_service_has_a_readme(service_id, documentation):
+    check(documentation, "readme", service_id)
 
 
-def tutorial_urls(value: str | None) -> list[str]:
-    """The pages a tutorial field names.
+@pytest.mark.parametrize("service_id", POPULATION)
+def test_every_vhp_service_has_a_licence_file(service_id, documentation):
+    """A licence file in the repository root, under any of the spellings in use."""
+    check(documentation, "licence_file", service_id)
 
-    Several catalogue records put more than one page in the field, separated by a semicolon, so
-    the raw value is not a URL. Fetching it whole is how a test fails for the wrong reason: the
-    concatenation always 404s while both pages are fine.
+
+@pytest.mark.parametrize("service_id", POPULATION)
+def test_every_vhp_service_has_a_citation_file(service_id, documentation):
+    """CITATION.cff in the repository root.
+
+    The weakest of the criteria at the baseline run, and the one that decides whether a user can
+    cite the service without reading its paper.
     """
-    parts = [p.strip() for p in str(value or "").split(";")]
-    return [p for p in parts if p.startswith("http")]
+    check(documentation, "citation_cff", service_id)
 
 
-def doi_of(record: dict) -> str | None:
-    raw = (record.get("doi") or "").strip()
-    return re.sub(r"^(https?://(dx\.)?doi\.org/)", "", raw).strip() or None
+@pytest.mark.parametrize("service_id", POPULATION)
+def test_every_vhp_service_has_a_doi_in_the_catalogue(service_id, documentation):
+    check(documentation, "doi_in_catalogue", service_id)
 
 
-# ------------------------------------------------------------------ catalogue side, no network
+@pytest.mark.parametrize("service_id", POPULATION)
+def test_every_vhp_service_has_a_resolving_doi(service_id, documentation):
+    """A DOI in the record that the handle system knows.
 
-@pytest.mark.parametrize("service_id", VHP_SERVICES)
+    Asked of the DOI handle API rather than the publisher's landing page, which answers 403 to
+    automated clients. A service with no DOI fails this as well as the catalogue criterion.
+    """
+    check(documentation, "resolving_doi", service_id)
+
+
+@pytest.mark.parametrize("service_id", POPULATION)
+def test_every_vhp_service_has_a_tutorial_page(service_id, documentation):
+    """Something that teaches the service: a page that loads, or material listed in TeSS.
+
+    A page that answers 401, 403 or 429 refuses automated clients rather than being gone, and is
+    counted as present; the reason says so.
+    """
+    check(documentation, "tutorial_page", service_id)
+
+
+# ----------------------------------------------------------------------- the whole population
+
+def test_the_population_is_the_recorded_one():
+    """The services the criteria are asked of are the ones the known gaps were recorded for.
+
+    The catalogue decides who is developed in the project. When that set moves, the denominator
+    of every figure here moves with it and the known gaps of a service that left can no longer be
+    checked, so the golden is re-recorded rather than compared across two populations.
+    """
+    left = sorted(set(GOLDEN["population"]) - set(POPULATION))
+    joined = sorted(set(POPULATION) - set(GOLDEN["population"]))
+    assert not left and not joined, (
+        f"the developed-in-the-project population moved since {RECORDED}: left {left}, joined "
+        f"{joined}; now {len(POPULATION)} services, recorded {len(GOLDEN['population'])}. "
+        "Re-record the known gaps"
+    )
+
+
+def test_documentation_criteria_do_not_regress(documentation):
+    """No criterion is met by fewer services than at the recording.
+
+    One figure per criterion: the deliverable reports the baseline and the re-run, and this is the
+    number both runs report. Counted live; the per-service tests say which service moved. A
+    service whose sources did not answer is neither met nor missing: if the count is short of the
+    baseline only by such services, the test fails as not checked rather than as a fall.
+    """
+    results = documentation["results"]
+    now = {name: sum(1 for ok, _ in outcome.values() if ok) for name, outcome in results.items()}
+    unchecked = {name: sum(1 for ok, _ in outcome.values() if ok is None)
+                 for name, outcome in results.items()}
+    fallen = {name: f"{now[name]} now, {count} on {RECORDED}"
+              for name, count in GOLDEN["baseline"].items()
+              if now.get(name, 0) + unchecked.get(name, 0) < count}
+    assert not fallen, f"criteria met by fewer services than at the recording: {fallen}"
+    undecided = {name: f"{now[name]} met and {unchecked[name]} not checked now, {count} met on "
+                       f"{RECORDED}"
+                 for name, count in GOLDEN["baseline"].items() if now.get(name, 0) < count}
+    if undecided:
+        pytest.fail(f"could not be checked live: {undecided}")
+
+
+# --------------------------------------------------------------- the catalogue's own pointers
+
+@pytest.mark.parametrize("service_id", POPULATION)
 def test_catalogue_still_points_at_the_recorded_repository(service_id):
     """A record that pointed at a source repository still does, and at the same one.
 
-    The repository is where the README, the licence and the citation file are checked, so losing
-    the pointer makes the service unverifiable even if nothing about it changed.
+    The repository is where the README, the licence and the citation file are looked for, so a
+    changed pointer changes what every file criterion is measured on. A record that named none
+    is stated by the source-repository criterion, not here.
     """
-    recorded = GOLDEN["services"][service_id]["repo"]
+    recorded = (GOLDEN["catalogue_pointers"].get(service_id) or {}).get("repo")
     if recorded is None:
         pytest.skip("no source repository recorded for this service")
-    assert repo_of(RECORDS[service_id]) == recorded
+    assert live.repo_of(RECORDS.get(service_id) or {}) == recorded
 
 
-@pytest.mark.parametrize("service_id", VHP_SERVICES)
+@pytest.mark.parametrize("service_id", POPULATION)
 def test_catalogue_still_carries_the_recorded_doi(service_id):
-    recorded = GOLDEN["services"][service_id]["doi"]
+    recorded = (GOLDEN["catalogue_pointers"].get(service_id) or {}).get("doi")
     if recorded is None:
         pytest.skip("no DOI recorded for this service")
-    assert doi_of(RECORDS[service_id]) == recorded
-
-
-@pytest.mark.parametrize("service_id", VHP_SERVICES)
-def test_catalogue_still_carries_a_tutorial_page(service_id):
-    recorded = GOLDEN["services"][service_id]["tutorial"]
-    if recorded is None:
-        pytest.skip("no tutorial page recorded for this service")
-    assert tutorial_of(RECORDS[service_id]), "the record no longer points at a page that teaches it"
-
-
-def test_documentation_criteria_do_not_regress():
-    """The number of services meeting each criterion does not fall below the baseline.
-
-    One figure per criterion rather than a per-service pass: the deliverable reports the baseline
-    and the re-run, and this is the number both runs report.
-    """
-    summary = GOLDEN["summary_developed_by_vhp"]
-    now = {
-        "records": len(VHP_SERVICES),
-        "with_repo": sum(1 for s in VHP_SERVICES if repo_of(RECORDS[s])),
-        "with_doi": sum(1 for s in VHP_SERVICES if doi_of(RECORDS[s])),
-        "with_tutorial": sum(1 for s in VHP_SERVICES if tutorial_of(RECORDS[s])),
-    }
-    fallen = {k: (summary[k], v) for k, v in now.items() if v < summary[k]}
-    assert not fallen, f"criteria met by fewer services than at the baseline run: {fallen}"
-
-
-def test_every_vhp_service_has_a_citation_file():
-    """CITATION.cff in the source repository of every service the project developed.
-
-    The weakest of the criteria at the baseline run, and the one that decides whether a user can
-    cite the service without reading its paper. Stated as an open gap, with the services named.
-    """
-    summary = GOLDEN["summary_developed_by_vhp"]
-    missing = sorted(sid for sid in VHP_SERVICES
-                     if not (GOLDEN["services"][sid].get("repo_assets") or {}).get("citation_cff"))
-    if missing:
-        pytest.xfail(
-            f"{summary['with_citation_cff']} of {summary['records']} services developed in the "
-            f"project carry a CITATION.cff; missing or unverifiable for: {', '.join(missing)}"
-        )
-
-
-def test_every_vhp_service_has_a_resolving_doi():
-    """A registered DOI for every service the project developed."""
-    summary = GOLDEN["summary_developed_by_vhp"]
-    missing = sorted(sid for sid in VHP_SERVICES if not GOLDEN["services"][sid]["doi"])
-    if missing:
-        pytest.xfail(
-            f"{summary['with_doi']} of {summary['records']} services developed in the project "
-            f"carry a DOI in the catalogue; missing for: {', '.join(missing)}"
-        )
-
-
-def test_every_vhp_service_has_a_licence_file():
-    summary = GOLDEN["summary_developed_by_vhp"]
-    missing = sorted(sid for sid in VHP_SERVICES
-                     if not (GOLDEN["services"][sid].get("repo_assets") or {}).get("license"))
-    if missing:
-        pytest.xfail(
-            f"{summary['with_licence_file']} of {summary['records']} services developed in the "
-            f"project carry a licence file in their repository; missing or unverifiable for: "
-            f"{', '.join(missing)}"
-        )
-
-
-# ----------------------------------------------------------------------- live side, heavy
-
-@pytest.mark.heavy
-def test_recorded_repository_assets_are_still_there(http):
-    """Re-ask GitHub for the README, licence and citation file of every recorded repository.
-
-    Heavy because it is one request per repository, and the unauthenticated API allows sixty an
-    hour. Only the assets recorded as present are re-checked: an asset that appears is good news
-    and belongs in a re-recording, not in a failure.
-    """
-    gone = []
-    for sid in VHP_SERVICES:
-        assets = GOLDEN["services"][sid].get("repo_assets") or {}
-        repo = GOLDEN["services"][sid]["repo"]
-        if not assets.get("reachable"):
-            continue
-        for asset, filenames in (("readme", ["README.md", "readme.md", "README.rst", "README"]),
-                                 # Both spellings and both extensions: VHP4Safety/glossary carries
-                                 # LICENCE.md, which a list of only the American spellings misses,
-                                 # and the test then reports a licence that is there as gone.
-                                 ("license", ["LICENSE", "LICENSE.md", "LICENSE.txt", "license",
-                                              "LICENCE", "LICENCE.md", "LICENCE.txt", "COPYING"]),
-                                 ("citation_cff", ["CITATION.cff", "citation.cff"])):
-            if not assets.get(asset):
-                continue
-            if not any(http.head(f"https://raw.githubusercontent.com/{repo}/HEAD/{name}")
-                       .status_code == 200 for name in filenames):
-                gone.append(f"{sid} ({repo}): {asset}")
-    assert not gone, "recorded repository assets no longer found: " + "; ".join(gone)
-
-
-@pytest.mark.heavy
-def test_recorded_dois_still_resolve(http):
-    """Every DOI recorded as registered is still registered.
-
-    Asked of the DOI handle API rather than the publisher's landing page, which answers 403 to
-    automated clients.
-    """
-    unregistered = []
-    for sid in VHP_SERVICES:
-        doi = GOLDEN["services"][sid]["doi"]
-        if not doi or not (GOLDEN["services"][sid].get("doi_check") or {}).get("registered"):
-            continue
-        resp = http.get(f"{CFG['handle_api']}{doi}")
-        body = resp.json() if resp.headers.get("content-type", "").startswith("application/json") \
-            else {}
-        if body.get("responseCode") != 1:
-            unregistered.append(f"{sid}: {doi} (responseCode {body.get('responseCode')})")
-    assert not unregistered, "DOIs that no longer resolve: " + "; ".join(unregistered)
-
-
-@pytest.mark.heavy
-def test_recorded_tutorial_pages_still_load(http):
-    """Every page recorded as teaching a service still answers."""
-    broken = []
-    for sid in VHP_SERVICES:
-        for url in tutorial_urls(GOLDEN["services"][sid]["tutorial"]):
-            resp = http.get(url)
-            if resp.status_code in (401, 403, 429):
-                continue  # refuses automated clients; not evidence that the page is gone
-            if resp.status_code >= 400:
-                broken.append(f"{sid}: {url} returned {resp.status_code}")
-    assert not broken, "tutorial pages that no longer load: " + "; ".join(broken)
+    assert live.doi_of(RECORDS.get(service_id) or {}) == recorded
