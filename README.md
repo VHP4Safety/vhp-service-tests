@@ -53,6 +53,11 @@ under `docs/`: the list then records the digest, the commit the changes sit on a
 and the changed paths, and no `commit`, so a run is never quoted against a commit whose content it
 did not read.
 
+Every reference test is listed in [`docs/reference-tests.md`](docs/reference-tests.md) with its input,
+the output it compares, what that output is pinned to and its outcome in the baseline run. It is written
+by hand; `python scripts/check_reference_doc.py` fails if a test is missing from it or named there and
+gone from the suite. The page is Appendix B of VHP4Safety deliverable D1.3.3.
+
 The tests run every Monday on GitHub Actions and can be started by hand from the Actions tab.
 
 ## Adding your service
